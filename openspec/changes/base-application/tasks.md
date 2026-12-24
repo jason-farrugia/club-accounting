@@ -1,0 +1,11 @@
+- [ ] Create a new .NET Web API project.
+- [ ] Add database connection configuration to the project.
+- [ ] Create a `Users` table in the SQL database.
+- [ ] Seed the database with a default user `Admin` with password `pass`.
+- [ ] Implement a login API method that accepts username and password.
+- [ ] Authenticate the user against the `Users` table.
+- [ ] Return appropriate success or failure responses for login attempts.
+- [ ] Write unit tests for the login logic.
+- [ ] Write integration tests for the login API endpoint.
+- [ ] Run all tests and ensure they pass successfully.
+- [ ] Document the API login usage and authentication details.
