@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "lZcnQS7wKW4=",
+  "dgSpecHash": "e8G+bW/Ot00=",
   "success": true,
-  "projectFilePath": "C:\\Users\\FarrJas\\AppData\\Local\\Temp\\factory-work\\1b45eccb40065bb18863868631300bad\\1b45eccb-4006-5bb1-8863-868631300bad\\repo\\src\\ClubAccounting.Api\\ClubAccounting.Api.csproj",
+  "projectFilePath": "C:\\Users\\FarrJas\\AppData\\Local\\Temp\\factory-work\\8a6ee11923175375913f45b7fbb5204a\\8a6ee119-2317-5375-913f-45b7fbb5204a\\repo\\src\\ClubAccounting.Api\\ClubAccounting.Api.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\FarrJas\\.nuget\\packages\\humanizer.core\\3.0.10\\humanizer.core.3.0.10.nupkg.sha512",
     "C:\\Users\\FarrJas\\.nuget\\packages\\microsoft.aspnetcore.authentication.jwtbearer\\11.0.1\\microsoft.aspnetcore.authentication.jwtbearer.11.0.1.nupkg.sha512",
@@ -53,9 +53,9 @@
       "code": "NU1903",
       "level": "Warning",
       "message": "Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg",
-      "projectPath": "C:\\Users\\FarrJas\\AppData\\Local\\Temp\\factory-work\\1b45eccb40065bb18863868631300bad\\1b45eccb-4006-5bb1-8863-868631300bad\\repo\\src\\ClubAccounting.Api\\ClubAccounting.Api.csproj",
+      "projectPath": "C:\\Users\\FarrJas\\AppData\\Local\\Temp\\factory-work\\8a6ee11923175375913f45b7fbb5204a\\8a6ee119-2317-5375-913f-45b7fbb5204a\\repo\\src\\ClubAccounting.Api\\ClubAccounting.Api.csproj",
       "warningLevel": 1,
-      "filePath": "C:\\Users\\FarrJas\\AppData\\Local\\Temp\\factory-work\\1b45eccb40065bb18863868631300bad\\1b45eccb-4006-5bb1-8863-868631300bad\\repo\\src\\ClubAccounting.Api\\ClubAccounting.Api.csproj",
+      "filePath": "C:\\Users\\FarrJas\\AppData\\Local\\Temp\\factory-work\\8a6ee11923175375913f45b7fbb5204a\\8a6ee119-2317-5375-913f-45b7fbb5204a\\repo\\src\\ClubAccounting.Api\\ClubAccounting.Api.csproj",
       "libraryId": "Microsoft.Bcl.Cryptography",
       "targetGraphs": [
         "net11.0"
