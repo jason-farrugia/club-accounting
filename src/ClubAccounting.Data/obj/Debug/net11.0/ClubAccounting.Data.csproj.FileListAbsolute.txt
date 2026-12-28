@@ -1,0 +1,17 @@
+C:\Users\FarrJas\AppData\Local\Temp\factory-work\2841a28dc7eb5092818fbe3086832691\2841a28d-c7eb-5092-818f-be3086832691\repo\src\ClubAccounting.Data\bin\Debug\net11.0\ClubAccounting.Data.deps.json
+C:\Users\FarrJas\AppData\Local\Temp\factory-work\2841a28dc7eb5092818fbe3086832691\2841a28d-c7eb-5092-818f-be3086832691\repo\src\ClubAccounting.Data\bin\Debug\net11.0\ClubAccounting.Data.runtimeconfig.json
+C:\Users\FarrJas\AppData\Local\Temp\factory-work\2841a28dc7eb5092818fbe3086832691\2841a28d-c7eb-5092-818f-be3086832691\repo\src\ClubAccounting.Data\bin\Debug\net11.0\ClubAccounting.Data.runtimeconfig.dev.json
+C:\Users\FarrJas\AppData\Local\Temp\factory-work\2841a28dc7eb5092818fbe3086832691\2841a28d-c7eb-5092-818f-be3086832691\repo\src\ClubAccounting.Data\bin\Debug\net11.0\ClubAccounting.Data.dll
+C:\Users\FarrJas\AppData\Local\Temp\factory-work\2841a28dc7eb5092818fbe3086832691\2841a28d-c7eb-5092-818f-be3086832691\repo\src\ClubAccounting.Data\bin\Debug\net11.0\ClubAccounting.Data.pdb
+C:\Users\FarrJas\AppData\Local\Temp\factory-work\2841a28dc7eb5092818fbe3086832691\2841a28d-c7eb-5092-818f-be3086832691\repo\src\ClubAccounting.Data\obj\Debug\net11.0\ClubAccounting.Data.csproj.AssemblyReference.cache
+C:\Users\FarrJas\AppData\Local\Temp\factory-work\2841a28dc7eb5092818fbe3086832691\2841a28d-c7eb-5092-818f-be3086832691\repo\src\ClubAccounting.Data\obj\Debug\net11.0\ClubAccounting.Data.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\FarrJas\AppData\Local\Temp\factory-work\2841a28dc7eb5092818fbe3086832691\2841a28d-c7eb-5092-818f-be3086832691\repo\src\ClubAccounting.Data\obj\Debug\net11.0\ClubAccounting.Data.AssemblyInfoInputs.cache
+C:\Users\FarrJas\AppData\Local\Temp\factory-work\2841a28dc7eb5092818fbe3086832691\2841a28d-c7eb-5092-818f-be3086832691\repo\src\ClubAccounting.Data\obj\Debug\net11.0\ClubAccounting.Data.AssemblyInfo.cs
+C:\Users\FarrJas\AppData\Local\Temp\factory-work\2841a28dc7eb5092818fbe3086832691\2841a28d-c7eb-5092-818f-be3086832691\repo\src\ClubAccounting.Data\obj\Debug\net11.0\ClubAccounting.Data.csproj.CoreCompileInputs.cache
+C:\Users\FarrJas\AppData\Local\Temp\factory-work\2841a28dc7eb5092818fbe3086832691\2841a28d-c7eb-5092-818f-be3086832691\repo\src\ClubAccounting.Data\obj\Debug\net11.0\ClubAccounting.Data.sourcelink.json
+C:\Users\FarrJas\AppData\Local\Temp\factory-work\2841a28dc7eb5092818fbe3086832691\2841a28d-c7eb-5092-818f-be3086832691\repo\src\ClubAccounting.Data\obj\Debug\net11.0\ClubAccounting.Data.dll
+C:\Users\FarrJas\AppData\Local\Temp\factory-work\2841a28dc7eb5092818fbe3086832691\2841a28d-c7eb-5092-818f-be3086832691\repo\src\ClubAccounting.Data\obj\Debug\net11.0\refint\ClubAccounting.Data.dll
+C:\Users\FarrJas\AppData\Local\Temp\factory-work\2841a28dc7eb5092818fbe3086832691\2841a28d-c7eb-5092-818f-be3086832691\repo\src\ClubAccounting.Data\obj\Debug\net11.0\ClubAccounting.Data.pdb
+C:\Users\FarrJas\AppData\Local\Temp\factory-work\2841a28dc7eb5092818fbe3086832691\2841a28d-c7eb-5092-818f-be3086832691\repo\src\ClubAccounting.Data\obj\Debug\net11.0\ClubAccounting.Data.genruntimeconfig.cache
+C:\Users\FarrJas\AppData\Local\Temp\factory-work\2841a28dc7eb5092818fbe3086832691\2841a28d-c7eb-5092-818f-be3086832691\repo\src\ClubAccounting.Data\obj\Debug\net11.0\ref\ClubAccounting.Data.dll
+C:\Users\FarrJas\AppData\Local\Temp\factory-work\2841a28dc7eb5092818fbe3086832691\2841a28d-c7eb-5092-818f-be3086832691\repo\src\ClubAccounting.Data\obj\Debug\net11.0\ClubAcco.4067E3B0.Up2Date

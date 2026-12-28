@@ -1,0 +1,11 @@
+@ClubAccounting.Api_HostAddress = http://localhost:5202
+
+GET {{ClubAccounting.Api_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{ClubAccounting.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

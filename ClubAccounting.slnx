@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ClubAccounting.Api/ClubAccounting.Api.csproj" />
+    <Project Path="src/ClubAccounting.Data/ClubAccounting.Data.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ClubAccounting.Api.Tests/ClubAccounting.Api.Tests.csproj" />
+  </Folder>
+</Solution>
