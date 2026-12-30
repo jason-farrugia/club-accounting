@@ -11,19 +11,85 @@ A simple accounting tool for clubs and societies: track members, fees, income an
 
 ## Getting started
 
+Only the back-end API in `backend/` exists so far.
+
 ### Prerequisites
 
-- [e.g. .NET 10 SDK / Node.js 22 / Python 3.13]
+- .NET SDK 11.0.x (11.0.101 or later)
+- SQL Server, to run the API (not needed to build or test)
 
-### Installation
+### Get the code
 
     git clone https://github.com/jason-farrugia/club-accounting.git
-    cd club-accounting
-    [install command, e.g. dotnet restore / npm install]
+    cd club-accounting/backend
+    dotnet tool restore
+    dotnet restore
 
-### Running
+All commands below run in `backend/`.
 
-    [run command, e.g. dotnet run / npm start]
+### Local SQL Server
+
+With Docker, choose your own `sa` password (at least 8 characters from three of: upper case, lower case, digits, symbols):
+
+    docker run -d --name club-accounting-sql -p 1433:1433 -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=<your-sql-password>" mcr.microsoft.com/mssql/server:2022-latest
+
+Without Docker, install SQL Server Developer or Express edition, or use LocalDB on Windows, and adjust the connection string below.
+
+### Configure
+
+Store the connection string in user secrets, which are loaded in Development only:
+
+    dotnet user-secrets set "ConnectionStrings:ClubAccounting" "Server=localhost,1433;Database=ClubAccounting;User Id=sa;Password=<your-sql-password>;TrustServerCertificate=True" --project src/ClubAccounting.Api
+
+With LocalDB, use `Server=(localdb)\MSSQLLocalDB;Database=ClubAccounting;Integrated Security=True` as the connection string instead.
+
+| Setting | Environment variable | In Development | In other environments |
+| --- | --- | --- | --- |
+| `ConnectionStrings:ClubAccounting` | `ConnectionStrings__ClubAccounting` | Required | Required |
+| `Jwt:SigningKey` (at least 32 bytes) | `Jwt__SigningKey` | Optional | Required |
+| `Admin:Password` | `Admin__Password` | Ignored | Needed to create the admin |
+
+Without a signing key in Development, a temporary one is generated at each start, so access tokens stop working after a restart. To keep them valid, set `Jwt:SigningKey` with `dotnet user-secrets set` as above.
+
+### Migrate
+
+Create or update the database, after setting the connection string:
+
+    dotnet ef database update --project src/ClubAccounting.Infrastructure --startup-project src/ClubAccounting.Api
+
+The API does not apply migrations at startup.
+
+### Run
+
+    dotnet run --project src/ClubAccounting.Api
+
+The API listens on `http://localhost:5171` in Development. On first start it creates the user `admin` with password `pass`. Log in with:
+
+    curl -i http://localhost:5171/api/auth/login -H "Content-Type: application/json" -d '{"username":"admin","password":"pass"}'
+
+The response holds `accessToken`, `refreshToken` and `expiresIn` (seconds). Send the access token to protected endpoints as `Authorization: Bearer <accessToken>`.
+
+> **Warning:** a database first used in Development keeps `admin` / `pass`, because an existing admin is never changed. Do not reuse it in any other environment.
+
+### Other environments
+
+Set the environment variables from the table above; user secrets are not loaded. For example, in a POSIX shell:
+
+    export ASPNETCORE_ENVIRONMENT=Production
+    export ConnectionStrings__ClubAccounting="<connection-string>"
+    export Jwt__SigningKey="<random-value-of-at-least-32-bytes>"
+    export Admin__Password="<admin-password>"
+    dotnet ef database update --project src/ClubAccounting.Infrastructure --startup-project src/ClubAccounting.Api
+    dotnet run --no-launch-profile --project src/ClubAccounting.Api
+
+`--no-launch-profile` stops `dotnet run` from switching to Development. The API then listens on `http://localhost:5000` unless `ASPNETCORE_URLS` says otherwise. Startup fails without a signing key. Without `Admin:Password`, no admin is created and a warning is logged.
+
+### Build and test
+
+    dotnet build
+    dotnet test
+
+The tests use SQLite, so they need neither SQL Server nor Docker.
 
 ## Usage
 

@@ -38,4 +38,4 @@
 - [x] 6.1 Update the root `Readme.md`: prerequisites, getting a local SQL Server, `dotnet tool restore`, user secrets or environment variables (placeholders only), migrate, run, login example, test, settings for other environments and the Development database warning; verify each command that needs no SQL Server runs as written
 - [x] 6.2 Run `dotnet build`, `dotnet test` and `dotnet format --verify-no-changes` in `backend/` with no SQL Server or Docker; verify all succeed
 - [x] 6.3 Check the structure (project references, packages in Domain and Application, no `DbContext` use in Api endpoints) and that no committed file holds a key, connection string or production password; if a SQL Server is available, follow the Readme on an empty database and check one `admin` remains after a restart, otherwise record that this was not run
-  - Not run: no SQL Server was available, so migrating and starting against a real server is unverified.
+  - Not run: no SQL Server with usable credentials was available (a server on localhost:1433 rejected the placeholder login), so migrating and starting against a real server is unverified.
