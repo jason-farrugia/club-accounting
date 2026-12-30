@@ -1,0 +1,38 @@
+---
+type: testing
+title: Testing
+description: How the Application and API test projects run without SQL Server, the SQLite test host, and what remains unverified.
+tags: [testing, xunit, sqlite]
+verified:
+  - by: openwiki/0.9.0
+    at: 2026-12-30T14:10:58.669Z
+sources:
+  - id: openwiki-source-18ed736f5cdeb6f3b0808681
+    resource: repo://backend/tests/ClubAccounting.Api.Tests/Infrastructure/ApiFactory.cs
+  - id: openwiki-source-7aaa88341aa7cd2a41ae61bc
+    resource: repo://backend/tests/ClubAccounting.Api.Tests/Infrastructure/ProtectedEndpointStartupFilter.cs
+  - id: openwiki-source-f3214c4b82e5b6e0e9caf202
+    resource: repo://backend/tests/ClubAccounting.Api.Tests/Persistence/SchemaTests.cs
+generated: { by: "copilot", at: "2026-12-30T14:10:58.669Z" }
+---
+
+# Testing
+
+Run `dotnet build` and `dotnet test` in `backend/`. Neither needs SQL Server or Docker. `dotnet format --verify-no-changes` checks formatting.
+
+## Projects
+
+- `ClubAccounting.Application.Tests`: unit tests of `LoginHandler` using hand-written fakes.
+- `ClubAccounting.Api.Tests`: HTTP tests of login, protected endpoints, signing key startup rules, admin seeding and schema.
+
+## API test host
+
+`ApiFactory` replaces the SQL Server registration with in-memory SQLite. The schema comes from `EnsureCreated`, not from the migrations, and `SqliteRowVersionModelCustomizer` defaults `RowVersion`, which SQLite cannot generate. Factories sharing one connection act like restarts on the same database. The factory always sets the connection string, signing key and admin password so local user secrets cannot affect tests.
+
+`ProtectedEndpointStartupFilter` adds `/test/protected` with no authorization metadata, so it tests the fallback policy (see [authentication](authentication.md)). It reaches the route builder through an internal `__EndpointRouteBuilder` property, which a framework upgrade could break.
+
+When startup fails, the test host may surface `ObjectDisposedException` instead of the real error, so assert on the captured log.
+
+## Gaps
+
+`SchemaTests` checks that migrations match the SQL Server model, but nothing runs them against a real SQL Server. When this change was made, migrating and logging in against a real server had not been verified.

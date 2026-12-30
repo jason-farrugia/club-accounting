@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:7948dc9d1dcb7f921d54dafc8a5e11fdffb2c9fbe052fc31d094492d35bd22a5",
+  "claims": [
+    {
+      "id": "claim_8a9fe732713d4407bc068e323ef0301d",
+      "statement": "The Application project references only the Domain project and declares the use case interfaces that Infrastructure implements.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.Application/Authentication/LoginHandler.cs",
+          "version": "repo-file-v1:sha256:2cd3991a4b563e733c599d388b43a684238da9165337b17e08d5c4a5aa087060"
+        },
+        {
+          "resource": "repo://backend/src/ClubAccounting.Infrastructure/DependencyInjection.cs#L20-L56",
+          "version": "repo-lines-v1:sha256:1870b608752ad0f670178f5848669e67777c9a8b62f014f8e40dbe3effb174f7:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhZTQ0ZWVmMDNkZWNiN2FlMzE0YWFjYTYyYjQxZmE0YWIwOTg4NWQ5YWZhOTdiMGU1NTJhODVjYTdmYWU0MWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5ZDhjOTAwZjQ1MTUzNmRlMjM1ZWVkNjE4MTU2NjVlMTA3YWQ5YmVkMmVkNWIzNTNmYTIzMzA1OGVjNDQyNjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e9560a1c84e04df190b9a551c5233655",
+      "statement": "The Domain project's only package dependency is Ardalis.GuardClauses.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.Domain/ClubAccounting.Domain.csproj",
+          "version": "repo-file-v1:sha256:3bbadc1c86b139ff60d4a7e5999cf1f67b17d89526cbb46c47e6ba719a664ed6"
+        }
+      ]
+    },
+    {
+      "id": "claim_e7473b6f9aaa46769c37825322c0bd59",
+      "statement": "Program.cs composes the API with AddApplication, AddInfrastructure and AddApiAuthentication and maps the login endpoint.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.Api/Program.cs",
+          "version": "repo-file-v1:sha256:ad8f77255cfd12b7ac378dd7d660088a4fafb7fe5f79d59340b8526c9ac02fcb"
+        }
+      ]
+    },
+    {
+      "id": "claim_3810b9e6808e4c00bb7fb389ad5549b9",
+      "statement": "All projects target net11.0 with warnings treated as errors, and package versions are managed centrally.",
+      "evidence": [
+        {
+          "resource": "repo://backend/Directory.Build.props",
+          "version": "repo-file-v1:sha256:c95ab256a7dcc1a6500defd62cdfbf547b2f50a6045bd549378b03ff3c430eaf"
+        },
+        {
+          "resource": "repo://backend/Directory.Packages.props",
+          "version": "repo-file-v1:sha256:f67e67fcf123cb09dc3ed9fbb1861c2d5ccf40d36ec324681dd60cd7c90e1e17"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-30T14:10:58.669Z"
+  }
+}
