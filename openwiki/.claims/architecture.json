@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:e37fc9dca74ce1c16af97c28f399d5874fbace84296461f9a49c70c706f76f5d",
+  "claims": [
+    {
+      "id": "claim_dce50f2cbe9845d089bd24ab82e19edd",
+      "statement": "Api composes Application and Infrastructure; Infrastructure supplies scoped repositories and singleton password and token services.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.Api/Program.cs",
+          "version": "repo-file-v1:sha256:79b3d6987b940bc6414f200861fe8a0522312c0988d50b2d38b00abcf1b7d3da"
+        },
+        {
+          "resource": "repo://backend/src/ClubAccounting.Infrastructure/DependencyInjection.cs#L16-L30",
+          "version": "repo-lines-v1:sha256:6a477bbe2ef4e6147a9baf9d93dc8445f094da75ddd020d1a8706b0a80b444c8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljMjhkZDc2N2NjZmUzNDkxYzUwZmY4MmQwZDkzYTYwYmY0OGRiMWQyNGZhMjVjMWU2YTM1YTQxNTBhZDNjOTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmODU1ZGE5M2UyMWM5ODViYzI0YjBlYjE2ZjhhNjg3MzdkYTIxNmY4MGI0M2Q1NzdmNGYxZTFlZDUzNTRiMTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI2ZGYxNGNiNDQzOWQ1NThjOGZjNGU3MmFhZWYxNDI3YzQ1MWMwNTU4NWZlZWUzY2I5NDE2NmE2ZDczZTlkMWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3OTRkMDJhODEyMTk0NGQxNzZkMjY1ZTliYjljYzU5ZjZhYjg5MGJjYWRmOGFlZmRlYmRiYmI0ZjJlYTg0NDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_035e45eca195489a852ac8105af75119",
+      "statement": "Application references only Domain, while Infrastructure directly references both, keeping EF out of Domain.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.Application/ClubAccounting.Application.csproj",
+          "version": "repo-file-v1:sha256:75a918beaaa945f45a2163d2cd26d43fff4d27aa72c1c8020fa3411c69711de2"
+        },
+        {
+          "resource": "repo://backend/src/ClubAccounting.Domain/ClubAccounting.Domain.csproj",
+          "version": "repo-file-v1:sha256:410dc24b05f6a81e34f4ea3048bb3fe358f56743020bc8f533926c21a7b4f97a"
+        },
+        {
+          "resource": "repo://backend/src/ClubAccounting.Infrastructure/ClubAccounting.Infrastructure.csproj",
+          "version": "repo-file-v1:sha256:a581129a49fb5ecba8504e88fadbf82522a0253071d7c79061c9cc56b9b653f0"
+        }
+      ]
+    },
+    {
+      "id": "claim_0445188b83dc4359b1f72f1036f24c95",
+      "statement": "The migration enforces unique usernames and links expiring 32-byte refresh hashes to users with cascade deletion.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.Infrastructure/Persistence/Migrations/20261230140507_Initial.cs#L12-L59",
+          "version": "repo-lines-v1:sha256:ee65963a9aebbc4cfc3179a0937472edb9c2b06aea4e20b6e053b66d1b8ce60e:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkZmEzNDEyYzMxZTkyNTBhMDk1NDQzMjJlOGNmNDcxMmU1MmJmMTAzZTIyMmUzMTE5YWMxYjVlZTg4ZmUwNDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmNzZkZGFlYWM0MDJkMTMxODU0N2Q0NWFiNTY3OWZiOWIwNzdhMTJiYTRjMDI2MDQ5YmQ1Zjg4OTVhZmY3ZWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBlNTNiNzg2NmIzZmQ0MzZkM2RkZTZiNzNiY2NkMjMyNGJjOWM1M2ExNTIyMDA2YjQzZjFmMzIyZmEyYjAzZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdjMjJmOWE1MDVhYWMxNDg3YjY1MWU1MDMwMjFkNjg2N2ViYTVhYTVkMjk4OTM1MmJiZmViMGE0MjkyMzU5ZDMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5f15a10922054ff2b6dc821a5f6508fe",
+      "statement": "The context stamps UTC audit fields and increments versions itself only outside SQL Server.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.Infrastructure/Persistence/ClubAccountingDbContext.cs",
+          "version": "repo-file-v1:sha256:0dfe154fb9387409b4168356b8e622131f219a2b2a6b8cffe8987974ccda26c8"
+        }
+      ]
+    },
+    {
+      "id": "claim_e233d3ebd9ae468f9077e9d2599cd97a",
+      "statement": "AdminSeeder leaves existing accounts unchanged, uses pass only as a Development default, skips missing passwords elsewhere and rechecks admin after SQL duplicate errors.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.Infrastructure/Persistence/Seeding/AdminSeeder.cs#L15-L45",
+          "version": "repo-lines-v1:sha256:d91e8aeb2bec386983d5af710a0c28d19f9e77a7a25635b7ad64bdcff7ddc752:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExMTQ3Mzg0OTliNjNmOGE2MmVmMTNmMjY3YTkyZThkMTZjZjQxMDc0YzhjYjFlYmFhZGZmY2QwNzQxNjEyNTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiMzE5MTk2MDYyNzFkMDcxYWNlZWMyYzk4Y2UwYjA5N2RiZmQ0YWY1ZDg0YTY4Mjk2N2UzMGRiMjcwNzM3Y2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-30T14:16:43.064Z"
+  }
+}

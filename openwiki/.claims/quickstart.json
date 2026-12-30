@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:171fe2997bb9dc6f4bf8a4cb7f88d3867b5e24c5e942e952afecc69b1cdec55b",
+  "claims": [
+    {
+      "id": "claim_fb72aeb4a35a4379b6e6b23aa2c0e63c",
+      "statement": "The solution selects stable .NET 11 and builds and tests without SQL Server or Docker.",
+      "evidence": [
+        {
+          "resource": "repo://Readme.md#L80-L87",
+          "version": "repo-lines-v1:sha256:0dd7d0888ea5519cdc3ec278b38d3a842fc7058908ea56de7c8ffa17f02f6d93:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTFmZTc4OTNmYzkxNWJkYTBiYWZiNTE0ZTM1ZjdlNjNlMmJiNmEwZjIzNTIxNDA4NzdjMjhiZjkxZjY1NmYwZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDdjMDZjNTYxZDVjMzI3MzQzNjg1MjY4YTQ2YjMzOTFmMzk5OGVlZTg5MGQyYmU1MWYwZDIxY2M0YTUzYWU2ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjI0NDA4YjQ2ZmI3ZDNlOTJlNDEyYTU5ZTM5ZTlhYzQ4MGFlOTFlZDgzMGQ4YmNlYjM4YmY2OTcyNDJhYjhiNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzU5MTJiMDQxNTBjZDVjMmJhZTliYTRhNmEwNTZkNmQ2N2U4MGJkMTE1YWIyM2U0N2ZhZWQ3ZWIzMGNlMTY1YSJ9"
+        },
+        {
+          "resource": "repo://backend/global.json",
+          "version": "repo-file-v1:sha256:c2c7907e0524090943a3f7cf5419323ca53767d86be00acdc85eedae77b77099"
+        }
+      ]
+    },
+    {
+      "id": "claim_039c1b927c004f2392af44ca09106f99",
+      "statement": "API tests inject a protected test controller and create an in-memory SQLite schema directly rather than running SQL Server migrations.",
+      "evidence": [
+        {
+          "resource": "repo://backend/tests/ClubAccounting.Api.Tests/ApiFactory.cs#L28-L36",
+          "version": "repo-lines-v1:sha256:678eea3076457fbcd7565d0336ecd2026cec3fb01f3765e6d6054088888657de:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzM0YmIwNWFkYjIxMzk0NzBlZDc4NmM4NGQxYjRmNmUwMjZhMWU5MzEzYzNjZmRlZTY5MGNmZTg0YTFjMmU3MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODMwZTM0MGNlMGM3NjE4ZjZmYzczMjljNzU1NWJlNzY4OTg1Y2M0OGE3NjBjOTMxYjk0NWY5ZWMzNGFiMTdiOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWQ0NTJhNzI4YjY1NmVjNTg3MWM4ZjlhYmRmMTFhYjhiYzlmNDQwNzc0MjM3NWM3NDhkMGE4ODQ3ZjgzM2EyYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGEyODYzNDdmY2U2YzUxMzhhMDRjYWM1MzM4ZTgxMWQ4YmU2NjdlNmEzOGM5NzkwOTQ3MzZkODViZDU4ZTY3MiJ9"
+        },
+        {
+          "resource": "repo://backend/tests/ClubAccounting.Api.Tests/CallerController.cs",
+          "version": "repo-file-v1:sha256:d27f42590d6f583618b20146f0a742fed04f7edfa4ec207199d1b1f57a373687"
+        },
+        {
+          "resource": "repo://backend/tests/ClubAccounting.Api.Tests/TestDatabase.cs#L8-L23",
+          "version": "repo-lines-v1:sha256:fabb7ac074b2fb5d9058eeb2708a35eb20875e90c63f960008425de0eab91e2c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxOTA5MDFmNjU3NGUxMjRjYTY2N2JkYjA0NTc4ODQwNDVkY2M0ZTU3Yjk1OWE2MTBiNTJlM2NmODk2MTQxYWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFlMTgyNTgwYzBkYjM4YWMyMTE5M2VmNWRiZTIyOGFiODU1MDI1OTQ3NzgxNWI1YzE3MTI0YWJlMDVmYThiYWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZhNmU4YmFjNDA0MzAzNDRlOGM0MjkwMTQ0OGIzZDYyNTgxNThmOGE3OWYxYmFhMTJhNzI1ZWJmMjNmOWY0MzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ff7b3f0657a24fc5bdde0539370e37f9",
+      "statement": "Local setup applies the Infrastructure migration using Api as startup project before running and checking Development admin login and restart.",
+      "evidence": [
+        {
+          "resource": "repo://Readme.md#L37-L44",
+          "version": "repo-lines-v1:sha256:f9b8a9d5f20bae55eb9d034d85afd27a5a7295edf6fe4f7d10b55cb1e1b67e56:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2JkNGFlYjNiMmEyOGM5YzNiM2UzYWNkNzJkNGNiOWQzYmQ4MzU4ZWI1ZGViMDZiN2YyNjQ3ZDBiYTAxMjczYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDdjMDZjNTYxZDVjMzI3MzQzNjg1MjY4YTQ2YjMzOTFmMzk5OGVlZTg5MGQyYmU1MWYwZDIxY2M0YTUzYWU2ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjI3NjJjMzFiMzFmYTI0YzdmMzc5NGE5ZGJhMjI5Yzg4ODk0NzZjZmU4YzFmOWJmZDQxODQ4MzJmOWQyMzZjMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDllMjdmOWQwZGY5NTY1NDc2NWM1MzAzMGI0ZDJiMjZlYTM1ODM2M2YwMzc1M2M3YTlmNDI3MDJiZjQ2ZDZiMSJ9"
+        },
+        {
+          "resource": "repo://Readme.md#L58-L76",
+          "version": "repo-lines-v1:sha256:c55a41a32796386e3f40970180e0cce3c5e5c7e03c68612032f2f1cd9285c078:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkMTgyNGZlNzdmNTM5NjYxZDkzYTAwZjRkN2QyZTM2MjcxMjk1MGM0MGQwZjNiYzUyM2ZkYzBjZjBiNGRjODciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0MjFhYjQ1ZTUwN2U5NTNkMTc2OTk2NzA4YzEzOGY4ZGM3NGY5OGI1YmY2NTRmNTFkNTU2MDU4Mzc5MjBhMzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1NTBlODA2M2I5MTBjNjhmYzkzZThkNTU3ZDJiYzk3Zjk3Y2E4YjcxMzc4OTZlOGU4OGJlOWY2N2U3ZWRlZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIyNDQwOGI0NmZiN2QzZTkyZTQxMmE1OWUzOWU5YWM0ODBhZTkxZWQ4MzBkOGJjZWIzOGJmNjk3MjQyYWI4YjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c0c4f2b97eb44929902d57e8eea9f4bf",
+      "statement": "Signing settings validate at least 32 decoded bytes on startup and generate a missing key only in Development.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.Api/Authentication/SigningConfiguration.cs#L12-L31",
+          "version": "repo-lines-v1:sha256:54b5bfd5ac1141a123501cb684f5b188b4cf7a18ec8d9d38c5c2aed77560b5e3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhYWRiZGQ5MThmMDY5YWExMzg4NzMxNGExNWUxMTFjNzY0ZjZiMGQ5MWQ2YmNiM2U1YWVmZWNlNDBlZWY5YTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjOTIzOTA4OWNkYTM3ZmIxMjNlY2RjNWY5MTdiN2Q2MGUzZTA3NGQ0MjdiNWU4OWQwMzRjMzI5NTZiOTAxZDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3NWE0MTFjY2MwMTQzOTUyNGM5ZGMxYTA2YmM4NGE0OWYwYzZkZjgwZjgxZjk2MTcyOTc2NDM3OWFhYjhhM2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM3NGEyNzNhYjdhOWE0OGZkMWM3MGFjZjNjYjEzYjVmYjVlMDE5YTE3NjMxOTQ3NWViZDNkODVhZTg5NjY3MzkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a1098bc0fec14ee79f56c285e30f0e92",
+      "statement": "Outside Development a missing initial password skips admin creation without modifying existing credentials.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.Infrastructure/Persistence/Seeding/AdminSeeder.cs#L18-L29",
+          "version": "repo-lines-v1:sha256:6d65d9a3aba55a213fa9839f3d3229e3e56772231a96c4bcd73185ca640a2da4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkYTg2MWZiZDhkYzUwZmI1MDZmNTNhODM3NWQ3OTY0ODlmYTE3Y2YzMzJiNjE0ZDY1ODlkMzVkNmM4NDRjNDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjMTBkODc1YTIxNTU4NmI1OThjMzU0NjY2NzUzNzQ2Y2U5YzM3NmM2ZjFhYzY0NzVkYTY0N2Q2MTYwNjI5ZjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFiZTVlODBmZDE0OGU3MTM1ZWM3MWJmNDQ0ODA2ZTVkNDYzYThjNmEyNjBmMjdkOGMxNTU3MGE5MmUxYWRkNDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxMDU0YzEzZWIyNDNkNmFjOTFiM2JjNzliZGJlZGQ1MmVlMmNhNzhkZDRmYjA5Y2FjY2Q2YzVlNzI5Mjc3NWEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-30T14:16:43.064Z"
+  }
+}

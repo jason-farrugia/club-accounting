@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:db13438895ca6cb7b51e1d2f4b36334e3eb7d143a7c10051fd3f6ee7a27ab691",
+  "claims": [
+    {
+      "id": "claim_9e085ff8a75341a8845822b39d8b26df",
+      "statement": "Anonymous login distinguishes missing or empty input (400) from invalid credentials (uniform 403) and returns both tokens and expiresIn on success.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.Api/Authentication/AuthenticationController.cs",
+          "version": "repo-file-v1:sha256:3680051503b031c84d79dfe3927c6e7f4a46581f3b71a35043da6626242089d1"
+        }
+      ]
+    },
+    {
+      "id": "claim_d99a8f7b7e4f40bcbd507fcf7755d516",
+      "statement": "Unknown users undergo dummy password verification and failed verification prevents issuance.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.Application/Authentication/LoginHandler.cs",
+          "version": "repo-file-v1:sha256:423fd7259b54626084b58d92b1d6f5b7b5664e23894a9c9130c670bb2546e5f8"
+        },
+        {
+          "resource": "repo://backend/src/ClubAccounting.Infrastructure/Authentication/PasswordService.cs",
+          "version": "repo-file-v1:sha256:58faeac8094b6fab44b0de6b8c697fba1974f1116c328ffb3ac9af3f7711d44a"
+        }
+      ]
+    },
+    {
+      "id": "claim_079c97f98f4f46ca8dc3bde41594e75b",
+      "statement": "The issuer creates a 15-minute JWT with sub and name plus a random refresh value whose hash and 30-day expiry are saved before login returns.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.Application/Authentication/LoginHandler.cs#L13-L15",
+          "version": "repo-lines-v1:sha256:1659794faccae01d5cc7080ac1de3b0f9b2cac12d2d406f7fd62764bf2c8c181:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODMxYzM5Zjc3ZTI0NjI1M2ViMGU3NDM1MDExOWJhMjcyZGQzZmMwMjg5YmI4NDQ2NDhlYTJlYTExZjMxYjkzNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTJhY2ZjNWY1ZDIwNTFlZTNlZGQ2NTM1NmM0MTM0ZTI0OTRlYTA3MmFhODQ5OTgyN2YwNWZmZjYwMmI3YzBhMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTJhNjM4MDRlYTM3MDg0ZWJiYzlkZTM5NWRmZmRhMjYwNTRhYjcwYjhhZWNlMWE0ZGY3NmNjMzhiMTc1MzRhOSJ9"
+        },
+        {
+          "resource": "repo://backend/src/ClubAccounting.Infrastructure/Authentication/JwtTokenIssuer.cs#L13-L41",
+          "version": "repo-lines-v1:sha256:488996aa1ad6850057227455df4972e9a05ebd1814dfc88ce1b078c068ca1177:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkZDk2YmI3YTZiOTRhYWU2OTI3ZDVmYmE4MmJkZWM5ODQ2ZjFiODQ4ODA5NDM4OTJmZjc2Y2Q0MzE4ZDg0NzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlNDYyYmQ4NWVhMzUyMjgyMmE5YWQzZWIyNDA5OWIwMzJhMWI2MjdiZWNmZDdjNTgzMWU5OTI3ZDRiYWM0MGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4YWFkN2U3YmM4ZWE5MmE4ZDc5NTAzMGY0Nzc1YjhhZmU0MTNiZDM5NTk4MjJmMTNhYTc2OTEyYTZiZThmNTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3OTRkMDJhODEyMTk0NGQxNzZkMjY1ZTliYjljYzU5ZjZhYjg5MGJjYWRmOGFlZmRlYmRiYmI0ZjJlYTg0NDQifQ"
+        },
+        {
+          "resource": "repo://backend/src/ClubAccounting.Infrastructure/Persistence/Repositories/RefreshTokenStore.cs",
+          "version": "repo-file-v1:sha256:4055d51fcb160f4bf6cb52cf81f12df9dd8f3e481273124310d1c837f78667f9"
+        }
+      ]
+    },
+    {
+      "id": "claim_27b765dd655348e6ad321ced64beea5c",
+      "statement": "Default protection requires authentication and validates HS256, issuer, audience and lifetime without clock skew.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.Api/Authentication/BearerConfiguration.cs",
+          "version": "repo-file-v1:sha256:cf7eb5838bd77b0a5303741d875c9ddae49b7d0fc5215c7203538ad8dffd0350"
+        },
+        {
+          "resource": "repo://backend/src/ClubAccounting.Infrastructure/Authentication/TokenSettings.cs",
+          "version": "repo-file-v1:sha256:40ae3f8552fe68627cbfeb9095d00dfc7a57bdcbfb2358325d7db9fcdcf63261"
+        },
+        {
+          "resource": "repo://backend/tests/ClubAccounting.Api.Tests/BearerTests.cs",
+          "version": "repo-file-v1:sha256:67d2d018b198fe6d3c6bc050825544a1d68d1651fa3a73ac7bea19f63e0d2d31"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-30T14:16:43.064Z"
+  }
+}
