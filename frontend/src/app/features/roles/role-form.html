@@ -14,19 +14,11 @@
     (save)="save()"
     (cancelled)="close()"
   >
-    <mat-form-field subscriptSizing="dynamic" [class.locked]="codeLocked()">
-      <mat-label>Code</mat-label>
-      <input matInput [formControl]="form.controls.code" [readonly]="codeLocked()" />
-      @if (codeLocked()) {
-        <mat-hint>The code of the ADMIN role cannot be changed.</mat-hint>
-      }
-      <mat-error>{{ errorMessage(form.controls.code, 'Code') }}</mat-error>
-    </mat-form-field>
-
-    <mat-form-field subscriptSizing="dynamic">
-      <mat-label>Description</mat-label>
-      <input matInput [formControl]="form.controls.description" />
-      <mat-error>{{ errorMessage(form.controls.description, 'Description') }}</mat-error>
-    </mat-form-field>
+    <app-code-description-fields
+      [code]="form.controls.code"
+      [description]="form.controls.description"
+      [codeLocked]="codeLocked()"
+      [lockedHint]="lockedHint()"
+    />
   </app-form-page>
 }

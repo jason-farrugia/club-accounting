@@ -1,4 +1,5 @@
 using ClubAccounting.Application.Tests.Authentication;
+using ClubAccounting.Application.Tests.Departments;
 using ClubAccounting.Application.Tests.Roles;
 using ClubAccounting.Application.Users;
 using ClubAccounting.Domain.Entities;
@@ -11,6 +12,7 @@ public class UserHandlerTests
 
     private readonly FakeUserRepository _users = new();
     private readonly FakeRoleRepository _roles = new();
+    private readonly FakeDepartmentRepository _departments = new();
     private readonly FakePasswordHasher _passwordHasher = new();
     private readonly User _admin = new("admin", "hash:old") { Id = 1 };
     private readonly User _caller = new("caller", "hash:old") { Id = CallerId };
@@ -40,6 +42,49 @@ public class UserHandlerTests
         Assert.Equal(UserStatus.Invalid, result.Status);
         Assert.Contains("roleIds", result.Errors!.Keys);
         Assert.Equal(0, _users.Saves);
+    }
+
+    [Fact]
+    public async Task An_accountant_is_saved_with_distinct_departments()
+    {
+        var accountant = _roles.Add("DEPTACC").Id;
+        var juniors = _departments.Add("JUNIORS").Id;
+
+        var result = await CreateAsync(Data("new", roleIds: [accountant], departmentIds: [juniors, juniors]));
+
+        Assert.Equal(UserStatus.Success, result.Status);
+        Assert.Equal([juniors], result.User!.DepartmentIds);
+        Assert.Equal([juniors], _users.SavedDepartmentIds);
+    }
+
+    [Theory]
+    [InlineData(true, new long[0], "Choose at least one department.")]
+    [InlineData(false, new long[] { 1 }, "Only users with the DEPTACC role can be assigned departments.")]
+    [InlineData(true, new long[] { 1, 99 }, "A chosen department does not exist.")]
+    public async Task Departments_must_fit_the_roles(bool isAccountant, long[] departmentIds, string message)
+    {
+        var accountant = _roles.Add("DEPTACC").Id;
+        _departments.Add("JUNIORS");
+        long[] roleIds = isAccountant ? [_administratorRole, accountant] : [_administratorRole];
+
+        var created = await CreateAsync(Data("new", roleIds: roleIds, departmentIds: departmentIds));
+        var updated = await UpdateAsync(CallerId, Data("caller", roleIds: roleIds, departmentIds: departmentIds));
+
+        Assert.All([created, updated], result =>
+        {
+            Assert.Equal(UserStatus.Invalid, result.Status);
+            Assert.Equal([message], result.Errors!["departmentIds"]);
+        });
+        Assert.Equal(0, _users.Saves);
+    }
+
+    [Fact]
+    public async Task Removing_the_role_clears_the_departments()
+    {
+        var result = await UpdateAsync(CallerId, Data("caller", roleIds: [_administratorRole]));
+
+        Assert.Equal(UserStatus.Success, result.Status);
+        Assert.Empty(_users.SavedDepartmentIds!);
     }
 
     [Theory]
@@ -133,19 +178,20 @@ public class UserHandlerTests
         string username,
         string email = "someone@club.org",
         string? password = "Abcdef1!",
-        long[]? roleIds = null)
+        long[]? roleIds = null,
+        long[]? departmentIds = null)
     {
-        return new UserData(username, "First", "Last", email, password, roleIds);
+        return new UserData(username, "First", "Last", email, password, roleIds, departmentIds);
     }
 
     private Task<UserResult> CreateAsync(UserData data)
     {
-        return new CreateUserHandler(_users, _roles, _passwordHasher).HandleAsync(data, CancellationToken.None);
+        return new CreateUserHandler(_users, _roles, _departments, _passwordHasher).HandleAsync(data, CancellationToken.None);
     }
 
     private Task<UserResult> UpdateAsync(long id, UserData data, string? version = "0")
     {
-        return new UpdateUserHandler(_users, _roles, _passwordHasher)
+        return new UpdateUserHandler(_users, _roles, _departments, _passwordHasher)
             .HandleAsync(CallerId, id, data, version, CancellationToken.None);
     }
 }

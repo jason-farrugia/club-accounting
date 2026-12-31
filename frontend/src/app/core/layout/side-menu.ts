@@ -7,13 +7,20 @@ interface MenuEntry {
   label: string;
   path: string;
   icon: string;
-  adminOnly?: boolean;
+  /** Who sees the entry; everyone when left out. */
+  visibleTo?: (user: CurrentUser) => boolean;
 }
 
 const ENTRIES: MenuEntry[] = [
   { label: 'Dashboard', path: '/dashboard', icon: 'dashboard' },
-  { label: 'Roles', path: '/roles', icon: 'roles', adminOnly: true },
-  { label: 'Users', path: '/users', icon: 'users', adminOnly: true },
+  { label: 'Roles', path: '/roles', icon: 'roles', visibleTo: (user) => user.isAdmin() },
+  { label: 'Users', path: '/users', icon: 'users', visibleTo: (user) => user.isAdmin() },
+  {
+    label: 'Departments',
+    path: '/departments',
+    icon: 'departments',
+    visibleTo: (user) => user.isAdmin() || user.isDepartmentAccountant(),
+  },
 ];
 
 @Component({
@@ -28,6 +35,6 @@ export class SideMenu {
   readonly chosen = output<void>();
 
   protected readonly entries = computed(() =>
-    ENTRIES.filter((entry) => !entry.adminOnly || this.currentUser.isAdmin()),
+    ENTRIES.filter((entry) => entry.visibleTo?.(this.currentUser) ?? true),
   );
 }

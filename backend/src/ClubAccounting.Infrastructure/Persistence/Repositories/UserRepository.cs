@@ -78,6 +78,7 @@ public class UserRepository(ClubAccountingDbContext dbContext) : IUserRepository
     public async Task<UserSaveOutcome> AddAsync(
         User user,
         IReadOnlyCollection<long> roleIds,
+        IReadOnlyCollection<long> departmentIds,
         CancellationToken cancellationToken)
     {
         try
@@ -87,6 +88,8 @@ public class UserRepository(ClubAccountingDbContext dbContext) : IUserRepository
 
             await AddAsync(user, cancellationToken);
             dbContext.UserRoles.AddRange(roleIds.Select(roleId => new UserRole(user.Id, roleId)));
+            dbContext.UserDepartments.AddRange(
+                departmentIds.Select(departmentId => new UserDepartment(user.Id, departmentId)));
             await dbContext.SaveChangesAsync(cancellationToken);
             await transaction.CommitAsync(cancellationToken);
 
@@ -95,13 +98,14 @@ public class UserRepository(ClubAccountingDbContext dbContext) : IUserRepository
         catch (DbUpdateException exception)
         {
             // The transaction is rolled back by now.
-            return await ExplainAsync(user, roleIds, exception, cancellationToken);
+            return await ExplainAsync(user, roleIds, departmentIds, exception, cancellationToken);
         }
     }
 
     public async Task<UserSaveOutcome> UpdateAsync(
         User user,
         IReadOnlyCollection<long> roleIds,
+        IReadOnlyCollection<long> departmentIds,
         CancellationToken cancellationToken)
     {
         var assignments = await dbContext.UserRoles
@@ -113,7 +117,17 @@ public class UserRepository(ClubAccountingDbContext dbContext) : IUserRepository
             .Where(roleId => assignments.All(userRole => userRole.RoleId != roleId))
             .Select(roleId => new UserRole(user.Id, roleId)));
 
-        // So that a change of the roles alone also gives the user a new version.
+        var departments = await dbContext.UserDepartments
+            .Where(userDepartment => userDepartment.UserId == user.Id)
+            .ToListAsync(cancellationToken);
+
+        dbContext.UserDepartments.RemoveRange(
+            departments.Where(userDepartment => !departmentIds.Contains(userDepartment.DepartmentId)));
+        dbContext.UserDepartments.AddRange(departmentIds
+            .Where(departmentId => departments.All(userDepartment => userDepartment.DepartmentId != departmentId))
+            .Select(departmentId => new UserDepartment(user.Id, departmentId)));
+
+        // So that a change of the roles or departments alone also gives the user a new version.
         dbContext.Entry(user).Property(entity => entity.UpdatedAt).IsModified = true;
 
         try
@@ -128,7 +142,7 @@ public class UserRepository(ClubAccountingDbContext dbContext) : IUserRepository
         }
         catch (DbUpdateException exception)
         {
-            return await ExplainAsync(user, roleIds, exception, cancellationToken);
+            return await ExplainAsync(user, roleIds, departmentIds, exception, cancellationToken);
         }
     }
 
@@ -156,10 +170,13 @@ public class UserRepository(ClubAccountingDbContext dbContext) : IUserRepository
         return descending ? users.OrderByDescending(key) : users.OrderBy(key);
     }
 
-    /// <summary>Another request may have taken a name or deleted a role after the use case checked.</summary>
+    /// <summary>
+    /// Another request may have taken a name or deleted a role or department after the use case checked.
+    /// </summary>
     private async Task<UserSaveOutcome> ExplainAsync(
         User user,
         IReadOnlyCollection<long> roleIds,
+        IReadOnlyCollection<long> departmentIds,
         DbUpdateException exception,
         CancellationToken cancellationToken)
     {
@@ -178,6 +195,13 @@ public class UserRepository(ClubAccountingDbContext dbContext) : IUserRepository
         if (await dbContext.Roles.CountAsync(role => roleIds.Contains(role.Id), cancellationToken) != roleIds.Count)
         {
             return UserSaveOutcome.UnknownRole;
+        }
+
+        if (await dbContext.Departments.CountAsync(
+            department => departmentIds.Contains(department.Id),
+            cancellationToken) != departmentIds.Count)
+        {
+            return UserSaveOutcome.UnknownDepartment;
         }
 
         throw new DbUpdateException("The user could not be saved.", exception);

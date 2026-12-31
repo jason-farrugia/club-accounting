@@ -10,8 +10,8 @@ using Microsoft.Extensions.Logging;
 namespace ClubAccounting.Infrastructure.Persistence;
 
 /// <summary>
-/// Makes sure on startup that the ADMIN role and the admin account exist and that the account holds the role.
-/// An existing role or account is never changed.
+/// Makes sure on startup that the ADMIN and DEPTACC roles and the admin account exist and that the account holds
+/// the ADMIN role. An existing role or account is never changed.
 /// </summary>
 public class AdminSeeder(
     IServiceScopeFactory scopeFactory,
@@ -19,13 +19,15 @@ public class AdminSeeder(
     ILogger<AdminSeeder> logger,
     bool isDevelopment) : IHostedService
 {
-    private const string RoleDescription = "Administrator";
+    private const string AdministratorDescription = "Administrator";
+    private const string DepartmentAccountantDescription = "Department Accountant";
     private const string DevelopmentPassword = "pass";
     private const string PasswordKey = "Admin:Password";
 
     public async Task StartAsync(CancellationToken cancellationToken)
     {
-        await EnsureRoleAsync(cancellationToken);
+        await EnsureRoleAsync(Role.AdministratorCode, AdministratorDescription, cancellationToken);
+        await EnsureRoleAsync(Role.DepartmentAccountantCode, DepartmentAccountantDescription, cancellationToken);
         await EnsureAdminAsync(cancellationToken);
         await EnsureAssignmentAsync(cancellationToken);
     }
@@ -35,13 +37,13 @@ public class AdminSeeder(
         return Task.CompletedTask;
     }
 
-    private Task EnsureRoleAsync(CancellationToken cancellationToken)
+    private Task EnsureRoleAsync(string code, string description, CancellationToken cancellationToken)
     {
         return EnsureAsync(
             async services => await services.GetRequiredService<IRoleRepository>()
-                .FindByCodeAsync(Role.AdministratorCode, cancellationToken) is not null,
+                .FindByCodeAsync(code, cancellationToken) is not null,
             services => services.GetRequiredService<IRoleRepository>()
-                .AddAsync(new Role(Role.AdministratorCode, RoleDescription), cancellationToken));
+                .AddAsync(new Role(code, description), cancellationToken));
     }
 
     private Task EnsureAdminAsync(CancellationToken cancellationToken)

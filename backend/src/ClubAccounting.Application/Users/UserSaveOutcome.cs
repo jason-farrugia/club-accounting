@@ -6,5 +6,6 @@ public enum UserSaveOutcome
     DuplicateUsername,
     DuplicateEmail,
     UnknownRole,
+    UnknownDepartment,
     Stale,
 }

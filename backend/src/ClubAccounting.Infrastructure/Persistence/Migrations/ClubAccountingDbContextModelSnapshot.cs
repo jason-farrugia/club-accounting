@@ -16,7 +16,7 @@ partial class ClubAccountingDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261231162117_AddUserMaintenance";
+    public override string LastMigrationId => "20261231172733_AddDepartments";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -26,6 +26,54 @@ partial class ClubAccountingDbContextModelSnapshot : ModelSnapshot
             .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
         SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
+
+        modelBuilder.Entity("ClubAccounting.Domain.Entities.Department", b =>
+            {
+                var id = b.Property<long>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("bigint");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+
+                b.Property<string>("Code")
+                    .IsRequired()
+                    .HasMaxLength(10)
+                    .HasColumnType("nvarchar(10)");
+
+                b.Property<DateTime>("CreatedAt")
+                    .HasColumnType("datetime2");
+
+                b.Property<string>("Description")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("nvarchar(100)");
+
+                b.Property<string>("NormalizedCode")
+                    .IsRequired()
+                    .HasMaxLength(10)
+                    .HasColumnType("nvarchar(10)");
+
+                b.Property<string>("NormalizedDescription")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("nvarchar(100)");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion");
+
+                b.Property<DateTime>("UpdatedAt")
+                    .HasColumnType("datetime2");
+
+                b.HasKey("Id");
+
+                b.HasIndex("NormalizedCode")
+                    .IsUnique();
+
+                b.ToTable("Departments");
+            });
 
         modelBuilder.Entity("ClubAccounting.Domain.Entities.RefreshToken", b =>
             {
@@ -187,6 +235,42 @@ partial class ClubAccountingDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("Users");
             });
 
+        modelBuilder.Entity("ClubAccounting.Domain.Entities.UserDepartment", b =>
+            {
+                var id = b.Property<long>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("bigint");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+
+                b.Property<DateTime>("CreatedAt")
+                    .HasColumnType("datetime2");
+
+                b.Property<long>("DepartmentId")
+                    .HasColumnType("bigint");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion");
+
+                b.Property<DateTime>("UpdatedAt")
+                    .HasColumnType("datetime2");
+
+                b.Property<long>("UserId")
+                    .HasColumnType("bigint");
+
+                b.HasKey("Id");
+
+                b.HasIndex("DepartmentId");
+
+                b.HasIndex("UserId", "DepartmentId")
+                    .IsUnique();
+
+                b.ToTable("UserDepartments");
+            });
+
         modelBuilder.Entity("ClubAccounting.Domain.Entities.UserPhoto", b =>
             {
                 var id = b.Property<long>("Id")
@@ -265,6 +349,21 @@ partial class ClubAccountingDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("ClubAccounting.Domain.Entities.RefreshToken", b =>
             {
+                b.HasOne("ClubAccounting.Domain.Entities.User", null)
+                    .WithMany()
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+            });
+
+        modelBuilder.Entity("ClubAccounting.Domain.Entities.UserDepartment", b =>
+            {
+                b.HasOne("ClubAccounting.Domain.Entities.Department", null)
+                    .WithMany()
+                    .HasForeignKey("DepartmentId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
                 b.HasOne("ClubAccounting.Domain.Entities.User", null)
                     .WithMany()
                     .HasForeignKey("UserId")

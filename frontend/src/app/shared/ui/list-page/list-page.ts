@@ -65,6 +65,8 @@ export class ListPage<T extends ListRecord> implements OnInit {
   readonly load = input.required<(query: ListQuery) => Observable<PagedResult<T>>>();
   readonly editLink = input.required<(row: T) => string | unknown[]>();
   readonly rowName = input.required<(row: T) => string>();
+  /** For a user who may only look: no New action and no row actions. */
+  readonly readOnly = input(false);
   readonly canDelete = input<(row: T) => boolean>(() => true);
   readonly rowAction = input<(row: T) => RowAction | null>(() => null);
   readonly deleteChosen = output<T>();

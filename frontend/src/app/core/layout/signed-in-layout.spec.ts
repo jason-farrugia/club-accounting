@@ -37,6 +37,7 @@ describe('SignedInLayout', () => {
               { path: 'dashboard', component: Page },
               { path: 'roles/new', component: Page },
               { path: 'users/:id', component: Page },
+              { path: 'departments/:id', component: Page },
             ],
           },
         ]),
@@ -81,10 +82,10 @@ describe('SignedInLayout', () => {
   const drawerOpen = () =>
     element.querySelector('mat-sidenav')!.classList.contains('mat-drawer-opened');
 
-  it('offers an administrator Dashboard, Roles and Users', async () => {
+  it('offers an administrator every entry', async () => {
     await render(['ADMIN']);
 
-    expect(entries()).toEqual(['Dashboard', 'Roles', 'Users']);
+    expect(entries()).toEqual(['Dashboard', 'Roles', 'Users', 'Departments']);
     expect(current()).toBe('Dashboard');
     expect(element.textContent).toContain('Club Accounting');
     expect(element.textContent).toContain('A page');
@@ -95,6 +96,24 @@ describe('SignedInLayout', () => {
     await render([]);
 
     expect(entries()).toEqual(['Dashboard']);
+  });
+
+  it('offers a Department Accountant Dashboard and Departments', async () => {
+    await render(['DEPTACC']);
+
+    expect(entries()).toEqual(['Dashboard', 'Departments']);
+  });
+
+  it('offers an administrator who is also an accountant every entry once', async () => {
+    await render(['ADMIN', 'DEPTACC']);
+
+    expect(entries()).toEqual(['Dashboard', 'Roles', 'Users', 'Departments']);
+  });
+
+  it('highlights Departments on a department form', async () => {
+    await render(['ADMIN'], '/departments/3');
+
+    expect(current()).toBe('Departments');
   });
 
   it('keeps the section highlighted on a sub-page', async () => {

@@ -17,6 +17,10 @@ public class ClubAccountingDbContext(
 
     public DbSet<UserRole> UserRoles => Set<UserRole>();
 
+    public DbSet<Department> Departments => Set<Department>();
+
+    public DbSet<UserDepartment> UserDepartments => Set<UserDepartment>();
+
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
         optionsBuilder.AddInterceptors(auditingInterceptor);

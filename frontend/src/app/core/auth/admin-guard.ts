@@ -8,5 +8,5 @@ export const adminGuard: CanActivateFn = () => {
   const router = inject(Router);
   return inject(CurrentUser)
     .load()
-    .pipe(map((isAdmin) => isAdmin || router.createUrlTree(['/dashboard'])));
+    .pipe(map(({ isAdmin }) => isAdmin || router.createUrlTree(['/dashboard'])));
 };

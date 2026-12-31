@@ -2,13 +2,14 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { EMPTY, expand, map, Observable, reduce } from 'rxjs';
 import { ListQuery, PagedResult } from '../../shared/ui/list-page/list-types';
-import { RoleOption, User, UserInput } from './user';
+import { Option, User, UserInput } from './user';
 
 export const USERS_URL = '/api/users';
 export const ROLE_OPTIONS_URL = '/api/roles';
+export const DEPARTMENT_OPTIONS_URL = '/api/departments';
 
 /** The most the server gives at once. */
-const ROLE_PAGE_SIZE = 100;
+const OPTION_PAGE_SIZE = 100;
 
 @Service()
 export class UserApi {
@@ -43,19 +44,28 @@ export class UserApi {
   }
 
   /** Every role, by code, however many pages that takes. */
-  roles(): Observable<RoleOption[]> {
+  roles(): Observable<Option[]> {
+    return this.allOptions(ROLE_OPTIONS_URL);
+  }
+
+  /** Every department, by code, however many pages that takes. */
+  departments(): Observable<Option[]> {
+    return this.allOptions(DEPARTMENT_OPTIONS_URL);
+  }
+
+  private allOptions(optionsUrl: string): Observable<Option[]> {
     const fetch = (page: number) =>
       this.http
-        .get<PagedResult<RoleOption>>(ROLE_OPTIONS_URL, {
-          params: { page, pageSize: ROLE_PAGE_SIZE },
+        .get<PagedResult<Option>>(optionsUrl, {
+          params: { page, pageSize: OPTION_PAGE_SIZE },
         })
         .pipe(map((result) => ({ ...result, page })));
 
     return fetch(1).pipe(
       expand(({ page, totalCount }) =>
-        page * ROLE_PAGE_SIZE < totalCount ? fetch(page + 1) : EMPTY,
+        page * OPTION_PAGE_SIZE < totalCount ? fetch(page + 1) : EMPTY,
       ),
-      reduce((all: RoleOption[], { items }) => all.concat(items), []),
+      reduce((all: Option[], { items }) => all.concat(items), []),
     );
   }
 }

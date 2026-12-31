@@ -42,6 +42,8 @@ export class DataTable<T extends ListRecord> {
   readonly editLink = input.required<(row: T) => string | unknown[]>();
   readonly canDelete = input.required<(row: T) => boolean>();
   readonly rowName = input.required<(row: T) => string>();
+  /** Leaves out the row actions. */
+  readonly readOnly = input(false);
 
   readonly sortChange = output<SortChange>();
   readonly pageChange = output<PageChange>();
@@ -51,10 +53,10 @@ export class DataTable<T extends ListRecord> {
   readonly actionChosen = output<T>();
 
   protected readonly pageSizes = PAGE_SIZES;
-  protected readonly columnIds = computed(() => [
-    ...this.columns().map((column) => column.key),
-    'actions',
-  ]);
+  protected readonly columnIds = computed(() => {
+    const ids = this.columns().map((column) => column.key);
+    return this.readOnly() ? ids : [...ids, 'actions'];
+  });
 
   protected changeSort({ active, direction }: Sort): void {
     this.sortChange.emit({ sort: active, direction: direction === 'desc' ? 'desc' : 'asc' });

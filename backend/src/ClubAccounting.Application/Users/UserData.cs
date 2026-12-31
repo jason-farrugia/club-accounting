@@ -7,4 +7,5 @@ public record UserData(
     string? LastName,
     string? Email,
     string? Password,
-    IReadOnlyList<long>? RoleIds);
+    IReadOnlyList<long>? RoleIds,
+    IReadOnlyList<long>? DepartmentIds = null);

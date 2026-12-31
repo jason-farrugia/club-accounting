@@ -64,7 +64,7 @@ public static class RoleEndpoints
         {
             RoleStatus.Success => TypedResults.Created($"{Url}/{result.Role!.Id}", RoleResponse.From(result.Role)),
             RoleStatus.Invalid => TypedResults.ValidationProblem(result.Errors!),
-            _ => RoleProblems.ForSave(result.Status),
+            _ => RoleProblems.ForSave(result),
         };
     }
 
@@ -86,7 +86,7 @@ public static class RoleEndpoints
             RoleStatus.Success => TypedResults.Ok(RoleResponse.From(result.Role!)),
             RoleStatus.Invalid => TypedResults.ValidationProblem(result.Errors!),
             RoleStatus.NotFound => TypedResults.NotFound(),
-            _ => RoleProblems.ForSave(result.Status),
+            _ => RoleProblems.ForSave(result),
         };
     }
 
@@ -95,13 +95,13 @@ public static class RoleEndpoints
         DeleteRoleHandler handler,
         CancellationToken cancellationToken)
     {
-        var status = await handler.HandleAsync(id, cancellationToken);
+        var result = await handler.HandleAsync(id, cancellationToken);
 
-        return status switch
+        return result.Status switch
         {
             RoleStatus.Success => TypedResults.NoContent(),
             RoleStatus.NotFound => TypedResults.NotFound(),
-            _ => RoleProblems.ForDelete(status),
+            _ => RoleProblems.ForDelete(result),
         };
     }
 }

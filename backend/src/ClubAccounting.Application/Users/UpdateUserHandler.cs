@@ -1,11 +1,16 @@
 using System.Globalization;
 using ClubAccounting.Application.Authentication;
+using ClubAccounting.Application.Departments;
 using ClubAccounting.Application.Roles;
 using ClubAccounting.Domain.Entities;
 
 namespace ClubAccounting.Application.Users;
 
-public class UpdateUserHandler(IUserRepository users, IRoleRepository roles, IPasswordHasher passwordHasher)
+public class UpdateUserHandler(
+    IUserRepository users,
+    IRoleRepository roles,
+    IDepartmentRepository departments,
+    IPasswordHasher passwordHasher)
 {
     /// <param name="callerId">The signed-in user, who must keep their own ADMIN role.</param>
     /// <param name="version">The row version that was read, as a decimal number.</param>
@@ -23,6 +28,12 @@ public class UpdateUserHandler(IUserRepository users, IRoleRepository roles, IPa
         if (chosen.Count != input.RoleIds.Count)
         {
             errors[UserRoleCheck.Field] = [UserRoleCheck.Message];
+        }
+
+        if (await UserDepartmentCheck.FindProblemAsync(input.DepartmentIds, chosen, departments, cancellationToken)
+            is { } departmentProblem)
+        {
+            errors[UserDepartmentCheck.Field] = [departmentProblem];
         }
 
         if (!ulong.TryParse(version, NumberStyles.None, CultureInfo.InvariantCulture, out var readVersion))
@@ -75,12 +86,13 @@ public class UpdateUserHandler(IUserRepository users, IRoleRepository roles, IPa
             user.SetPasswordHash(passwordHasher.Hash(input.Password));
         }
 
-        return await users.UpdateAsync(user, input.RoleIds, cancellationToken) switch
+        return await users.UpdateAsync(user, input.RoleIds, input.DepartmentIds, cancellationToken) switch
         {
-            UserSaveOutcome.Saved => new UserResult(UserStatus.Success, new UserDetails(user, chosen)),
+            UserSaveOutcome.Saved => new UserResult(UserStatus.Success, new UserDetails(user, chosen, input.DepartmentIds)),
             UserSaveOutcome.DuplicateUsername => new UserResult(UserStatus.DuplicateUsername),
             UserSaveOutcome.DuplicateEmail => new UserResult(UserStatus.DuplicateEmail),
             UserSaveOutcome.UnknownRole => UserRoleCheck.Unknown(),
+            UserSaveOutcome.UnknownDepartment => UserDepartmentCheck.Unknown(),
             _ => new UserResult(UserStatus.Stale),
         };
     }

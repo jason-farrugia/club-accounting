@@ -19,7 +19,7 @@ public sealed class UserEndpointTests : IAsyncLifetime
     public async Task InitializeAsync()
     {
         _client = await _factory.SignInAsync("admin", "pass");
-        _administratorRole = await _factory.QueryAsync(db => db.Roles.Select(role => role.Id).SingleAsync());
+        _administratorRole = await _factory.QueryAsync(db => db.Roles.Where(role => role.Code == "ADMIN").Select(role => role.Id).SingleAsync());
     }
 
     public Task DisposeAsync()
@@ -43,6 +43,118 @@ public sealed class UserEndpointTests : IAsyncLifetime
         Assert.Equal(("jcarter", "First", "Last", "jcarter@club.org", true), (read.Username, read.FirstName, read.LastName, read.Email, read.IsActive));
         Assert.Equal(["ADMIN", "CHAIR"], read.Roles.Select(role => role.Code));
         await _factory.SignInAsync("jcarter", Password);
+    }
+
+    [Fact]
+    public async Task Departments_are_assigned_replaced_and_read_back()
+    {
+        var accountant = await AccountantRoleAsync();
+        var juniors = await AddDepartmentAsync("JUNIORS");
+        var seniors = await AddDepartmentAsync("SENIORS");
+        var youth = await AddDepartmentAsync("YOUTH");
+
+        var response = await _client.PostUserAsync("jcarter", roleIds: [accountant], departmentIds: [seniors, juniors]);
+
+        response.EnsureSuccessStatusCode();
+        var created = (await response.Content.ReadFromJsonAsync<UserResponse>())!;
+        var read = await ReadAsync(created.Id);
+        Assert.Equal([juniors, seniors], read.DepartmentIds);
+        var listed = await _client.GetFromJsonAsync<PagedResponse<UserResponse>>($"{Url}?search=jcarter");
+        Assert.Equal([juniors, seniors], Assert.Single(listed!.Items).DepartmentIds);
+
+        (await _client.PutUserAsync(read, departmentIds: [youth, seniors])).EnsureSuccessStatusCode();
+        Assert.Equal([seniors, youth], (await ReadAsync(created.Id)).DepartmentIds);
+    }
+
+    [Fact]
+    public async Task A_change_of_departments_alone_marks_the_user_as_changed()
+    {
+        var accountant = await AccountantRoleAsync();
+        var juniors = await AddDepartmentAsync("JUNIORS");
+        var seniors = await AddDepartmentAsync("SENIORS");
+        var response = await _client.PostUserAsync("jcarter", roleIds: [accountant], departmentIds: [juniors]);
+        var user = (await response.Content.ReadFromJsonAsync<UserResponse>())!;
+        var before = await StoredAsync(user.Id);
+
+        (await _client.PutUserAsync(user, departmentIds: [seniors])).EnsureSuccessStatusCode();
+
+        Assert.True((await StoredAsync(user.Id)).UpdatedAt > before.UpdatedAt);
+    }
+
+    [Fact]
+    public async Task Deactivating_and_reactivating_keep_the_departments()
+    {
+        var accountant = await AccountantRoleAsync();
+        var juniors = await AddDepartmentAsync("JUNIORS");
+        var response = await _client.PostUserAsync("jcarter", roleIds: [accountant], departmentIds: [juniors]);
+        var user = (await response.Content.ReadFromJsonAsync<UserResponse>())!;
+
+        await SetActiveAsync(user.Id, "deactivate");
+        await SetActiveAsync(user.Id, "reactivate");
+
+        Assert.Equal([juniors], (await ReadAsync(user.Id)).DepartmentIds);
+    }
+
+    [Fact]
+    public async Task Refused_departments_store_nothing()
+    {
+        var accountant = await AccountantRoleAsync();
+        var juniors = await AddDepartmentAsync("JUNIORS");
+
+        await AssertDepartmentErrorAsync(
+            await _client.PostUserAsync("jcarter", roleIds: [accountant]),
+            "Choose at least one department.");
+        await AssertDepartmentErrorAsync(
+            await _client.PostUserAsync("jcarter", departmentIds: [juniors]),
+            "Only users with the DEPTACC role can be assigned departments.");
+        await AssertDepartmentErrorAsync(
+            await _client.PostUserAsync("jcarter", roleIds: [accountant], departmentIds: [juniors, 99]),
+            "A chosen department does not exist.");
+
+        Assert.Equal(1, await _factory.QueryAsync(db => db.Users.CountAsync()));
+        Assert.False(await _factory.QueryAsync(db => db.UserDepartments.AnyAsync()));
+    }
+
+    [Fact]
+    public async Task Removing_the_role_removes_the_assignments_and_frees_the_department()
+    {
+        var accountant = await AccountantRoleAsync();
+        var juniors = await AddDepartmentAsync("JUNIORS");
+        var response = await _client.PostUserAsync("jcarter", roleIds: [accountant], departmentIds: [juniors]);
+        var user = (await response.Content.ReadFromJsonAsync<UserResponse>())!;
+
+        (await _client.PutUserAsync(user, roleIds: [], departmentIds: [])).EnsureSuccessStatusCode();
+
+        Assert.Empty((await ReadAsync(user.Id)).DepartmentIds);
+        Assert.Equal(
+            HttpStatusCode.NoContent,
+            (await _client.DeleteAsync($"/api/departments/{juniors}")).StatusCode);
+    }
+
+    private static async Task AssertDepartmentErrorAsync(HttpResponseMessage response, string message)
+    {
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        var errors = (await response.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("errors");
+        Assert.Equal(message, errors.GetProperty("departmentIds")[0].GetString());
+    }
+
+    private Task<long> AccountantRoleAsync()
+    {
+        return _factory.QueryAsync(db => db.Roles.Where(role => role.Code == "DEPTACC")
+            .Select(role => role.Id)
+            .SingleAsync());
+    }
+
+    private Task<long> AddDepartmentAsync(string code)
+    {
+        return _factory.QueryAsync(async db =>
+        {
+            var department = new Department(code, code);
+            db.Departments.Add(department);
+            await db.SaveChangesAsync();
+
+            return department.Id;
+        });
     }
 
     [Fact]
@@ -123,7 +235,7 @@ public sealed class UserEndpointTests : IAsyncLifetime
 
         var response = await _client.PutAsJsonAsync(
             $"{Url}/{admin.Id}",
-            new UpdateUserRequest("admin", null, "Last", "a@club.org", null, [_administratorRole], admin.Version));
+            new UpdateUserRequest("admin", null, "Last", "a@club.org", null, [_administratorRole], [], admin.Version));
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
         (await _client.PutUserAsync(admin, email: "ada@club.org")).EnsureSuccessStatusCode();
@@ -164,7 +276,7 @@ public sealed class UserEndpointTests : IAsyncLifetime
         if (method == "PUT")
         {
             request.Content = JsonContent.Create(
-                new UpdateUserRequest("u", "f", "l", "a@b.org", null, [], "0"));
+                new UpdateUserRequest("u", "f", "l", "a@b.org", null, [], [], "0"));
         }
 
         Assert.Equal(HttpStatusCode.NotFound, (await _client.SendAsync(request)).StatusCode);

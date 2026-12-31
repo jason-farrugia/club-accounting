@@ -12,6 +12,7 @@ public record UserResponse(
     string? Email,
     bool IsActive,
     IReadOnlyList<UserRoleResponse> Roles,
+    IReadOnlyList<long> DepartmentIds,
     string Version)
 {
     public static UserResponse From(UserDetails details)
@@ -26,6 +27,7 @@ public record UserResponse(
             user.Email,
             user.IsActive,
             [.. details.Roles.Select(role => new UserRoleResponse(role.Id, role.Code))],
+            details.DepartmentIds,
             user.RowVersion.ToString(CultureInfo.InvariantCulture));
     }
 }

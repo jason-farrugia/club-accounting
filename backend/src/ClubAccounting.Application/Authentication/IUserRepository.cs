@@ -16,16 +16,24 @@ public interface IUserRepository
 
     Task AddAsync(User user, CancellationToken cancellationToken);
 
-    /// <summary>Adds the user and gives them the roles, or does neither.</summary>
-    Task<UserSaveOutcome> AddAsync(User user, IReadOnlyCollection<long> roleIds, CancellationToken cancellationToken);
+    /// <summary>Adds the user with the roles and departments, or does nothing.</summary>
+    Task<UserSaveOutcome> AddAsync(
+        User user,
+        IReadOnlyCollection<long> roleIds,
+        IReadOnlyCollection<long> departmentIds,
+        CancellationToken cancellationToken);
 
     /// <summary>
-    /// Saves the changes made to a user returned by this repository and replaces their roles. The user counts as
-    /// changed also when only the roles differ.
+    /// Saves the changes made to a user returned by this repository and replaces their roles and departments. The
+    /// user counts as changed also when only those differ.
     /// </summary>
-    Task<UserSaveOutcome> UpdateAsync(User user, IReadOnlyCollection<long> roleIds, CancellationToken cancellationToken);
+    Task<UserSaveOutcome> UpdateAsync(
+        User user,
+        IReadOnlyCollection<long> roleIds,
+        IReadOnlyCollection<long> departmentIds,
+        CancellationToken cancellationToken);
 
-    /// <summary>Saves the changes made to a user returned by this repository, leaving the roles alone.</summary>
+    /// <summary>Saves the changes made to a user returned by this repository, leaving the roles and departments alone.</summary>
     /// <returns>
     /// <see cref="UserSaveOutcome.Saved"/>, or <see cref="UserSaveOutcome.Stale"/> when the user was changed in the
     /// meantime. The user then holds the stored values again.

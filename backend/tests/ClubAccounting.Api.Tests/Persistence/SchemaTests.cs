@@ -111,7 +111,7 @@ public class SchemaTests
         var assignments = await factory.QueryAsync(async db =>
         {
             var admin = await db.Users.SingleAsync();
-            var adminRole = await db.Roles.SingleAsync();
+            var adminRole = await db.Roles.SingleAsync(role => role.Code == "ADMIN");
             var user = new User("other", "hash");
             var role = new Role("CHAIR", "Chair");
             db.AddRange(user, role);
@@ -132,6 +132,54 @@ public class SchemaTests
         using var factory = new ApiFactory();
 
         await Assert.ThrowsAsync<SqliteException>(() => factory.QueryAsync(db => db.Roles.ExecuteDeleteAsync()));
+    }
+
+    [Fact]
+    public async Task A_department_code_differing_only_in_case_is_rejected()
+    {
+        using var factory = new ApiFactory();
+
+        await Assert.ThrowsAsync<DbUpdateException>(() => factory.QueryAsync(db =>
+        {
+            db.Departments.AddRange(new Department("juniors", "First"), new Department("JUNIORS", "Second"));
+
+            return db.SaveChangesAsync();
+        }));
+    }
+
+    [Fact]
+    public async Task A_duplicate_department_assignment_is_rejected()
+    {
+        using var factory = new ApiFactory();
+
+        await Assert.ThrowsAsync<DbUpdateException>(() => factory.QueryAsync(async db =>
+        {
+            var userId = (await db.Users.SingleAsync()).Id;
+            var department = new Department("JUNIORS", "Juniors");
+            db.Add(department);
+            await db.SaveChangesAsync();
+            db.AddRange(new UserDepartment(userId, department.Id), new UserDepartment(userId, department.Id));
+
+            return await db.SaveChangesAsync();
+        }));
+    }
+
+    [Fact]
+    public async Task The_database_refuses_to_delete_an_assigned_department()
+    {
+        using var factory = new ApiFactory();
+        await factory.QueryAsync(async db =>
+        {
+            var userId = (await db.Users.SingleAsync()).Id;
+            var department = new Department("JUNIORS", "Juniors");
+            db.Add(department);
+            await db.SaveChangesAsync();
+            db.Add(new UserDepartment(userId, department.Id));
+
+            return await db.SaveChangesAsync();
+        });
+
+        await Assert.ThrowsAsync<SqliteException>(() => factory.QueryAsync(db => db.Departments.ExecuteDeleteAsync()));
     }
 
     [Fact]

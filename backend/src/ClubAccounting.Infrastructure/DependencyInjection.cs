@@ -1,4 +1,5 @@
 using ClubAccounting.Application.Authentication;
+using ClubAccounting.Application.Departments;
 using ClubAccounting.Application.Roles;
 using ClubAccounting.Application.Users;
 using ClubAccounting.Infrastructure.Authentication;
@@ -43,6 +44,7 @@ public static class DependencyInjection
         services.AddScoped<IRefreshTokenRepository, RefreshTokenRepository>();
 
         services.AddScoped<IRoleRepository, RoleRepository>();
+        services.AddScoped<IDepartmentRepository, DepartmentRepository>();
 
         services.AddSingleton<IPasswordHasher, PasswordHasherAdapter>();
         services.AddSingleton<ITokenIssuer, JwtTokenIssuer>();

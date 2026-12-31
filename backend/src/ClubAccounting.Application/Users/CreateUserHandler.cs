@@ -1,10 +1,15 @@
 using ClubAccounting.Application.Authentication;
+using ClubAccounting.Application.Departments;
 using ClubAccounting.Application.Roles;
 using ClubAccounting.Domain.Entities;
 
 namespace ClubAccounting.Application.Users;
 
-public class CreateUserHandler(IUserRepository users, IRoleRepository roles, IPasswordHasher passwordHasher)
+public class CreateUserHandler(
+    IUserRepository users,
+    IRoleRepository roles,
+    IDepartmentRepository departments,
+    IPasswordHasher passwordHasher)
 {
     public async Task<UserResult> HandleAsync(UserData data, CancellationToken cancellationToken)
     {
@@ -15,6 +20,12 @@ public class CreateUserHandler(IUserRepository users, IRoleRepository roles, IPa
         if (chosen.Count != input.RoleIds.Count)
         {
             errors[UserRoleCheck.Field] = [UserRoleCheck.Message];
+        }
+
+        if (await UserDepartmentCheck.FindProblemAsync(input.DepartmentIds, chosen, departments, cancellationToken)
+            is { } departmentProblem)
+        {
+            errors[UserDepartmentCheck.Field] = [departmentProblem];
         }
 
         if (errors.Count > 0)
@@ -36,12 +47,13 @@ public class CreateUserHandler(IUserRepository users, IRoleRepository roles, IPa
         user.SetName(input.FirstName, input.LastName);
         user.SetEmail(input.Email);
 
-        return await users.AddAsync(user, input.RoleIds, cancellationToken) switch
+        return await users.AddAsync(user, input.RoleIds, input.DepartmentIds, cancellationToken) switch
         {
-            UserSaveOutcome.Saved => new UserResult(UserStatus.Success, new UserDetails(user, chosen)),
+            UserSaveOutcome.Saved => new UserResult(UserStatus.Success, new UserDetails(user, chosen, input.DepartmentIds)),
             UserSaveOutcome.DuplicateUsername => new UserResult(UserStatus.DuplicateUsername),
             UserSaveOutcome.DuplicateEmail => new UserResult(UserStatus.DuplicateEmail),
             UserSaveOutcome.UnknownRole => UserRoleCheck.Unknown(),
+            UserSaveOutcome.UnknownDepartment => UserDepartmentCheck.Unknown(),
             var outcome => throw new InvalidOperationException($"Adding a user cannot end as {outcome}."),
         };
     }

@@ -7,32 +7,30 @@ namespace ClubAccounting.Api.Roles;
 public static class RoleProblems
 {
     public const string DuplicateCode = "A role with this code already exists.";
-    public const string AdministratorDelete = "The ADMIN role cannot be deleted.";
-    public const string AdministratorCodeChange = "The code of the ADMIN role cannot be changed.";
     public const string InUse = "The role cannot be deleted because users have it.";
     public const string Stale = "This role was changed by someone else. Reload it and try again.";
 
-    public static ProblemHttpResult ForSave(RoleStatus status)
+    public static ProblemHttpResult ForSave(RoleResult result)
     {
-        return status switch
+        return result.Status switch
         {
             // "field" lets the form place the message without reading the title.
             RoleStatus.DuplicateCode => Conflict(
                 DuplicateCode,
                 new Dictionary<string, object?> { ["field"] = "code" }),
-            RoleStatus.ProtectedRole => Conflict(AdministratorCodeChange),
+            RoleStatus.ProtectedRole => Conflict($"The code of the {result.Role!.NormalizedCode} role cannot be changed."),
             RoleStatus.Stale => Conflict(Stale),
-            _ => throw new ArgumentOutOfRangeException(nameof(status), status, null),
+            _ => throw new ArgumentOutOfRangeException(nameof(result), result.Status, null),
         };
     }
 
-    public static ProblemHttpResult ForDelete(RoleStatus status)
+    public static ProblemHttpResult ForDelete(RoleResult result)
     {
-        return status switch
+        return result.Status switch
         {
-            RoleStatus.ProtectedRole => Conflict(AdministratorDelete),
+            RoleStatus.ProtectedRole => Conflict($"The {result.Role!.NormalizedCode} role cannot be deleted."),
             RoleStatus.InUse => Conflict(InUse),
-            _ => throw new ArgumentOutOfRangeException(nameof(status), status, null),
+            _ => throw new ArgumentOutOfRangeException(nameof(result), result.Status, null),
         };
     }
 
