@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:29bde9c21d8e416802511c77460884c7e77f91a58e65b0d19cea0c07fa0b6035",
+  "claims": [
+    {
+      "id": "claim_2cd222d363374109997f7ab4011cf810",
+      "statement": "Only the back-end API in backend/ exists so far, and it requires .NET SDK 11.0.101 or later.",
+      "evidence": [
+        {
+          "resource": "repo://Readme.md",
+          "version": "repo-file-v1:sha256:2009c4503e8a78c11af0f9524e2c82a81ae16ff4f230f98f3b722bfa082d8575"
+        },
+        {
+          "resource": "repo://backend/global.json",
+          "version": "repo-file-v1:sha256:3fc49887861c1cc7cb36cb2f081208424e53c47e6bf797411ca1d3955750da2a"
+        }
+      ]
+    },
+    {
+      "id": "claim_8a6496c8a71d49ada2cb1b34a7888f5c",
+      "statement": "The Development launch profile listens on http://localhost:5171.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.Api/Properties/launchSettings.json",
+          "version": "repo-file-v1:sha256:f1aceb56e174e327d314652221d1fd6efa98debc2416e2c690f33b352103886e"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-30T14:10:58.669Z"
+  }
+}

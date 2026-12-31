@@ -1,0 +1,66 @@
+---
+type: feature
+title: Login and access tokens
+description: How POST /api/auth/login works, what it returns, how access tokens are validated and how the JWT signing key is configured.
+tags: [authentication, jwt, api]
+verified:
+  - by: openwiki/0.9.0
+    at: 2026-12-30T14:10:58.669Z
+sources:
+  - id: openwiki-source-c6d84c2a1458225d3e84ae3f
+    resource: repo://backend/src/ClubAccounting.Api/Authentication/AuthenticationRegistration.cs
+  - id: openwiki-source-272d7b7d07be6e3a97809d3d
+    resource: repo://backend/src/ClubAccounting.Api/Authentication/JwtBearerSetup.cs
+  - id: openwiki-source-28f4eae072aa756c4e933db9
+    resource: repo://backend/src/ClubAccounting.Api/Authentication/LoginEndpoint.cs
+  - id: openwiki-source-731d93f09c45a4197306beac
+    resource: repo://backend/src/ClubAccounting.Application/Authentication/JwtSettings.cs
+  - id: openwiki-source-0ec02eb03588574dab99402f
+    resource: repo://backend/src/ClubAccounting.Application/Authentication/LoginHandler.cs
+  - id: openwiki-source-8aaf7395b8f491e1a1c863d0
+    resource: repo://backend/src/ClubAccounting.Infrastructure/Authentication/JwtSettingsSetup.cs
+  - id: openwiki-source-cc3cb1091a62905aff307a55
+    resource: repo://backend/src/ClubAccounting.Infrastructure/Authentication/JwtSettingsValidator.cs
+  - id: openwiki-source-e9ae0e63ac9ded430bed8cc0
+    resource: repo://backend/src/ClubAccounting.Infrastructure/Authentication/JwtTokenIssuer.cs
+generated: { by: "copilot", at: "2026-12-30T14:10:58.669Z" }
+---
+
+# Login and access tokens
+
+## Endpoint
+
+`POST /api/auth/login` is anonymous and takes `{ "username", "password" }`.
+
+| Outcome | Response |
+| --- | --- |
+| Correct credentials | `200` with `accessToken`, `refreshToken`, `expiresIn` (seconds) |
+| Missing or blank username or password | `400` validation problem |
+| Unknown username or wrong password | `403` ProblemDetails, title `Invalid username or password.` |
+
+The endpoint returns `403` itself rather than calling `Forbid()`, which would go through the bearer handler and write no body. `401` is reserved for invalid access tokens, so a client can treat it as "session not valid".
+
+## Flow
+
+`LoginHandler` looks up the user (case-insensitively, see [persistence](persistence.md)) and verifies the password. For an unknown user it verifies against a dummy hash, so both failures take comparable time. On success it issues both tokens and stores only the refresh token's hash and expiry.
+
+## Tokens
+
+- **Access token:** an HS256 JWT with issuer and audience `ClubAccounting` and claims `sub` (user id), `unique_name` and `jti`. Default lifetime 15 minutes (`Jwt:AccessTokenLifetime`).
+- **Refresh token:** 32 random bytes, base64url encoded; its SHA-256 hex digest is stored. Default lifetime 7 days (`Jwt:RefreshTokenLifetime`).
+
+There is no refresh exchange, logout or revocation yet, so an issued refresh token cannot currently be used for anything.
+
+Passwords are hashed with ASP.NET Core's `PasswordHasher<T>` (salted); full Identity is not used.
+
+## Protected endpoints
+
+A fallback authorization policy requires an authenticated user on every endpoint without its own authorization metadata. New endpoints are therefore protected by default; anonymous ones need `AllowAnonymous()`. Validation checks signature, algorithm, issuer, audience and lifetime with no clock skew. Inbound claim mapping is off, and `unique_name` is the identity name.
+
+## Signing key
+
+`Jwt:SigningKey` must be at least 32 bytes. In Development, a missing key is replaced by a random one at each start, so tokens do not survive a restart. Elsewhere startup fails. Options are validated at startup.
+
+## Known limits
+
+Login has no rate limiting or account lockout.

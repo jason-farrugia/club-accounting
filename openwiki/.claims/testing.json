@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:25570f147ed4b068c6ab55a0ae0cdff89f6820e9ac699e9a13aae4565d4cbd49",
+  "claims": [
+    {
+      "id": "claim_cf30bb60ff984106aa7d175a37f7ecbc",
+      "statement": "ApiFactory replaces the SQL Server DbContext registration with in-memory SQLite, creates the schema with EnsureCreated and always overrides connection string, signing key and admin password.",
+      "evidence": [
+        {
+          "resource": "repo://backend/tests/ClubAccounting.Api.Tests/Infrastructure/ApiFactory.cs",
+          "version": "repo-file-v1:sha256:a5f5e276d63f147a9e02ae6cd3bdc7b93444fb4c4650198fa14eb9b3245e7cd5"
+        }
+      ]
+    },
+    {
+      "id": "claim_24d06bf6f8454723a30a72e7fbf36365",
+      "statement": "The protected test endpoint is added through the internal __EndpointRouteBuilder property and has no authorization metadata.",
+      "evidence": [
+        {
+          "resource": "repo://backend/tests/ClubAccounting.Api.Tests/Infrastructure/ProtectedEndpointStartupFilter.cs",
+          "version": "repo-file-v1:sha256:d94756b7d6dfec09dbbe5b1cc1db341243135467440dded34b9e50f94339d6ff"
+        }
+      ]
+    },
+    {
+      "id": "claim_4a23c6a2c5f24e44aa0f10a98965e509",
+      "statement": "SchemaTests verifies that the migrations have no pending model changes against the SQL Server provider.",
+      "evidence": [
+        {
+          "resource": "repo://backend/tests/ClubAccounting.Api.Tests/Persistence/SchemaTests.cs",
+          "version": "repo-file-v1:sha256:15a0688b36c6d25aed93a51d513b202c925732d88c69e3cfea50481c8755be4d"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-30T14:10:58.669Z"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:f65b995cecb2c69d0472a27afa95d38a3e09fdd2664e764d3f726950bbb8914b",
+  "claims": [
+    {
+      "id": "claim_e714809898e74da2992d3933089f9fde",
+      "statement": "The login endpoint is anonymous, returns 400 for blank username or password, 403 ProblemDetails for bad credentials and 200 with tokens otherwise.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.Api/Authentication/LoginEndpoint.cs",
+          "version": "repo-file-v1:sha256:8d6845acfe90c63b8b01c5b8e226b0d524f43c8aa8f29cffe9178f8e2907624c"
+        }
+      ]
+    },
+    {
+      "id": "claim_f5fa83c69f514f1d8437c6e92b20be37",
+      "statement": "For an unknown username LoginHandler verifies the password against a dummy hash, and on success stores only the refresh token hash and expiry.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.Application/Authentication/LoginHandler.cs",
+          "version": "repo-file-v1:sha256:2cd3991a4b563e733c599d388b43a684238da9165337b17e08d5c4a5aa087060"
+        }
+      ]
+    },
+    {
+      "id": "claim_5b1bf083fb844e518e1d222dbd2ac5bd",
+      "statement": "Access tokens are HS256 JWTs carrying sub, unique_name and jti; refresh tokens are 32 random bytes stored as a SHA-256 digest.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.Infrastructure/Authentication/JwtTokenIssuer.cs",
+          "version": "repo-file-v1:sha256:f49e3c0029a813bd0ca61e88f5cfaa98a3651ad0dd3032c22e4902049845d19e"
+        }
+      ]
+    },
+    {
+      "id": "claim_6a7cbe6e3437419885fc6d8b4db266bb",
+      "statement": "Default lifetimes are 15 minutes for access tokens and 7 days for refresh tokens.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.Application/Authentication/JwtSettings.cs",
+          "version": "repo-file-v1:sha256:3f2feb8ac8a12755ba0007a6fe6e3fd4fa34bf65427a87d6472cee3c7386e397"
+        }
+      ]
+    },
+    {
+      "id": "claim_5c4e7166d6a84b9da6d9eb3329a7b482",
+      "statement": "A fallback policy requires an authenticated user, and bearer validation uses zero clock skew.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.Api/Authentication/AuthenticationRegistration.cs",
+          "version": "repo-file-v1:sha256:f84f3fae0663716d7485b05b6ea83d1dda9ed3ab7ffcb705bb5c57ab6569a33c"
+        },
+        {
+          "resource": "repo://backend/src/ClubAccounting.Api/Authentication/JwtBearerSetup.cs",
+          "version": "repo-file-v1:sha256:3634e78a85810e988f806185bba9b9fa4658b0b7f81ac42ccca9b608a81b3738"
+        }
+      ]
+    },
+    {
+      "id": "claim_c6c5ffc0539541e38478e82bb302dd42",
+      "statement": "A signing key shorter than 32 bytes or missing fails startup validation; Development generates a temporary key when none is configured.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.Infrastructure/Authentication/JwtSettingsSetup.cs",
+          "version": "repo-file-v1:sha256:cd2ada9952f90dff81c5f0adc389b874e48b245891ce96089385a42aab71f5cc"
+        },
+        {
+          "resource": "repo://backend/src/ClubAccounting.Infrastructure/Authentication/JwtSettingsValidator.cs",
+          "version": "repo-file-v1:sha256:d8a6f1c8da9fd6bbf3766bec035d511e7de2754c8f5e2e6056d2818d14edab31"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-30T14:10:58.669Z"
+  }
+}

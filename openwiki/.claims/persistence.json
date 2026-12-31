@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:c1caab9ebf8b3566d6f509dc5005330cf64bc07a81532000c37cb8d7efa3bcf5",
+  "claims": [
+    {
+      "id": "claim_a2c080cd0f8e4ab9af725548a4df7651",
+      "statement": "The initial migration creates Users with a unique index on NormalizedUsername and RefreshTokens with a cascading foreign key to Users.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.Infrastructure/Persistence/Migrations/20261230134953_InitialCreate.cs",
+          "version": "repo-file-v1:sha256:a37a4e2631268839db6105faaad430a7705e00cc4893395403ddade4dbdafaf8"
+        }
+      ]
+    },
+    {
+      "id": "claim_dd0c1cec73164d8ca370f3c89b8e2f07",
+      "statement": "AuditingInterceptor sets CreatedAt and UpdatedAt in UTC when saving.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.Infrastructure/Persistence/AuditingInterceptor.cs",
+          "version": "repo-file-v1:sha256:df72c791d2e352109452f803616d50e4fba86d1810bd83acc5d73be83f47f6c0"
+        }
+      ]
+    },
+    {
+      "id": "claim_14ea436f4ec14104969a3a4cfa8d3338",
+      "statement": "A missing ConnectionStrings:ClubAccounting throws an InvalidOperationException when the DbContext is configured, and the provider is SQL Server.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.Infrastructure/DependencyInjection.cs",
+          "version": "repo-file-v1:sha256:290dbeb75818c6732548a2959f576ef3bb2b083e6745c3e66a0395c7f44b9ffe"
+        }
+      ]
+    },
+    {
+      "id": "claim_651b2a40d47c4db7af253bef56f2a952",
+      "statement": "AdminSeeder creates admin only when absent, using pass in Development and Admin:Password elsewhere, logging a warning and creating none if blank, and tolerating a concurrent insert.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.Infrastructure/Persistence/AdminSeeder.cs",
+          "version": "repo-file-v1:sha256:c54e878550f31493663498c36b856e98936f6514f7a85e34df0a43430b2c2d2e"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-30T14:10:58.669Z"
+  }
+}
