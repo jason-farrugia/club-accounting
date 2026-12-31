@@ -1,11 +1,11 @@
 ---
 type: architecture
 title: Web application
-description: The Angular app in frontend/, covering its structure, routes, signed-in layout with side menu, phone layout, role screens, reusable list and form, app-wide look, session lifecycle, guards, interceptors and dev proxy.
-tags: [frontend, angular, authentication, authorization, layout, roles, session, theme]
+description: The Angular app in frontend/, covering its structure, routes, signed-in layout with side menu, top bar photo, phone layout, role and user screens, reusable list and form, app-wide look, session lifecycle, guards, interceptors and dev proxy.
+tags: [frontend, angular, authentication, authorization, layout, roles, users, session, theme]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-31T15:42:17.640Z
+    at: 2026-12-31T16:45:27.116Z
 sources:
   - id: openwiki-source-1e411e52b7ca756071fbabb5
     resource: repo://frontend/angular.json
@@ -27,6 +27,8 @@ sources:
     resource: repo://frontend/src/app/core/layout/signed-in-layout.html
   - id: openwiki-source-15988471908fb4c8bcea8cfe
     resource: repo://frontend/src/app/core/layout/signed-in-layout.ts
+  - id: openwiki-source-a5b0179d1f56e497408c4d27
+    resource: repo://frontend/src/app/core/users/user-photo.ts
   - id: openwiki-source-9c08fc549e7018d120fdf0a9
     resource: repo://frontend/src/app/features/dashboard/dashboard.ts
   - id: openwiki-source-98b70fe98b7e629ce263152c
@@ -35,6 +37,10 @@ sources:
     resource: repo://frontend/src/app/features/login/login.ts
   - id: openwiki-source-dc067f04d767d108b4d1744a
     resource: repo://frontend/src/app/features/roles/role-form.ts
+  - id: openwiki-source-ff9fe9d0cff766fe8fcbfd96
+    resource: repo://frontend/src/app/features/users/user-form.ts
+  - id: openwiki-source-b38238aafc5c9ae9a4aa0284
+    resource: repo://frontend/src/app/features/users/user-list.ts
   - id: openwiki-source-149b2a95bf534decc7de1c32
     resource: repo://frontend/src/app/shared/ui/form-page/server-errors.ts
   - id: openwiki-source-24a2af44c5430cc72413e553
@@ -49,21 +55,22 @@ sources:
     resource: repo://frontend/src/material-theme.scss
   - id: openwiki-source-3ff4abdbd6522e4a1a90b684
     resource: repo://frontend/src/styles.css
-generated: { by: "copilot", at: "2026-12-31T15:42:17.640Z" }
+generated: { by: "copilot", at: "2026-12-31T16:45:27.116Z" }
 ---
 
 # Web application
 
-`frontend/` holds an Angular 22 application with Angular Material (light theme). It signs a user in through the [login API](authentication.md), shows a greeting, and lets an administrator maintain roles. There are no accounting screens yet.
+`frontend/` holds an Angular 22 application with Angular Material (light theme). It signs a user in through the [login API](authentication.md), shows a greeting, and lets an administrator maintain roles and users. There are no accounting screens yet.
 
 ## Structure
 
 | Place | Responsibility |
 | --- | --- |
 | `src/app/core/auth/` | Session, login and current-user API calls, current-user cache, guards and interceptors |
+| `src/app/core/users/` | Photo API and the `UserPhoto` component, shared by the layout and the user screens |
 | `src/app/core/layout/` | The signed-in layout and side menu |
-| `src/app/features/login`, `dashboard`, `roles` | Screens; `roles` also holds its API service and types |
-| `src/app/shared/ui/` | Reusable list page, form page, confirm dialog, error banner, icons and phone detection |
+| `src/app/features/login`, `dashboard`, `roles`, `users` | Screens; `roles` and `users` also hold their API services and types |
+| `src/app/shared/ui/` | Reusable list page, form page, avatar, confirm dialog, error banner, icons and phone detection |
 | `src/app/app.routes.ts`, `app.config.ts` | Routes and providers |
 
 Components are standalone, and screens are loaded lazily by route.
@@ -75,15 +82,16 @@ Components are standalone, and screens are loaded lazily by route.
 | `/login` | `guestGuard` | A signed-in user goes to `/dashboard` |
 | `/dashboard` | `sessionGuard` | Without an unexpired session, clears it and goes to `/login` |
 | `/roles`, `/roles/new`, `/roles/:id` | `sessionGuard`, `adminGuard` | A user without ADMIN goes to `/dashboard` |
+| `/users`, `/users/new`, `/users/:id` | `sessionGuard`, `adminGuard` | A user without ADMIN goes to `/dashboard` |
 | empty or unknown | none | Redirects to `/dashboard`, so its guard applies |
 
 Signed-in pages are children of one route that loads `SignedInLayout`; `sessionGuard` also runs on every move between them.
 
-`CurrentUser` asks `GET /api/auth/me` once per access token and caches whether the user holds `ADMIN`. If that fails the answer is no, and the next page asks again. It only decides what is shown; the API checks every request itself.
+`CurrentUser` asks `GET /api/auth/me` once per access token and caches whether the user holds `ADMIN`. It also keeps the signed-in user's id, used for the top bar photo and to protect one's own row and role. If that fails the answer is no, and the next page asks again. It only decides what is shown; the API checks every request itself.
 
 ## Signed-in layout
 
-`SignedInLayout` has a white top bar with the application name and `Sign out`, and a dark navy side menu with icons: `Dashboard` and, for administrators only, `Roles`. The current section is highlighted, also on its sub-pages. Menu entries are a list in `side-menu.ts`; an entry marked `adminOnly` is hidden from others.
+`SignedInLayout` has a white top bar with the application name, the signed-in user's photo and `Sign out`, and a dark navy side menu with icons: `Dashboard` and, for administrators only, `Roles` and `Users`. The current section is highlighted, also on its sub-pages. Menu entries are a list in `side-menu.ts`; an entry marked `adminOnly` is hidden from others.
 
 ## Phone layout
 
@@ -103,11 +111,11 @@ A field that is empty or only whitespace shows its required message and no reque
 
 ## Reusable list and form
 
-Neither knows about roles.
+Neither knows about roles or users.
 
-`ListPage` takes a title, New action, search label, columns (the first is the default sort), a `load(query)` function, an edit link, a row name and a `canDelete` test, and emits `deleteChosen`. Search, sorting and paging are done by the server. Search is sent 300 ms after typing stops and returns to page 1; an answer to an earlier request is dropped. Page sizes are 10 (default), 25 and 50. An empty result shows `Nothing found.`, a failed load a message, and if the current page no longer has records it steps back to one that does. Edit and delete are icon buttons with accessible names.
+`ListPage` takes a title, New action, search label, columns (the first is the default sort), a `load(query)` function, an edit link, a row name and a `canDelete` test, and emits `deleteChosen`. A column can be unsortable or `compact` (narrow, label for assistive technology only). `rowAction` offers one extra action per row, depending on its state, and emits `actionChosen`. An `appListCell` template replaces a column's text and an `appListCard` template the content of a phone card. Search, sorting and paging are done by the server. Search is sent 300 ms after typing stops and returns to page 1; an answer to an earlier request is dropped. Page sizes are 10 (default), 25 and 50. An empty result shows `Nothing found.`, a failed load a message, and if the current page no longer has records it steps back to one that does. Edit and delete are icon buttons with accessible names.
 
-`FormPage` is a card with the projected fields, `Cancel` and `Save`. It submits only when the form is valid and not already saving. `applyServerErrors` puts `400` messages, and a `409` that names a `field`, on the matching controls; other conflict titles show above the form. The `requiredTrimmed` and `maxLengthTrimmed` validators match the API, which trims input.
+`FormPage` is a card with the projected fields, `Cancel` and `Save`. It submits only when the form is valid and not already saving. `wide` widens the card to 720px and on phones drops the card, so a long form sits on the page. `applyServerErrors` puts `400` messages, and a `409` that names a `field`, on the matching controls; other conflict titles show above the form. The `requiredTrimmed` and `maxLengthTrimmed` validators match the API, which trims input.
 
 `ConfirmDialog` asks before a permanent action, and `ErrorBanner` is a dismissible message.
 
@@ -118,7 +126,18 @@ Neither knows about roles.
 
 The API rules are described in [architecture](architecture.md#role-feature).
 
-Known gaps, from review of this change: an open delete dialog is not closed if the session expires meanwhile; a save or delete request is not cancelled when its page is left, so a late success can still navigate; and fields can be typed in while a role loads and are then overwritten.
+## User screens
+
+- **List** (`/users`): photo, username, first name, last name, email and an `Active` / `Inactive` badge; a missing value shows a dash. Phones show user cards. An active user has a delete action, except `admin` and one's own row; delete asks in a dialog and deactivates. An inactive user has `Reactivate`, without a dialog. A refusal shows in a banner and the list reloads.
+- **Form** (`/users/new`, `/users/:id`): photo picker, username, first and last name (side by side when wide), email, password and `RoleSelect`, a multi-select whose chosen roles are removable chips. The role options are all pages of `/api/roles`. For `admin` the username is read-only and `ADMIN` is locked, with hints; on one's own account `ADMIN` is locked without a hint. A blank password on edit is not sent. The client validators mirror the API's email and password rules.
+
+**Saving with a photo.** Choosing or removing a photo only changes the preview; `Cancel` discards it. `PhotoPicker` refuses other than JPEG or PNG, or over 2 MB. `Save` first stores the user, then uploads or removes the photo. If only the photo step fails, the form stays open on the stored user (the URL becomes `/users/:id` without reloading), shows the message at the photo, and saving again updates that user instead of creating a second one.
+
+**Showing photos.** An `<img src>` would send no token, so `UserPhoto` loads the image with `HttpClient`, shows it from an object URL and releases that URL when it is replaced or the component goes. A missing or unloadable photo shows the person icon of `Avatar`; there are no initials avatars. `UserPhotoApi.revision` changes on upload or removal, so photos on screen, including the top bar, load again.
+
+The API rules are described in [architecture](architecture.md#user-maintenance).
+
+Known gaps of the role screens, from review: an open delete dialog is not closed if the session expires meanwhile; a save or delete request is not cancelled when its page is left, so a late success can still navigate; and fields can be typed in while a role loads and are then overwritten.
 
 ## Look and theme
 
@@ -127,7 +146,7 @@ The application is light only, with no dark mode or theme switch, and uses Angul
 | Place | What it defines |
 | --- | --- |
 | `src/material-theme.scss` | `mat.theme()` with a blue base palette, then system token overrides for the colours (indigo `#4f46e5` primary) and weight-600 headline tokens; button, field, card and dialog overrides for 10px (buttons, fields) and 16px (cards, dialogs) corners |
-| `src/material-theme.scss` variables | `--app-card-shadow`, and `--app-menu-background`, `-text`, `-active-background`, `-active-text` for a dark side menu |
+| `src/material-theme.scss` variables | `--app-card-shadow`, `--app-badge-positive-*` and `--app-badge-neutral-*` for status badges, and `--app-menu-background`, `-text`, `-active-background`, `-active-text` for a dark side menu |
 | `src/styles.css` | `h1` headings and the bottom border of every `mat-toolbar` |
 | `src/app/app.config.ts` | Cards and form fields are outlined by default |
 | `src/app/shared/ui/icons/app-icons.ts` | SVG icons registered with `MatIconRegistry`; no icon font is loaded |
@@ -149,4 +168,4 @@ Always call the API with relative `/api/...` URLs; an absolute URL gets no token
 
 ## Extending
 
-Add a screen under `src/app/features/` (it gets the [look](#look-and-theme) without extra styling), add its route as a child of the signed-in route, with `adminGuard` if it is for administrators, and add a menu entry in `side-menu.ts`. Build maintenance screens on `ListPage` and `FormPage`, as `features/roles` does, and keep HTTP calls in a separate API service. See [testing](testing.md) for how to run tests and lint.
+Add a screen under `src/app/features/` (it gets the [look](#look-and-theme) without extra styling), add its route as a child of the signed-in route, with `adminGuard` if it is for administrators, and add a menu entry in `side-menu.ts`. Build maintenance screens on `ListPage` and `FormPage`, as `features/roles` and `features/users` do, and keep HTTP calls in a separate API service. See [testing](testing.md) for how to run tests and lint.

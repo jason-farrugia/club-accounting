@@ -45,6 +45,20 @@ public class LoginHandlerTests
         Assert.Equal([_passwordHasher.DummyHash], _passwordHasher.VerifiedHashes);
     }
 
+    [Fact]
+    public async Task An_inactive_user_gets_no_tokens_after_the_password_is_verified()
+    {
+        var user = new User("admin", "hash:secret") { Id = 7 };
+        user.Deactivate();
+        _users.User = user;
+
+        var result = await LoginAsync("admin", "secret");
+
+        Assert.Null(result);
+        Assert.Empty(_refreshTokens.Added);
+        Assert.Equal(["hash:secret"], _passwordHasher.VerifiedHashes);
+    }
+
     private Task<LoginResult?> LoginAsync(string username, string password)
     {
         var handler = new LoginHandler(_users, _refreshTokens, _passwordHasher, _tokenIssuer);

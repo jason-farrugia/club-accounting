@@ -1,5 +1,6 @@
 using ClubAccounting.Api.Authentication;
 using ClubAccounting.Api.Roles;
+using ClubAccounting.Api.Users;
 using ClubAccounting.Application;
 using ClubAccounting.Infrastructure;
 
@@ -16,5 +17,7 @@ app.UseAuthorization();
 app.MapLogin();
 app.MapCurrentUser();
 app.MapRoles();
+app.MapUsers();
+app.MapUserPhotos();
 
 app.Run();

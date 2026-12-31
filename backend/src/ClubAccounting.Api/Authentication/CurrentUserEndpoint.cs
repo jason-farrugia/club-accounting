@@ -24,6 +24,6 @@ public static class CurrentUserEndpoint
 
         return user is null
             ? TypedResults.Unauthorized()
-            : TypedResults.Ok(new CurrentUserResponse(user.Username, user.Roles));
+            : TypedResults.Ok(new CurrentUserResponse(user.Id, user.Username, user.Roles));
     }
 }

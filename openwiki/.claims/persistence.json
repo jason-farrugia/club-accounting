@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:cd388b0ab8704a7b6a70ec9158aa0a186190ac61711aef87ac952c197864c3a0",
+  "pageVersion": "sha256:2f6da576bdf9f77d6451ff93dd5ceda0cf4b96848477ed3a72737a6f751f26cd",
   "claims": [
     {
       "id": "claim_a2c080cd0f8e4ab9af725548a4df7651",
@@ -28,7 +28,7 @@
       "evidence": [
         {
           "resource": "repo://backend/src/ClubAccounting.Infrastructure/DependencyInjection.cs",
-          "version": "repo-file-v1:sha256:d9c69bc74efd6fcf9852f033a224c15a7af58446c52ced91a19088f9104f4983"
+          "version": "repo-file-v1:sha256:f6f53a654d086fe2af0e0e9a3e862dae451faf8faa55d8571ad8ff65d63d8b15"
         }
       ]
     },
@@ -38,7 +38,7 @@
       "evidence": [
         {
           "resource": "repo://backend/src/ClubAccounting.Infrastructure/Persistence/AdminSeeder.cs",
-          "version": "repo-file-v1:sha256:270f0227d34ad28ccfd26f60182f77fe3c017380d90a5eaa973bfb8e61123fc8"
+          "version": "repo-file-v1:sha256:228e4e53bba7ab7e7c67392150e053a74129ed8aa330df76b8927debe087aa75"
         }
       ]
     },
@@ -125,10 +125,30 @@
           "version": "repo-file-v1:sha256:0d4bba1809d49c5bf8b94554c1ec9a376e191c890ccd301a60b2c435802ab7e9"
         }
       ]
+    },
+    {
+      "id": "claim_9292c39df7f542d7a4a6d3b467f02646",
+      "statement": "The AddUserMaintenance migration adds nullable name and email columns, an IsActive column defaulting to true, a filtered unique index on NormalizedEmail and a UserPhotos table with a unique UserId.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.Infrastructure/Persistence/Migrations/20261231162117_AddUserMaintenance.cs",
+          "version": "repo-file-v1:sha256:e3ead1f9428d7a7886bdf34185702939d7980c941542820fde98b720656afbf0"
+        }
+      ]
+    },
+    {
+      "id": "claim_11cd749945b94290b341f369cc7dee79",
+      "statement": "Deactivating a user only clears the IsActive flag.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.Domain/Entities/User.cs",
+          "version": "repo-file-v1:sha256:db3f5ab9a7e442f5d6ce132d0b9ee1be6ef897113ac4574ea7508d602d021459"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-31T15:42:17.640Z"
+    "at": "2026-12-31T16:45:27.116Z"
   }
 }

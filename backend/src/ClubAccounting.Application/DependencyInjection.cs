@@ -1,5 +1,6 @@
 using ClubAccounting.Application.Authentication;
 using ClubAccounting.Application.Roles;
+using ClubAccounting.Application.Users;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace ClubAccounting.Application;
@@ -15,6 +16,16 @@ public static class DependencyInjection
         services.AddScoped<CreateRoleHandler>();
         services.AddScoped<UpdateRoleHandler>();
         services.AddScoped<DeleteRoleHandler>();
+        services.AddScoped<IsUserActiveHandler>();
+        services.AddScoped<ListUsersHandler>();
+        services.AddScoped<GetUserHandler>();
+        services.AddScoped<CreateUserHandler>();
+        services.AddScoped<UpdateUserHandler>();
+        services.AddScoped<DeactivateUserHandler>();
+        services.AddScoped<ReactivateUserHandler>();
+        services.AddScoped<GetUserPhotoHandler>();
+        services.AddScoped<SetUserPhotoHandler>();
+        services.AddScoped<RemoveUserPhotoHandler>();
 
         return services;
     }

@@ -1,3 +1,3 @@
 namespace ClubAccounting.Application.Authentication;
 
-public record SignedInUser(string Username, IReadOnlyList<string> Roles);
+public record SignedInUser(long Id, string Username, IReadOnlyList<string> Roles);

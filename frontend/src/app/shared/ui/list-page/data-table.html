@@ -11,10 +11,22 @@
     >
       @for (column of columns(); track column.key) {
         <ng-container [matColumnDef]="column.key">
-          <th mat-header-cell *matHeaderCellDef [mat-sort-header]="column.key">
-            {{ column.label }}
+          <th
+            mat-header-cell
+            *matHeaderCellDef
+            [mat-sort-header]="column.key"
+            [disabled]="column.sortable === false"
+            [class.compact]="column.compact"
+          >
+            <span [class.hidden]="column.compact">{{ column.label }}</span>
           </th>
-          <td mat-cell *matCellDef="let row">{{ column.value(row) }}</td>
+          <td mat-cell *matCellDef="let row">
+            @if (cells().get(column.key); as cell) {
+              <ng-container *ngTemplateOutlet="cell; context: { $implicit: row }" />
+            } @else {
+              {{ column.value(row) }}
+            }
+          </td>
         </ng-container>
       }
 
@@ -25,7 +37,9 @@
             [editLink]="editLink()(row)"
             [name]="rowName()(row)"
             [deletable]="canDelete()(row)"
+            [action]="rowAction()(row)"
             (deleteChosen)="deleteChosen.emit(row)"
+            (actionChosen)="actionChosen.emit(row)"
           />
         </td>
       </ng-container>

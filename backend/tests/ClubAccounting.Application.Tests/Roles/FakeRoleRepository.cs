@@ -40,6 +40,21 @@ internal sealed class FakeRoleRepository : IRoleRepository
         return Task.FromResult(Roles.SingleOrDefault(role => role.Id == id));
     }
 
+    public Task<IReadOnlyList<Role>> FindByIdsAsync(IReadOnlyCollection<long> ids, CancellationToken cancellationToken)
+    {
+        IReadOnlyList<Role> found = [.. Roles.Where(role => ids.Contains(role.Id))];
+
+        return Task.FromResult(found);
+    }
+
+    public Task<ILookup<long, Role>> GetForUsersAsync(
+        IReadOnlyCollection<long> userIds,
+        CancellationToken cancellationToken)
+    {
+        return Task.FromResult(Assignments.Where(assignment => userIds.Contains(assignment.UserId))
+            .ToLookup(assignment => assignment.UserId, assignment => Roles.Single(role => role.Id == assignment.RoleId)));
+    }
+
     public Task<Role?> FindByCodeAsync(string code, CancellationToken cancellationToken)
     {
         return Task.FromResult(Roles.SingleOrDefault(role => role.NormalizedCode == Role.Normalize(code)));

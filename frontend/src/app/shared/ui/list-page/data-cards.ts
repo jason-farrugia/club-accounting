@@ -1,10 +1,18 @@
-import { Component, computed, input, output } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import { Component, computed, input, output, TemplateRef } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
-import { ListColumn, ListRecord, PageChange, SortChange, SortDirection } from './list-types';
+import {
+  ListColumn,
+  ListRecord,
+  PageChange,
+  RowAction,
+  SortChange,
+  SortDirection,
+} from './list-types';
 import { RowActions } from './row-actions';
 
 /** One page of records as cards, for phones. The first column is the card's heading. */
@@ -16,6 +24,7 @@ import { RowActions } from './row-actions';
     MatMenuModule,
     MatPaginatorModule,
     RowActions,
+    NgTemplateOutlet,
   ],
   selector: 'app-data-cards',
   styleUrl: './data-cards.css',
@@ -29,14 +38,22 @@ export class DataCards<T extends ListRecord> {
   readonly pageSize = input.required<number>();
   readonly sort = input.required<string>();
   readonly direction = input.required<SortDirection>();
+  /** Replaces the values of a card. */
+  readonly card = input<TemplateRef<unknown>>();
   readonly editLink = input.required<(row: T) => string | unknown[]>();
   readonly canDelete = input.required<(row: T) => boolean>();
   readonly rowName = input.required<(row: T) => string>();
 
   readonly sortChange = output<SortChange>();
   readonly pageChange = output<PageChange>();
-  readonly deleteChosen = output<T>();
+  readonly rowAction = input.required<(row: T) => RowAction | null>();
 
+  readonly deleteChosen = output<T>();
+  readonly actionChosen = output<T>();
+
+  protected readonly sortableColumns = computed(() =>
+    this.columns().filter((column) => column.sortable !== false),
+  );
   protected readonly sortLabel = computed(
     () => this.columns().find((column) => column.key === this.sort())?.label ?? '',
   );

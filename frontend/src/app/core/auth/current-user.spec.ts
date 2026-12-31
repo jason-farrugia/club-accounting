@@ -27,7 +27,8 @@ describe('CurrentUser', () => {
   });
 
   const load = () => currentUser.load().subscribe((isAdmin) => answers.push(isAdmin));
-  const answer = (roles: string[]) => http.expectOne(ME_URL).flush({ username: 'admin', roles });
+  const answer = (roles: string[]) =>
+    http.expectOne(ME_URL).flush({ id: 7, username: 'admin', roles });
 
   it('asks once per token and shares a request in flight', () => {
     load();
@@ -66,6 +67,27 @@ describe('CurrentUser', () => {
     load();
 
     expect(answers).toEqual([false]);
+  });
+
+  it('keeps the id when the roles are forgotten', () => {
+    load();
+    answer(['ADMIN']);
+
+    currentUser.forget();
+
+    expect(currentUser.id()).toBe(7);
+  });
+
+  it('clears the id for a new token', () => {
+    load();
+    answer(['ADMIN']);
+    storeSession({ accessToken: 'another-token' });
+
+    load();
+
+    expect(currentUser.id()).toBeNull();
+    answer([]);
+    expect(currentUser.id()).toBe(7);
   });
 
   it('forgets the roles', () => {

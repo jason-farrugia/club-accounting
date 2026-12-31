@@ -32,7 +32,8 @@ public sealed class CurrentUserTests : IDisposable
 
         var user = await _client.GetFromJsonAsync<CurrentUserResponse>(Url);
 
-        Assert.Equal("admin", user!.Username);
+        Assert.Equal(await _factory.QueryAsync(db => db.Users.Select(stored => stored.Id).SingleAsync()), user!.Id);
+        Assert.Equal("admin", user.Username);
         Assert.Equal(["ADMIN"], user.Roles);
     }
 

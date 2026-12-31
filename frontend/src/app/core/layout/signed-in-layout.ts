@@ -8,6 +8,7 @@ import { RouterOutlet } from '@angular/router';
 import { injectIsPhone } from '../../shared/ui/phone';
 import { Authentication } from '../auth/authentication';
 import { CurrentUser } from '../auth/current-user';
+import { UserPhoto } from '../users/user-photo';
 import { SideMenu } from './side-menu';
 
 /** The top bar and side menu around every signed-in page. */
@@ -19,6 +20,7 @@ import { SideMenu } from './side-menu';
     MatToolbarModule,
     RouterOutlet,
     SideMenu,
+    UserPhoto,
   ],
   selector: 'app-signed-in-layout',
   styleUrl: './signed-in-layout.css',
@@ -26,13 +28,16 @@ import { SideMenu } from './side-menu';
 })
 export class SignedInLayout {
   private readonly authentication = inject(Authentication);
+  private readonly currentUser = inject(CurrentUser);
 
   protected readonly isPhone = injectIsPhone();
   /** Closed again whenever the screen changes between phone and wider. */
   protected readonly menuOpen = linkedSignal({ source: this.isPhone, computation: () => false });
 
+  protected readonly userId = this.currentUser.id;
+
   constructor() {
-    inject(CurrentUser).load().pipe(takeUntilDestroyed()).subscribe();
+    this.currentUser.load().pipe(takeUntilDestroyed()).subscribe();
   }
 
   protected signOut(): void {

@@ -8,13 +8,13 @@ public class LoginHandler(
     IPasswordHasher passwordHasher,
     ITokenIssuer tokenIssuer)
 {
-    /// <returns>The issued tokens, or <see langword="null"/> when the username or password is wrong.</returns>
+    /// <returns>The issued tokens, or <see langword="null"/> when the username or password is wrong or the user is inactive.</returns>
     public async Task<LoginResult?> HandleAsync(string username, string password, CancellationToken cancellationToken)
     {
         var user = await users.FindByUsernameAsync(username, cancellationToken);
         var passwordMatches = passwordHasher.Verify(user?.PasswordHash ?? passwordHasher.DummyHash, password);
 
-        if (user is null || !passwordMatches)
+        if (user is null || !passwordMatches || !user.IsActive)
         {
             return null;
         }

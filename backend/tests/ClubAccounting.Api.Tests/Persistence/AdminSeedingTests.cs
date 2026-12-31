@@ -1,6 +1,7 @@
 using System.Net;
 using ClubAccounting.Api.Tests.Infrastructure;
 using ClubAccounting.Domain.Entities;
+using ClubAccounting.Infrastructure.Authentication;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
@@ -145,6 +146,28 @@ public sealed class AdminSeedingTests : IDisposable
 
         Assert.Equal(2, competitor.Inserted);
         await AssertAdminHoldsTheOnlyRoleAsync(factory);
+    }
+
+    [Fact]
+    public async Task A_restart_keeps_the_edited_names_email_and_password_of_the_admin()
+    {
+        using (var first = Start("Production", "first-password"))
+        {
+            await first.QueryAsync(async db =>
+            {
+                var admin = await db.Users.SingleAsync();
+                admin.SetName("Ada", "Admin");
+                admin.SetEmail("ada@club.org");
+                admin.SetPasswordHash(new PasswordHasherAdapter().Hash("Changed-1"));
+                return await db.SaveChangesAsync();
+            });
+        }
+
+        using var restarted = Start("Production", "first-password");
+
+        var user = await SingleUserAsync(restarted);
+        Assert.Equal(("Ada", "ada@club.org", true), (user.FirstName, user.Email, user.IsActive));
+        Assert.Equal(HttpStatusCode.OK, await LoginStatusAsync(restarted, "Changed-1"));
     }
 
     private static async Task AssertAdminHoldsTheOnlyRoleAsync(ApiFactory factory)

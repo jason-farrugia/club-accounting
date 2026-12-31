@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:5773b11dcf32a739d2eba16917013c0af2da63c6b4e56d0058c60e5ad5ea885a",
+  "pageVersion": "sha256:e44f253f374025c9b943ff28c5d8a9362b02a72a1cf8e75ff63f5e1f90bb3368",
   "claims": [
     {
       "id": "claim_8a9fe732713d4407bc068e323ef0301d",
@@ -8,11 +8,11 @@
       "evidence": [
         {
           "resource": "repo://backend/src/ClubAccounting.Application/Authentication/LoginHandler.cs",
-          "version": "repo-file-v1:sha256:2cd3991a4b563e733c599d388b43a684238da9165337b17e08d5c4a5aa087060"
+          "version": "repo-file-v1:sha256:00fc479bb21e3ab8fbe10481dbdc6dde91429dd19f93ccfce3f5f07a0ef29062"
         },
         {
           "resource": "repo://backend/src/ClubAccounting.Infrastructure/DependencyInjection.cs",
-          "version": "repo-file-v1:sha256:d9c69bc74efd6fcf9852f033a224c15a7af58446c52ced91a19088f9104f4983"
+          "version": "repo-file-v1:sha256:f6f53a654d086fe2af0e0e9a3e862dae451faf8faa55d8571ad8ff65d63d8b15"
         }
       ]
     },
@@ -28,11 +28,11 @@
     },
     {
       "id": "claim_e7473b6f9aaa46769c37825322c0bd59",
-      "statement": "Program.cs composes the API with AddApplication, AddInfrastructure and AddApiAuthentication and maps the login, current user and role endpoints.",
+      "statement": "Program.cs composes the API with AddApplication, AddInfrastructure and AddApiAuthentication and maps the login, current user, role, user and user photo endpoints.",
       "evidence": [
         {
           "resource": "repo://backend/src/ClubAccounting.Api/Program.cs",
-          "version": "repo-file-v1:sha256:52320df3aa41ff54c5e0dac315966c1ac2ef479c48ea36a0458bacc40a38b5c8"
+          "version": "repo-file-v1:sha256:f8a332cc44c2589f560263a26211d96c3e8819cac6ef9eff24c9b3cb90a85163"
         }
       ]
     },
@@ -123,10 +123,62 @@
           "version": "repo-file-v1:sha256:45dd9aa1ba91559790136dcef6dbea836cd765a0adde6dc0546fd29582498dcd"
         }
       ]
+    },
+    {
+      "id": "claim_9ca4faa9ac4f4c9b898fbf2327e8e5a2",
+      "statement": "The /api/users endpoints require the Administrator policy, and reading a user's photo is also allowed for that user.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.Api/Users/UserEndpoints.cs",
+          "version": "repo-file-v1:sha256:1876204ed35caf3f182d4d8439c8488c4a1f01f0983b2c6363b474870016d2c5"
+        },
+        {
+          "resource": "repo://backend/src/ClubAccounting.Api/Users/UserPhotoEndpoints.cs",
+          "version": "repo-file-v1:sha256:50a97d1ac1a71ae6a3839ec5127c074bf1350d025d2c267831530143ffb70c3f"
+        }
+      ]
+    },
+    {
+      "id": "claim_da3427d050e246ed972fc70d2877b770",
+      "statement": "Users are deactivated and reactivated rather than deleted; the admin account and the caller cannot be deactivated.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.Application/Users/DeactivateUserHandler.cs",
+          "version": "repo-file-v1:sha256:aa24ed1d2a1b3a5832a5433c23fe3c95c115454204b160c9a69efa2d94f766af"
+        }
+      ]
+    },
+    {
+      "id": "claim_06cbcb71190841278b86a4e694687ed5",
+      "statement": "Updating a user refuses a stale version, renaming admin, removing ADMIN from admin and removing one's own ADMIN role; a blank password keeps the stored one.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.Application/Users/UpdateUserHandler.cs",
+          "version": "repo-file-v1:sha256:252d37f243b9193af9a7bb0829af2b1f70d14e30619da6c66ba1efd836d0fa46"
+        },
+        {
+          "resource": "repo://backend/src/ClubAccounting.Application/Users/UserInput.cs",
+          "version": "repo-file-v1:sha256:cf8c835ec7ec2722f05c695cde6116e13e2ba3303903f1646c3246c7b3be4b54"
+        }
+      ]
+    },
+    {
+      "id": "claim_d9ffdfc6686c43fdb578260091d28143",
+      "statement": "A photo is accepted only when its leading bytes are JPEG or PNG and it is at most 2 MB, and it is uploaded as the raw request body.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.Api/Users/UserPhotoEndpoints.cs",
+          "version": "repo-file-v1:sha256:50a97d1ac1a71ae6a3839ec5127c074bf1350d025d2c267831530143ffb70c3f"
+        },
+        {
+          "resource": "repo://backend/src/ClubAccounting.Domain/Entities/UserPhoto.cs",
+          "version": "repo-file-v1:sha256:1d5d9d71de5e0134a7d1f2c56ba12d42386a0129ac983a91a39be34d66710574"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-31T15:42:17.640Z"
+    "at": "2026-12-31T16:45:27.116Z"
   }
 }

@@ -30,7 +30,10 @@
 /* The toolbar gives its buttons its own text colour; the design uses the primary colour. */
 .top-bar button.sign-out.mat-mdc-button-base {
   --mat-button-outlined-label-text-color: var(--mat-sys-primary);
-  margin-left: auto;
+}
+
+.photo {
+  margin: 0 16px 0 auto;
 }
 
 .body {
@@ -55,6 +58,10 @@ app-side-menu {
     gap: 4px;
     padding: 0 16px 0 8px;
     font-size: 18px;
+  }
+
+  .photo {
+    margin-right: 4px;
   }
 
   .content {

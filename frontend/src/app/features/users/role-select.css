@@ -1,0 +1,47 @@
+mat-form-field {
+  width: 100%;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 4px;
+  white-space: normal;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: var(--mat-sys-primary-container);
+  color: var(--mat-sys-on-primary-container);
+  font: var(--mat-sys-label-large);
+  font-size: 13px;
+}
+
+button {
+  display: flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.chip mat-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.code {
+  margin-right: 12px;
+  font-weight: 500;
+}
+
+.description {
+  color: var(--mat-sys-on-surface-variant);
+}

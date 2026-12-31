@@ -18,6 +18,7 @@ export interface LoginResponse {
 }
 
 export interface SignedInUser {
+  id: number;
   username: string;
   /** Role codes. */
   roles: string[];

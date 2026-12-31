@@ -18,6 +18,7 @@
         </button>
       }
       <span class="title">Club Accounting</span>
+      <app-user-photo class="photo" [userId]="userId()" [size]="isPhone() ? 36 : 40" />
       <button class="sign-out" matButton="outlined" type="button" (click)="signOut()">
         Sign out
       </button>

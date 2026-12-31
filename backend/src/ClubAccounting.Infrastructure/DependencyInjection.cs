@@ -1,5 +1,6 @@
 using ClubAccounting.Application.Authentication;
 using ClubAccounting.Application.Roles;
+using ClubAccounting.Application.Users;
 using ClubAccounting.Infrastructure.Authentication;
 using ClubAccounting.Infrastructure.Persistence;
 using ClubAccounting.Infrastructure.Persistence.Repositories;
@@ -38,6 +39,7 @@ public static class DependencyInjection
             options.UseSqlServer(connectionString);
         });
         services.AddScoped<IUserRepository, UserRepository>();
+        services.AddScoped<IUserPhotoRepository, UserPhotoRepository>();
         services.AddScoped<IRefreshTokenRepository, RefreshTokenRepository>();
 
         services.AddScoped<IRoleRepository, RoleRepository>();

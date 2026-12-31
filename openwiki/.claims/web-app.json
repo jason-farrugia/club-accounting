@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:77fec10bd104165beaba003e1cb42b11d59d50d44e0af1577827c1ec4ccd377a",
+  "pageVersion": "sha256:11835339a74e2914774f08b9409dbb4cbfb552968fd70f21a57f2ce77b7be336",
   "claims": [
     {
       "id": "claim_09146233492c4b0e904000835e1db670",
-      "statement": "/login uses guestGuard; /dashboard and /roles are lazy children of a layout route protected by sessionGuard, /roles also by adminGuard; empty and unknown paths redirect to /dashboard.",
+      "statement": "/login uses guestGuard; /dashboard, /roles and /users are lazy children of a layout route protected by sessionGuard, /roles and /users also by adminGuard; empty and unknown paths redirect to /dashboard.",
       "evidence": [
         {
           "resource": "repo://frontend/src/app/app.routes.ts",
-          "version": "repo-file-v1:sha256:327ef914980b22d3cb1fc917ad198bb7e5561a50fdcd425ba1b2076c149fa142"
+          "version": "repo-file-v1:sha256:40ed66532225d036d01628c3b7ee172b5ddcb6a9d5de9a39a6773963e3c9b8dc"
         }
       ]
     },
@@ -56,7 +56,7 @@
         },
         {
           "resource": "repo://frontend/src/app/core/layout/signed-in-layout.ts",
-          "version": "repo-file-v1:sha256:8f1b7cfc88d1b880127cb9dba3770b04d0a9489dc0be5daec052550d87895d83"
+          "version": "repo-file-v1:sha256:8e09433b62ce5fc61ec69760943ffd5dadfe5ade647407beba37e9190b37bd94"
         },
         {
           "resource": "repo://frontend/src/app/features/dashboard/dashboard.ts",
@@ -84,7 +84,7 @@
       "evidence": [
         {
           "resource": "repo://frontend/src/material-theme.scss",
-          "version": "repo-file-v1:sha256:3bbabc03fbe3f3ffd784c93214b754174a5b03de7e4add6bf8bf08aa5c9e1fc6"
+          "version": "repo-file-v1:sha256:56c04170b6868066f535053e998790bed8be9221f88c8e5c3c740baa75e38a25"
         }
       ]
     },
@@ -94,7 +94,7 @@
       "evidence": [
         {
           "resource": "repo://frontend/src/material-theme.scss",
-          "version": "repo-file-v1:sha256:3bbabc03fbe3f3ffd784c93214b754174a5b03de7e4add6bf8bf08aa5c9e1fc6"
+          "version": "repo-file-v1:sha256:56c04170b6868066f535053e998790bed8be9221f88c8e5c3c740baa75e38a25"
         }
       ]
     },
@@ -104,7 +104,7 @@
       "evidence": [
         {
           "resource": "repo://frontend/src/material-theme.scss",
-          "version": "repo-file-v1:sha256:3bbabc03fbe3f3ffd784c93214b754174a5b03de7e4add6bf8bf08aa5c9e1fc6"
+          "version": "repo-file-v1:sha256:56c04170b6868066f535053e998790bed8be9221f88c8e5c3c740baa75e38a25"
         }
       ]
     },
@@ -134,17 +134,17 @@
       "evidence": [
         {
           "resource": "repo://frontend/src/app/core/auth/current-user.ts",
-          "version": "repo-file-v1:sha256:e78655f1097207e4e08913b0babb389dd82289aa50d67af0b9b2e15b4a516953"
+          "version": "repo-file-v1:sha256:e16a2ba6297af19fe62562cc1b4cbcce721e408dc00522a5f08b906a172f1e06"
         }
       ]
     },
     {
       "id": "claim_438b6ebdef314cbcae028604eb82a6ed",
-      "statement": "The side menu shows Dashboard to everyone and Roles only to administrators.",
+      "statement": "The side menu shows Dashboard to everyone and Roles and Users only to administrators.",
       "evidence": [
         {
           "resource": "repo://frontend/src/app/core/layout/side-menu.ts",
-          "version": "repo-file-v1:sha256:871c3c88c93cf43456bccce3017264f8fbbe2c9b15fabf6bc5f45244ca073915"
+          "version": "repo-file-v1:sha256:852155f9d2165215943911eea178331ea4b17556e44f21c34a23122a19e22225"
         }
       ]
     },
@@ -154,11 +154,11 @@
       "evidence": [
         {
           "resource": "repo://frontend/src/app/core/layout/signed-in-layout.html",
-          "version": "repo-file-v1:sha256:6b34b2b7c0293a70644c567fec5ef29950059afde5a8013af469c1cacf85a082"
+          "version": "repo-file-v1:sha256:f1e6af6d3443110cdaf44940632dd48641cdd91e8990f07c4873c443c1b16fea"
         },
         {
           "resource": "repo://frontend/src/app/shared/ui/list-page/list-page.html",
-          "version": "repo-file-v1:sha256:efd26975316e3fd5cda9428a61c8e67f8ce2b15b124daae0f478017142dd9688"
+          "version": "repo-file-v1:sha256:08924059905ebb81cea6c75ead8b316b24a162b05975e4e9cedd9084daf2ad3c"
         },
         {
           "resource": "repo://frontend/src/app/shared/ui/phone.ts",
@@ -172,11 +172,11 @@
       "evidence": [
         {
           "resource": "repo://frontend/src/app/shared/ui/list-page/list-page.ts",
-          "version": "repo-file-v1:sha256:418f1c683028c770f59c7adcbd40f0a9400d12dc2d14528266709084f3a024e5"
+          "version": "repo-file-v1:sha256:01c79a908db8829377c1e1886aad114e5eb41f0302f19ed921abe737565e629c"
         },
         {
           "resource": "repo://frontend/src/app/shared/ui/list-page/list-types.ts",
-          "version": "repo-file-v1:sha256:9285fb5f5883a286cdff82a70770527845166ce1c0a5ad55e7150d558851761f"
+          "version": "repo-file-v1:sha256:57d8c7c789bc14a2399f93a53f972d818830afbff316c11d8fa8ea427c6e8e24"
         }
       ]
     },
@@ -199,10 +199,50 @@
           "version": "repo-file-v1:sha256:9ed0fa6d66962d3bedd7be21bac769f0bf864287485966801d1c40415ec6c99a"
         }
       ]
+    },
+    {
+      "id": "claim_3a56a7eff5664fd2a8429d41bfbc576b",
+      "statement": "The signed-in layout's top bar shows the signed-in user's photo.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/app/core/layout/signed-in-layout.html",
+          "version": "repo-file-v1:sha256:f1e6af6d3443110cdaf44940632dd48641cdd91e8990f07c4873c443c1b16fea"
+        }
+      ]
+    },
+    {
+      "id": "claim_ee710a9d8faf4d75a666f10792145150",
+      "statement": "The user list offers delete only for an active user other than admin and oneself, and Reactivate for an inactive user.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/app/features/users/user-list.ts",
+          "version": "repo-file-v1:sha256:dc2349e00483a4d5063dff066e6aeb3d29844a83f9a9babdf979f064293427d4"
+        }
+      ]
+    },
+    {
+      "id": "claim_f057b3bb0ee545d0b13c969f2441daa9",
+      "statement": "The user form saves the user before the photo and, if the photo step fails, stays open on the stored user.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/app/features/users/user-form.ts",
+          "version": "repo-file-v1:sha256:4147a1a580379b4b6e122c62aaed9a6086a2f9e95b09542fa1c0deabc7db8a38"
+        }
+      ]
+    },
+    {
+      "id": "claim_1f3614f414bd465fb60384291fdf7181",
+      "statement": "UserPhoto loads photos through HttpClient, shows them from object URLs that it releases, and falls back to a placeholder.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/app/core/users/user-photo.ts",
+          "version": "repo-file-v1:sha256:ee40046a1f235bd02f081dc066ed2865fa4fa9c983b96f264911564db901a63e"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-31T15:42:17.640Z"
+    "at": "2026-12-31T16:45:27.116Z"
   }
 }

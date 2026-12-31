@@ -19,7 +19,6 @@ public class AdminSeeder(
     ILogger<AdminSeeder> logger,
     bool isDevelopment) : IHostedService
 {
-    private const string Username = "admin";
     private const string RoleDescription = "Administrator";
     private const string DevelopmentPassword = "pass";
     private const string PasswordKey = "Admin:Password";
@@ -49,7 +48,7 @@ public class AdminSeeder(
     {
         return EnsureAsync(
             async services => await services.GetRequiredService<IUserRepository>()
-                .FindByUsernameAsync(Username, cancellationToken) is not null,
+                .FindByUsernameAsync(User.AdministratorUsername, cancellationToken) is not null,
             async services =>
             {
                 var password = isDevelopment ? DevelopmentPassword : configuration[PasswordKey];
@@ -63,7 +62,7 @@ public class AdminSeeder(
                 var passwordHasher = services.GetRequiredService<IPasswordHasher>();
 
                 await services.GetRequiredService<IUserRepository>()
-                    .AddAsync(new User(Username, passwordHasher.Hash(password)), cancellationToken);
+                    .AddAsync(new User(User.AdministratorUsername, passwordHasher.Hash(password)), cancellationToken);
             });
     }
 
@@ -75,7 +74,7 @@ public class AdminSeeder(
         await using (var scope = scopeFactory.CreateAsyncScope())
         {
             var user = await scope.ServiceProvider.GetRequiredService<IUserRepository>()
-                .FindByUsernameAsync(Username, cancellationToken);
+                .FindByUsernameAsync(User.AdministratorUsername, cancellationToken);
 
             if (user is null)
             {

@@ -1,0 +1,75 @@
+@if (notFound()) {
+  <div class="not-found">
+    <h1>{{ title() }}</h1>
+    <p role="alert">The user was not found.</p>
+    <a matButton="outlined" routerLink="/users">Back to users</a>
+  </div>
+} @else {
+  <app-form-page
+    [wide]="true"
+    [title]="title()"
+    [form]="form"
+    [saving]="saving()"
+    [saveDisabled]="loading"
+    [error]="error()"
+    (save)="save()"
+    (cancelled)="close()"
+  >
+    <app-photo-picker [userId]="user()?.id ?? null" [(change)]="photo" [error]="photoError()" />
+
+    <mat-form-field subscriptSizing="dynamic" [class.locked]="adminAccount()">
+      <mat-label>Username</mat-label>
+      <input
+        matInput
+        autocomplete="off"
+        [formControl]="form.controls.username"
+        [readonly]="adminAccount()"
+      />
+      @if (adminAccount()) {
+        <mat-hint>The username of the admin account cannot be changed.</mat-hint>
+      }
+      <mat-error>{{ errorMessage(form.controls.username, 'Username') }}</mat-error>
+    </mat-form-field>
+
+    <div class="names">
+      <mat-form-field subscriptSizing="dynamic">
+        <mat-label>First name</mat-label>
+        <input matInput autocomplete="off" [formControl]="form.controls.firstName" />
+        <mat-error>{{ errorMessage(form.controls.firstName, 'First name') }}</mat-error>
+      </mat-form-field>
+
+      <mat-form-field subscriptSizing="dynamic">
+        <mat-label>Last name</mat-label>
+        <input matInput autocomplete="off" [formControl]="form.controls.lastName" />
+        <mat-error>{{ errorMessage(form.controls.lastName, 'Last name') }}</mat-error>
+      </mat-form-field>
+    </div>
+
+    <mat-form-field subscriptSizing="dynamic">
+      <mat-label>Email address</mat-label>
+      <input matInput type="email" autocomplete="off" [formControl]="form.controls.email" />
+      <mat-error>{{ errorMessage(form.controls.email, 'Email address') }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field subscriptSizing="dynamic">
+      <mat-label>Password</mat-label>
+      <input
+        matInput
+        type="password"
+        autocomplete="new-password"
+        [formControl]="form.controls.password"
+      />
+      @if (!isNew()) {
+        <mat-hint>Leave blank to keep the current password.</mat-hint>
+      }
+      <mat-error>{{ errorMessage(form.controls.password, 'Password') }}</mat-error>
+    </mat-form-field>
+
+    <app-role-select
+      [control]="form.controls.roleIds"
+      [roles]="roles()"
+      [lockedCode]="lockedRole()"
+      [hint]="adminAccount() ? 'The admin account always has the ADMIN role.' : ''"
+    />
+  </app-form-page>
+}

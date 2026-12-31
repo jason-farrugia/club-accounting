@@ -20,6 +20,7 @@ public class JwtBearerSetup(IOptions<JwtSettings> jwtSettings) : IConfigureNamed
     public void Configure(JwtBearerOptions options)
     {
         options.MapInboundClaims = false;
+        options.Events = new JwtBearerEvents { OnTokenValidated = RejectInactiveUserAsync };
         options.TokenValidationParameters = new TokenValidationParameters
         {
             ValidIssuer = JwtSettings.Issuer,
@@ -33,5 +34,17 @@ public class JwtBearerSetup(IOptions<JwtSettings> jwtSettings) : IConfigureNamed
             ClockSkew = TimeSpan.Zero,
             NameClaimType = JwtRegisteredClaimNames.UniqueName,
         };
+    }
+
+    /// <summary>Checked on each request, so a deactivation takes effect before the token expires.</summary>
+    private static async Task RejectInactiveUserAsync(TokenValidatedContext context)
+    {
+        var isUserActive = context.HttpContext.RequestServices.GetRequiredService<IsUserActiveHandler>();
+
+        if (context.Principal?.GetUserId() is not { } userId
+            || !await isUserActive.HandleAsync(userId, context.HttpContext.RequestAborted))
+        {
+            context.Fail("The user is not active.");
+        }
     }
 }

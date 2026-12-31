@@ -1,0 +1,20 @@
+@if (change().kind === 'unchanged') {
+  <app-user-photo [userId]="userId()" [size]="88" (presence)="storedPresence($event)" />
+} @else {
+  <app-avatar [src]="preview()" [size]="88" />
+}
+
+<div class="choice">
+  <div class="buttons">
+    <button matButton="outlined" type="button" (click)="file.click()">Choose photo</button>
+    @if (removable()) {
+      <button matButton type="button" (click)="remove()">Remove photo</button>
+    }
+  </div>
+  <input #file type="file" hidden aria-label="Photo" [accept]="accept" (change)="choose(file)" />
+  @if (message()) {
+    <p class="error" role="alert">{{ message() }}</p>
+  } @else {
+    <p>JPEG or PNG, at most 2 MB.</p>
+  }
+</div>
