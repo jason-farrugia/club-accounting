@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:c1caab9ebf8b3566d6f509dc5005330cf64bc07a81532000c37cb8d7efa3bcf5",
+  "pageVersion": "sha256:8e8b4bf8d4cbb0b81637152626e49dac37c2c4f653c01ffc503afa910fc36099",
   "claims": [
     {
       "id": "claim_a2c080cd0f8e4ab9af725548a4df7651",
@@ -41,10 +41,74 @@
           "version": "repo-file-v1:sha256:c54e878550f31493663498c36b856e98936f6514f7a85e34df0a43430b2c2d2e"
         }
       ]
+    },
+    {
+      "id": "claim_fd014d7496f84908814c012040a5b7f7",
+      "statement": "The database installer creates the database if needed and applies pending migrations, and does nothing when none are pending.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.DbInstaller/DatabaseMigrator.cs#L8-L25",
+          "version": "repo-lines-v1:sha256:aacfacdd84d3b971c93c6caa5f7139bb09884c65a72eed756e165f7ba648e3db:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2MTNlZGQ4YjY3ZjcxM2U3ZWJlMjQ4NDA2YzY0YmY1ODA2MmE0YmZlNWZlMzI4MDliNjIxZTYwYjNiMDAwMTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM3NTlmZDIwNmYwMWQzZTllNTcxMmZhYTQ5MGZmZTIxYzU0ZTAyZTkzZjkxOGRlOTlkNmQzNTM3OTlhZjRkOWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_19fa4c7b067440e38ef7255a8f1ffd09",
+      "statement": "The installer's configuration precedence is environment variable over user secrets over its appsettings.json loaded from the application folder, with user secrets read in every environment.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.DbInstaller/InstallerConfiguration.cs",
+          "version": "repo-file-v1:sha256:08f0b6800413bac798fc4eef394bfbb965f10b05d9cfffcaaab497f31aef69b9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c47bd92178544019a8a62f5fd2ee4017",
+      "statement": "The installer shares the UserSecretsId club-accounting-api.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.DbInstaller/ClubAccounting.DbInstaller.csproj",
+          "version": "repo-file-v1:sha256:c56cc24c4d773c1dca4e8eb916b58a6fe1fd3e48cf6b79825dcbbb0803d91047"
+        }
+      ]
+    },
+    {
+      "id": "claim_559b8051052546788696ad2e64eb34a4",
+      "statement": "The committed installer connection string targets localhost and database ClubAccounting with integrated security and no credentials.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.DbInstaller/appsettings.json",
+          "version": "repo-file-v1:sha256:11cf62f073cd82f3f7a234b0bfcc8fb837c33dc3c881c6dd4fea6934c0374cfd"
+        }
+      ]
+    },
+    {
+      "id": "claim_ff24df24b665471f9646d31814f1cf06",
+      "statement": "The installer rejects a missing, empty, unparsable or database-less connection string before connecting, without echoing the parser's message.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.DbInstaller/TargetDatabase.cs#L11-L45",
+          "version": "repo-lines-v1:sha256:5f9efaba4d8124cef46767c4e1aaba76b4123401b7373ffaa9c036c28b347ace:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0MTRmMzVkZTU2ZjY1Nzc3OThmZmNjZjFmZWNiYzcwODA3MzJmNDdhZTExODI2NGQ0MzhmZDM4OTUzMTc0MmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQzMjY3YzE2NWY4MjhhMzVlZDEyMzcwYTNlMWFiZTkxYzRhNWI0NWRmYzk4ZThmMWZmNWQ4NzU4MDExMmU2NGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3398f719920f4c77857460a08a4f7ca6",
+      "statement": "On failure the installer exits with 1, showing the message for SQL Server errors and only the exception type name otherwise.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.DbInstaller/FailureMessage.cs",
+          "version": "repo-file-v1:sha256:8f45655599c18cd4a033eb3da74c2fae942b7730ccad1941c6f252844b99d55c"
+        },
+        {
+          "resource": "repo://backend/src/ClubAccounting.DbInstaller/Program.cs",
+          "version": "repo-file-v1:sha256:01b5689735d78b72fc67159e330a0e4c24bfcf748b53756ee81b5cf9b8ddd3aa"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-30T14:10:58.669Z"
+    "at": "2026-12-31T10:26:33.099Z"
   }
 }

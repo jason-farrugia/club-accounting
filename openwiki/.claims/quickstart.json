@@ -1,14 +1,18 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:29bde9c21d8e416802511c77460884c7e77f91a58e65b0d19cea0c07fa0b6035",
+  "pageVersion": "sha256:ac3834568d47e3249396e6bc446a7664f266a20e323afa7de0a008c46ac4645a",
   "claims": [
     {
       "id": "claim_2cd222d363374109997f7ab4011cf810",
-      "statement": "Only the back-end API in backend/ exists so far, and it requires .NET SDK 11.0.101 or later.",
+      "statement": "Only the back end in backend/ (the API and a database installer) exists so far, and it requires .NET SDK 11.0.101 or later.",
       "evidence": [
         {
           "resource": "repo://Readme.md",
-          "version": "repo-file-v1:sha256:2009c4503e8a78c11af0f9524e2c82a81ae16ff4f230f98f3b722bfa082d8575"
+          "version": "repo-file-v1:sha256:c44bc08f7b3d777e00163e087166e65cbbaf9c85232ff5929d008a8c10b4bcc0"
+        },
+        {
+          "resource": "repo://backend/ClubAccounting.slnx",
+          "version": "repo-file-v1:sha256:806134d5c9232d17134eb5879583daa303464db0359e13f67196dc644447869a"
         },
         {
           "resource": "repo://backend/global.json",
@@ -25,10 +29,24 @@
           "version": "repo-file-v1:sha256:f1aceb56e174e327d314652221d1fd6efa98debc2416e2c690f33b352103886e"
         }
       ]
+    },
+    {
+      "id": "claim_f29bfc427d67413cb104de20a0e38cd3",
+      "statement": "The database installer, run with dotnet run --project src/ClubAccounting.DbInstaller, creates and migrates the database and by default targets localhost with Windows authentication.",
+      "evidence": [
+        {
+          "resource": "repo://Readme.md",
+          "version": "repo-file-v1:sha256:c44bc08f7b3d777e00163e087166e65cbbaf9c85232ff5929d008a8c10b4bcc0"
+        },
+        {
+          "resource": "repo://backend/src/ClubAccounting.DbInstaller/appsettings.json",
+          "version": "repo-file-v1:sha256:11cf62f073cd82f3f7a234b0bfcc8fb837c33dc3c881c6dd4fea6934c0374cfd"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-30T14:10:58.669Z"
+    "at": "2026-12-31T10:26:33.099Z"
   }
 }

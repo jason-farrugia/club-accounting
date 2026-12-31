@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:7948dc9d1dcb7f921d54dafc8a5e11fdffb2c9fbe052fc31d094492d35bd22a5",
+  "pageVersion": "sha256:e0bec25d4a9ac407bd4dc13e6eb20d36f6d78a6cf04d8aa962a2bc8be8b80d55",
   "claims": [
     {
       "id": "claim_8a9fe732713d4407bc068e323ef0301d",
@@ -46,13 +46,37 @@
         },
         {
           "resource": "repo://backend/Directory.Packages.props",
-          "version": "repo-file-v1:sha256:f67e67fcf123cb09dc3ed9fbb1861c2d5ccf40d36ec324681dd60cd7c90e1e17"
+          "version": "repo-file-v1:sha256:c3c97e5661a0a61c32d398c92ce3a51cfa687849012de14c05a8f955385f8225"
+        }
+      ]
+    },
+    {
+      "id": "claim_26821ac2f2cd48e4937dfbc5c057c234",
+      "statement": "ClubAccounting.DbInstaller is a console project that references only the Infrastructure project, not the API.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.DbInstaller/ClubAccounting.DbInstaller.csproj",
+          "version": "repo-file-v1:sha256:c56cc24c4d773c1dca4e8eb916b58a6fe1fd3e48cf6b79825dcbbb0803d91047"
+        }
+      ]
+    },
+    {
+      "id": "claim_1b11813034fa42d58886d73144c6ed9d",
+      "statement": "The installer does not call AddInfrastructure; DatabaseMigrator builds ClubAccountingDbContext itself with UseSqlServer and an AuditingInterceptor.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.DbInstaller/DatabaseMigrator.cs#L10-L25",
+          "version": "repo-lines-v1:sha256:325ffc07ca2c8af7da8b61d4979389f4657804fcb0e4f7ddf9dc8c83cf7f9611:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhNjdlM2QyOThmNWM0Yjc4NzZmZGNkNTM4ZmExZTU1NWI4YzU1Y2NmYjRiNzNmNWU0ZjU2NGU1OTFmMDM5NTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ1NjhkOGFjZjczMzEyYjEyNjQ0MTQyNGU5MTUzNzg4ODFhMzljOGYyMDgxNDNkYjk0OGNhZTljMmY3ZWRkODEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://backend/src/ClubAccounting.DbInstaller/Program.cs",
+          "version": "repo-file-v1:sha256:01b5689735d78b72fc67159e330a0e4c24bfcf748b53756ee81b5cf9b8ddd3aa"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-30T14:10:58.669Z"
+    "at": "2026-12-31T10:26:33.099Z"
   }
 }
