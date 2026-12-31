@@ -1,11 +1,11 @@
 ---
 type: overview
 title: Quickstart
-description: Entry point to the Club Accounting repository, covering what exists, how to build and run the API, and where to read next.
+description: Entry point to the Club Accounting repository, covering what exists, how to build and run the API and web application, and where to read next.
 tags: [quickstart, overview]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-30T14:10:58.669Z
+    at: 2026-12-31T09:59:17.661Z
 sources:
   - id: openwiki-source-0072a37cd18715379956d10b
     resource: repo://backend/global.json
@@ -13,14 +13,14 @@ sources:
     resource: repo://backend/src/ClubAccounting.Api/Properties/launchSettings.json
   - id: openwiki-source-75bb66ad241bd23ef980bbba
     resource: repo://Readme.md
-generated: { by: "copilot", at: "2026-12-30T14:10:58.669Z" }
+generated: { by: "copilot", at: "2026-12-31T09:59:17.661Z" }
 ---
 
 # Quickstart
 
-Club Accounting is intended to track members, fees, income, expenses and reports for clubs. Today only the back-end API in `backend/` exists, offering login with a seeded admin account; the accounting features and the user interface are not built.
+Club Accounting is intended to track members, fees, income, expenses and reports for clubs. Today it has a back-end API in `backend/`, offering login with a seeded admin account, and an Angular web application in `frontend/` that signs that admin in and shows a greeting. The accounting features are not built.
 
-## Build, test, run
+## Back end
 
 You need .NET SDK 11.0.101 or later 11.0.x. From `backend/`:
 
@@ -34,8 +34,20 @@ Running the API also needs SQL Server, a configured connection string and a migr
 
 In Development it listens on `http://localhost:5171` and seeds `admin` / `pass`.
 
+## Web application
+
+You need Node.js `^22.22.3 || ^24.15.0 || >=26.0.0` with npm. From `frontend/`:
+
+    npm ci
+    npm start
+    npm test -- --watch=false
+    npm run build
+
+`npm start` serves `http://localhost:4200` and forwards `/api` to the API, which must be running to sign in.
+
 ## Where to read next
 
+- [Web application](web-app.md): screens, session handling, adding a screen.
 - [Back-end architecture](architecture.md): projects, dependency rules, adding a feature.
 - [Login and access tokens](authentication.md): the login contract and endpoint protection.
 - [Persistence and admin seeding](persistence.md): schema, migrations, admin account.

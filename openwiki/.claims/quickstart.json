@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:29bde9c21d8e416802511c77460884c7e77f91a58e65b0d19cea0c07fa0b6035",
+  "pageVersion": "sha256:3121e90fb5312810a4d229680a2011fc7d00a4aa2e1bb5ed25a0992976625359",
   "claims": [
     {
       "id": "claim_2cd222d363374109997f7ab4011cf810",
-      "statement": "Only the back-end API in backend/ exists so far, and it requires .NET SDK 11.0.101 or later.",
+      "statement": "The repository holds a back-end API in backend/, which requires .NET SDK 11.0.101 or later, and an Angular web application in frontend/ that signs in and shows a greeting.",
       "evidence": [
         {
           "resource": "repo://Readme.md",
-          "version": "repo-file-v1:sha256:2009c4503e8a78c11af0f9524e2c82a81ae16ff4f230f98f3b722bfa082d8575"
+          "version": "repo-file-v1:sha256:9142a73d6239a189f06ea06004f9252c051804014317f6ec9ed841ae9dd2cf99"
         },
         {
           "resource": "repo://backend/global.json",
@@ -25,10 +25,20 @@
           "version": "repo-file-v1:sha256:f1aceb56e174e327d314652221d1fd6efa98debc2416e2c690f33b352103886e"
         }
       ]
+    },
+    {
+      "id": "claim_d2665adbcf034a4fb9c7ffcaa0119850",
+      "statement": "The web application needs Node.js ^22.22.3, ^24.15.0 or 26 and later, is installed with npm ci and started with npm start on port 4200.",
+      "evidence": [
+        {
+          "resource": "repo://Readme.md",
+          "version": "repo-file-v1:sha256:9142a73d6239a189f06ea06004f9252c051804014317f6ec9ed841ae9dd2cf99"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-30T14:10:58.669Z"
+    "at": "2026-12-31T09:59:17.661Z"
   }
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:25570f147ed4b068c6ab55a0ae0cdff89f6820e9ac699e9a13aae4565d4cbd49",
+  "pageVersion": "sha256:19ef058e216b824414d252d070d31e5e932467cbc2713b9956cb1d119b14ee26",
   "claims": [
     {
       "id": "claim_cf30bb60ff984106aa7d175a37f7ecbc",
@@ -31,10 +31,38 @@
           "version": "repo-file-v1:sha256:15a0688b36c6d25aed93a51d513b202c925732d88c69e3cfea50481c8755be4d"
         }
       ]
+    },
+    {
+      "id": "claim_e03b4ed60ecd4efea9b60b685f132352",
+      "statement": "The web application's tests run through the Angular unit-test builder, with Vitest and jsdom as dev dependencies.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/angular.json",
+          "version": "repo-file-v1:sha256:3361df11e8851f4c6cd3227db64d797fbe947ca9f0c2cc9bd76f7d51334f4901"
+        },
+        {
+          "resource": "repo://frontend/package.json",
+          "version": "repo-file-v1:sha256:82a8adbbd9f3aa21bad76ab4a75381b57516086c9a35beec0ca833144c55cbdd"
+        }
+      ]
+    },
+    {
+      "id": "claim_7d01c9ca67b74fa9bc7bcde57cec5e1e",
+      "statement": "app.routes.spec.ts exercises the real routes to check redirects with, without and with an expired session, using the storeSession test helper.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/app/app.routes.spec.ts",
+          "version": "repo-file-v1:sha256:f4dab3f5ae8aaa404a97e6f0dc1762493844778c5c72deb5ad332c39e985baef"
+        },
+        {
+          "resource": "repo://frontend/src/testing/session.ts",
+          "version": "repo-file-v1:sha256:4a9fb5a2e4bb1537590eef9448561d9bdf007f120386374ed46d19653dec5732"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-30T14:10:58.669Z"
+    "at": "2026-12-31T09:59:17.661Z"
   }
 }

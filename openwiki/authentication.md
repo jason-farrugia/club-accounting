@@ -5,7 +5,7 @@ description: How POST /api/auth/login works, what it returns, how access tokens 
 tags: [authentication, jwt, api]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-30T14:10:58.669Z
+    at: 2026-12-31T09:59:17.661Z
 sources:
   - id: openwiki-source-c6d84c2a1458225d3e84ae3f
     resource: repo://backend/src/ClubAccounting.Api/Authentication/AuthenticationRegistration.cs
@@ -23,7 +23,11 @@ sources:
     resource: repo://backend/src/ClubAccounting.Infrastructure/Authentication/JwtSettingsValidator.cs
   - id: openwiki-source-e9ae0e63ac9ded430bed8cc0
     resource: repo://backend/src/ClubAccounting.Infrastructure/Authentication/JwtTokenIssuer.cs
-generated: { by: "copilot", at: "2026-12-30T14:10:58.669Z" }
+  - id: openwiki-source-d40d2b94800ad8ce30f758cc
+    resource: repo://frontend/src/app/core/auth/authentication.ts
+  - id: openwiki-source-837826a5d44dd16ce2e2f9d2
+    resource: repo://frontend/src/app/core/auth/bearer-interceptor.ts
+generated: { by: "copilot", at: "2026-12-31T09:59:17.661Z" }
 ---
 
 # Login and access tokens
@@ -39,6 +43,8 @@ generated: { by: "copilot", at: "2026-12-30T14:10:58.669Z" }
 | Unknown username or wrong password | `403` ProblemDetails, title `Invalid username or password.` |
 
 The endpoint returns `403` itself rather than calling `Forbid()`, which would go through the bearer handler and write no body. `401` is reserved for invalid access tokens, so a client can treat it as "session not valid".
+
+The [web application](web-app.md) calls this endpoint. It keeps the tokens in `sessionStorage`, sends the access token on its other `/api/` requests and signs out on `401`. It does not use the refresh token.
 
 ## Flow
 

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:f65b995cecb2c69d0472a27afa95d38a3e09fdd2664e764d3f726950bbb8914b",
+  "pageVersion": "sha256:10d81046fd365f504d392808ce2df66ff871d17f630054ac8e73b365341a8fed",
   "claims": [
     {
       "id": "claim_e714809898e74da2992d3933089f9fde",
@@ -69,10 +69,24 @@
           "version": "repo-file-v1:sha256:d8a6f1c8da9fd6bbf3766bec035d511e7de2754c8f5e2e6056d2818d14edab31"
         }
       ]
+    },
+    {
+      "id": "claim_e4c27b8de6b1493cabaa78c72893405e",
+      "statement": "The web application keeps the login tokens in sessionStorage, adds the access token to /api/ requests other than login, signs out on 401 and never exchanges the refresh token.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/app/core/auth/authentication.ts#L20-L68",
+          "version": "repo-lines-v1:sha256:112d2375545ede012ef62ffeec27f65ff5b9d4b8f75883a3c0416d15d7efaaba:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4NWM4YzAyOWIwMmY4MmVjOWFlMTQ3ZjMyNzVjZmZkMGMwYTFiMWU3OTgwYWMxM2RhMjdkODhjMWFhNjlhMzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2ZTEwZTJkOTVkYjg2NmY3MDYzNmU5NzQ5ODI2MDkyOTg4NzE2ZjY2NDQ4OWM3ZmM5NzJlYjhlZGJiYzExNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5OWNlYmNhNjE2Y2JiNGYxYTU1NDU4ZGYzYTgyY2IzNjhjZjEyMjAxMjcwZDliNDJmZDhhZDM2ZGRiNjkxMzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJmMzlmMWNmNTZlZjYwNTgxMWU5MjhkMzE2Y2I2MDEwNGM3MDhkYzBmYjk1NjRjYjk2NDRmMWZmMjU1YjkxZGQifQ"
+        },
+        {
+          "resource": "repo://frontend/src/app/core/auth/bearer-interceptor.ts",
+          "version": "repo-file-v1:sha256:c58ebc1f1e23ea2a6c2a0ce711084c0f37008e91402b76c40d94eae56e8cf89f"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-30T14:10:58.669Z"
+    "at": "2026-12-31T09:59:17.661Z"
   }
 }

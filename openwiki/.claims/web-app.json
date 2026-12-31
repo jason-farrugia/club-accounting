@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:58b833569c3ec6bd25f6ef2eacd45567d8494b2e3009b4ef9dad6183227cc38d",
+  "claims": [
+    {
+      "id": "claim_09146233492c4b0e904000835e1db670",
+      "statement": "/login is protected by guestGuard, /dashboard by sessionGuard, and the empty and unknown paths redirect to /dashboard; both screens are lazily loaded.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/app/app.routes.ts",
+          "version": "repo-file-v1:sha256:f96c98a16b29e3f48047f883fcbe0da2422be93fbad8b4fca08bbfe31aab2e97"
+        }
+      ]
+    },
+    {
+      "id": "claim_401005af752d43b58fad7b0b6d4d8ac6",
+      "statement": "The session is stored only in sessionStorage, its expiry is derived from expiresIn, and it is checked every second, signing out once expired.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/app/core/auth/authentication.ts",
+          "version": "repo-file-v1:sha256:21596be9142660c00fdf3aa47a434b20525cbcf2b49f5f4442f9e15a41dcf376"
+        }
+      ]
+    },
+    {
+      "id": "claim_cf4838c4d5cb468eb405291642a185a9",
+      "statement": "The interceptor adds the Bearer token only to /api/ URLs other than the login URL and signs out on a 401 while passing the error on.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/app/core/auth/bearer-interceptor.ts",
+          "version": "repo-file-v1:sha256:c58ebc1f1e23ea2a6c2a0ce711084c0f37008e91402b76c40d94eae56e8cf89f"
+        }
+      ]
+    },
+    {
+      "id": "claim_0e9cc00534924daabe7e81197bba130e",
+      "statement": "The login screen rejects blank or whitespace-only fields without a request, disables the button while pending, shows the invalid-credentials message on 403 and a generic failure message otherwise.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/app/features/login/login.html",
+          "version": "repo-file-v1:sha256:55c0c4500eb870c6bf30dc0e9d1fa57c0fe3c826d262406b7782c563fd42b8f3"
+        },
+        {
+          "resource": "repo://frontend/src/app/features/login/login.ts",
+          "version": "repo-file-v1:sha256:7a65576f370eabc09db5954ad9252b4ca1d92aed0b793a68c794be7a40473027"
+        }
+      ]
+    },
+    {
+      "id": "claim_76dfdb66ed1841b9b508e7d728a8d6d5",
+      "statement": "The dashboard greets the username held in the session and offers Sign out, which clears the session and goes to /login without an API call.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/app/core/auth/authentication.ts#L49-L57",
+          "version": "repo-lines-v1:sha256:aa54fb08ca85a196ee14d7939c9b4719a5b566d231acfdcd373c9653ecee28f1:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDkxOTI2ZDI1MGExM2NmODNhNTg0ZjM4YzFkMTRhYzUwMWFhNDgxNjJjMGVkNmI2YTgwYzViMzU2NjA4YjI1OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmE5ZWMwZDgxMmJmYThjMjJjZDVmMGRhODcxZGE2MDE4MjQxMzI2OTMwYmU5MWJmMmExZTQyN2FkNjZmZDgzOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWY0YmNmZmM0OTc0NjYwZmZkYmIxZDg3MDMzMDQxMjE3NGQ4NmIxNDcwMmU3YmQzYmVkMzJkNzk3MzZjNDFkMSJ9"
+        },
+        {
+          "resource": "repo://frontend/src/app/features/dashboard/dashboard.ts",
+          "version": "repo-file-v1:sha256:0b5f53d44103166adf12da68ff7680881c656b6cf591731240d47b881e6e6ec0"
+        }
+      ]
+    },
+    {
+      "id": "claim_d5ea09b3ea734e6099edca4f3252224b",
+      "statement": "The development server proxies /api to http://localhost:5171.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/angular.json",
+          "version": "repo-file-v1:sha256:3361df11e8851f4c6cd3227db64d797fbe947ca9f0c2cc9bd76f7d51334f4901"
+        },
+        {
+          "resource": "repo://frontend/proxy.conf.json",
+          "version": "repo-file-v1:sha256:80470bd5c75ce5ef97bed22e0cb8949724d8ff3998dd5cd8cbe05c5d57f70e99"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-31T09:59:17.661Z"
+  }
+}
