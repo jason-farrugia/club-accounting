@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:58b833569c3ec6bd25f6ef2eacd45567d8494b2e3009b4ef9dad6183227cc38d",
+  "pageVersion": "sha256:933498f93fe2cf69aa1349847dcb8ceda82b740ce3887b8dd528ca9b13f18569",
   "claims": [
     {
       "id": "claim_09146233492c4b0e904000835e1db670",
@@ -73,10 +73,60 @@
           "version": "repo-file-v1:sha256:80470bd5c75ce5ef97bed22e0cb8949724d8ff3998dd5cd8cbe05c5d57f70e99"
         }
       ]
+    },
+    {
+      "id": "claim_8c5b594d41614a87aa336e825405fda3",
+      "statement": "material-theme.scss defines a light Angular Material theme on the blue base palette and overrides system tokens, including primary #4f46e5 and weight-600 headline tokens.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/material-theme.scss",
+          "version": "repo-file-v1:sha256:3bbabc03fbe3f3ffd784c93214b754174a5b03de7e4add6bf8bf08aa5c9e1fc6"
+        }
+      ]
+    },
+    {
+      "id": "claim_f712840cdfeb4c2182ffa40f469f7949",
+      "statement": "Buttons and outlined form fields have 10px corners, outlined cards and dialogs 16px, and outlined cards use the --app-card-shadow variable.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/material-theme.scss",
+          "version": "repo-file-v1:sha256:3bbabc03fbe3f3ffd784c93214b754174a5b03de7e4add6bf8bf08aa5c9e1fc6"
+        }
+      ]
+    },
+    {
+      "id": "claim_6dd46d9dc0dc4f00995b7d44dcfe3df0",
+      "statement": "material-theme.scss defines --app-menu-background, --app-menu-text, --app-menu-active-background and --app-menu-active-text for a dark side menu.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/material-theme.scss",
+          "version": "repo-file-v1:sha256:3bbabc03fbe3f3ffd784c93214b754174a5b03de7e4add6bf8bf08aa5c9e1fc6"
+        }
+      ]
+    },
+    {
+      "id": "claim_e50b6333d8864bf6b8d8d81e1b2fd2a0",
+      "statement": "The application config makes Material cards and form fields outlined by default.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/app/app.config.ts",
+          "version": "repo-file-v1:sha256:8121833e9c7a35c1dbd23faf53302b64ceb01ec75c2ffcbb838405273c7eb3a6"
+        }
+      ]
+    },
+    {
+      "id": "claim_56a7a138accd4e6e983f4b266927afa7",
+      "statement": "styles.css gives h1 the headline-medium font and every mat-toolbar a bottom border in the outline-variant colour.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/styles.css",
+          "version": "repo-file-v1:sha256:b18e5f78f0b0fe158b7ca3173b34b7cc32d224ec2b3baf7b6f77903590bcc916"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-31T09:59:17.661Z"
+    "at": "2026-12-31T14:34:16.193Z"
   }
 }

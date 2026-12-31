@@ -2,46 +2,46 @@
   "schemaVersion": 1,
   "pages": {
     "/openwiki/architecture.md": {
+      "gitHead": "2b1ecd40d710bb61faf544ec9ac384687a0fcdb6",
+      "sourceFingerprint": "sha256:c5525abfd712979f6e4179bebff59e36997404f776a303598cb5511c337a2a53",
       "pageVersion": "sha256:e0bec25d4a9ac407bd4dc13e6eb20d36f6d78a6cf04d8aa962a2bc8be8b80d55",
       "completedBy": "copilot",
-      "completedRunId": "6ee5e4be-7443-435a-8d52-9ec650bb487f",
-      "gitHead": "2b1ecd40d710bb61faf544ec9ac384687a0fcdb6",
-      "sourceFingerprint": "sha256:c5525abfd712979f6e4179bebff59e36997404f776a303598cb5511c337a2a53"
+      "completedRunId": "6ee5e4be-7443-435a-8d52-9ec650bb487f"
     },
     "/openwiki/authentication.md": {
+      "gitHead": "e53713b65356c86f1ec7cab6c3f888446fcc0c70",
+      "sourceFingerprint": "sha256:899021e8c0912bac44ca6cef24fd28df1c1d8f9099e9dd0eac07c1a7f285bad8",
       "pageVersion": "sha256:10d81046fd365f504d392808ce2df66ff871d17f630054ac8e73b365341a8fed",
       "completedBy": "copilot",
-      "completedRunId": "954aa686-00bb-4f2e-af18-188875021dc5",
-      "gitHead": "e53713b65356c86f1ec7cab6c3f888446fcc0c70",
-      "sourceFingerprint": "sha256:899021e8c0912bac44ca6cef24fd28df1c1d8f9099e9dd0eac07c1a7f285bad8"
+      "completedRunId": "954aa686-00bb-4f2e-af18-188875021dc5"
     },
     "/openwiki/persistence.md": {
-      "pageVersion": "sha256:8e8b4bf8d4cbb0b81637152626e49dac37c2c4f653c01ffc503afa910fc36099",
+      "pageVersion": "sha256:ca66a4ea1eb3215ac53e49a38513866130b2eb63f56ce02abebded5ce0afc66b",
       "completedBy": "copilot",
-      "completedRunId": "6ee5e4be-7443-435a-8d52-9ec650bb487f",
-      "gitHead": "2b1ecd40d710bb61faf544ec9ac384687a0fcdb6",
-      "sourceFingerprint": "sha256:c5525abfd712979f6e4179bebff59e36997404f776a303598cb5511c337a2a53"
+      "completedRunId": "b92d665e-5a86-43ee-83a7-4d051ab0fb93",
+      "gitHead": "54b151abf3616ffd07918241170b8ccfdb01d229",
+      "sourceFingerprint": "sha256:995442e2d3f83cf353b0225c1f8847c6e6ab5cb4480dd2bfd119f30d45935109"
     },
     "/openwiki/quickstart.md": {
-      "pageVersion": "sha256:a404931c19c45cc62a928c6823666fa25de8dcc36cc3e4ef017bd736e11e231f",
+      "pageVersion": "sha256:ea3bb3639164de6f84a4743b914b582dc8686d952bd3881e7a2c1009baa27263",
       "completedBy": "copilot",
-      "completedRunId": "6ee5e4be-7443-435a-8d52-9ec650bb487f",
-      "gitHead": "2b1ecd40d710bb61faf544ec9ac384687a0fcdb6",
-      "sourceFingerprint": "sha256:c5525abfd712979f6e4179bebff59e36997404f776a303598cb5511c337a2a53"
+      "completedRunId": "b92d665e-5a86-43ee-83a7-4d051ab0fb93",
+      "gitHead": "54b151abf3616ffd07918241170b8ccfdb01d229",
+      "sourceFingerprint": "sha256:995442e2d3f83cf353b0225c1f8847c6e6ab5cb4480dd2bfd119f30d45935109"
     },
     "/openwiki/testing.md": {
-      "pageVersion": "sha256:73b3f85150a710f6bb69e5ba4af7883cfd81967b2f59d8ed6adf88cfb07abdf2",
+      "pageVersion": "sha256:fb7201c174c640cb6f5bb442a05fb84043e9667490f2c93c3bea914f1df1c678",
       "completedBy": "copilot",
-      "completedRunId": "6ee5e4be-7443-435a-8d52-9ec650bb487f",
-      "gitHead": "2b1ecd40d710bb61faf544ec9ac384687a0fcdb6",
-      "sourceFingerprint": "sha256:c5525abfd712979f6e4179bebff59e36997404f776a303598cb5511c337a2a53"
+      "completedRunId": "b92d665e-5a86-43ee-83a7-4d051ab0fb93",
+      "gitHead": "54b151abf3616ffd07918241170b8ccfdb01d229",
+      "sourceFingerprint": "sha256:995442e2d3f83cf353b0225c1f8847c6e6ab5cb4480dd2bfd119f30d45935109"
     },
     "/openwiki/web-app.md": {
-      "pageVersion": "sha256:58b833569c3ec6bd25f6ef2eacd45567d8494b2e3009b4ef9dad6183227cc38d",
+      "pageVersion": "sha256:933498f93fe2cf69aa1349847dcb8ceda82b740ce3887b8dd528ca9b13f18569",
       "completedBy": "copilot",
-      "completedRunId": "954aa686-00bb-4f2e-af18-188875021dc5",
-      "gitHead": "e53713b65356c86f1ec7cab6c3f888446fcc0c70",
-      "sourceFingerprint": "sha256:899021e8c0912bac44ca6cef24fd28df1c1d8f9099e9dd0eac07c1a7f285bad8"
+      "completedRunId": "b92d665e-5a86-43ee-83a7-4d051ab0fb93",
+      "gitHead": "54b151abf3616ffd07918241170b8ccfdb01d229",
+      "sourceFingerprint": "sha256:995442e2d3f83cf353b0225c1f8847c6e6ab5cb4480dd2bfd119f30d45935109"
     }
   }
 }

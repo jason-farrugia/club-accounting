@@ -5,8 +5,10 @@ description: The SQL Server schema through EF Core, how migrations are applied b
 tags: [persistence, ef-core, sql-server, seeding, installer]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-31T10:26:33.099Z
+    at: 2026-12-31T14:34:16.193Z
 sources:
+  - id: openwiki-source-acffb18d8256c81af8c849bd
+    resource: repo://backend/src/ClubAccounting.Api/appsettings.json
   - id: openwiki-source-fd1519e71675c22f79e6bb20
     resource: repo://backend/src/ClubAccounting.DbInstaller/appsettings.json
   - id: openwiki-source-8bc381af501ffd36f5eb7c56
@@ -29,12 +31,12 @@ sources:
     resource: repo://backend/src/ClubAccounting.Infrastructure/Persistence/AuditingInterceptor.cs
   - id: openwiki-source-ca94e5680ed8e254670f1115
     resource: repo://backend/src/ClubAccounting.Infrastructure/Persistence/Migrations/20261230134953_InitialCreate.cs
-generated: { by: "copilot", at: "2026-12-31T10:26:33.099Z" }
+generated: { by: "copilot", at: "2026-12-31T14:34:16.193Z" }
 ---
 
 # Persistence and admin seeding
 
-`ClubAccountingDbContext` uses SQL Server. The connection string `ConnectionStrings:ClubAccounting` must be configured; in the API, a missing one throws when the context is first configured. The [database installer](#database-installer) reads the same setting and checks it itself.
+`ClubAccountingDbContext` uses SQL Server. The connection string `ConnectionStrings:ClubAccounting` must be configured; the API's committed `appsettings.json` defaults it to `localhost`, database `ClubAccounting`, with Windows authentication and no credentials. In the API, a missing one throws when the context is first configured. The [database installer](#database-installer) reads the same setting and checks it itself.
 
 ## Schema
 
@@ -65,7 +67,7 @@ It reads only `ConnectionStrings:ClubAccounting`. From highest precedence:
 2. .NET user secrets, under the API's `UserSecretsId` `club-accounting-api`, so one secret serves both programs. Unlike the API, the installer reads them in every environment;
 3. its own `appsettings.json`, loaded from the application folder, not the current directory.
 
-The committed file targets `localhost`, database `ClubAccounting`, with Windows authentication and no credentials. Docker, Linux and LocalDB users need an override. The API does not read this file, so it must be pointed at the same server and database separately.
+The committed file targets `localhost`, database `ClubAccounting`, with Windows authentication and no credentials. Docker, Linux and LocalDB users need an override. The API does not read this file; it has its own default, so an override or edit must point both at the same server and database.
 
 ### Failures
 

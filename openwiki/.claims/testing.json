@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:73b3f85150a710f6bb69e5ba4af7883cfd81967b2f59d8ed6adf88cfb07abdf2",
+  "pageVersion": "sha256:fb7201c174c640cb6f5bb442a05fb84043e9667490f2c93c3bea914f1df1c678",
   "claims": [
     {
       "id": "claim_cf30bb60ff984106aa7d175a37f7ecbc",
@@ -69,10 +69,20 @@
           "version": "repo-file-v1:sha256:4a9fb5a2e4bb1537590eef9448561d9bdf007f120386374ed46d19653dec5732"
         }
       ]
+    },
+    {
+      "id": "claim_4ad34ee3d1414af49c8a02bad86763ba",
+      "statement": "app.config.spec.ts verifies that the application providers render Material cards and form fields with the outlined appearance by default.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/app/app.config.spec.ts",
+          "version": "repo-file-v1:sha256:587e81fffc569bf41767135dab423b7b7c5b7f449f5871ff421685fc3557972c"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-31T10:26:33.099Z"
+    "at": "2026-12-31T14:34:16.193Z"
   }
 }

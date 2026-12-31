@@ -5,7 +5,7 @@ description: How the back-end and web application tests run without SQL Server o
 tags: [testing, xunit, sqlite, vitest, angular]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-31T10:26:33.099Z
+    at: 2026-12-31T14:34:16.193Z
 sources:
   - id: openwiki-source-f74a41dac35965d52eba820d
     resource: repo://backend/ClubAccounting.slnx
@@ -19,11 +19,13 @@ sources:
     resource: repo://frontend/angular.json
   - id: openwiki-source-1047363cf615000e4c9bb694
     resource: repo://frontend/package.json
+  - id: openwiki-source-900c9ba1815d07ee013a5fdf
+    resource: repo://frontend/src/app/app.config.spec.ts
   - id: openwiki-source-5503f58dfc6464d556ee3259
     resource: repo://frontend/src/app/app.routes.spec.ts
   - id: openwiki-source-ff8792d1092a4a34f6cac894
     resource: repo://frontend/src/testing/session.ts
-generated: { by: "copilot", at: "2026-12-31T10:26:33.099Z" }
+generated: { by: "copilot", at: "2026-12-31T14:34:16.193Z" }
 ---
 
 # Testing
@@ -53,11 +55,13 @@ In `frontend/`, after `npm ci`:
     npm run lint
     npm run build
 
-Tests use the Angular CLI unit-test builder with Vitest and jsdom. They run headless and need no API: HTTP is faked with `HttpTestingController`. Specs sit beside the code they test. `src/testing/session.ts` stores a session as an earlier sign-in would have; specs clear `sessionStorage` before and after. `app.routes.spec.ts` drives the real routes to check redirects (see [web application](web-app.md)).
+Tests use the Angular CLI unit-test builder with Vitest and jsdom. They run headless and need no API: HTTP is faked with `HttpTestingController`. Specs sit beside the code they test. `src/testing/session.ts` stores a session as an earlier sign-in would have; specs clear `sessionStorage` before and after. `app.routes.spec.ts` drives the real routes to check redirects (see [web application](web-app.md)). `app.config.spec.ts` checks that the application providers make cards and form fields outlined by default.
 
 ## Gaps
 
 `SchemaTests` checks that migrations match the SQL Server model, but nothing runs them against a real SQL Server. When this change was made, migrating and logging in against a real server had not been verified.
+
+The visual [look](web-app.md#look-and-theme) (colours, corners, shadow, heading weight, phone width) has no automated tests, because jsdom does not compute the theme. Check theme changes in a real browser.
 
 There are no browser end-to-end tests of the web application, and signing in from it against the real API had not been verified when it was added.
 

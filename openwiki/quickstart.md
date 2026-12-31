@@ -5,7 +5,7 @@ description: Entry point to the Club Accounting repository, covering what exists
 tags: [quickstart, overview]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-31T10:26:33.099Z
+    at: 2026-12-31T14:34:16.193Z
 sources:
   - id: openwiki-source-f74a41dac35965d52eba820d
     resource: repo://backend/ClubAccounting.slnx
@@ -17,7 +17,7 @@ sources:
     resource: repo://backend/src/ClubAccounting.DbInstaller/appsettings.json
   - id: openwiki-source-75bb66ad241bd23ef980bbba
     resource: repo://Readme.md
-generated: { by: "copilot", at: "2026-12-31T10:26:33.099Z" }
+generated: { by: "copilot", at: "2026-12-31T14:34:16.193Z" }
 ---
 
 # Quickstart
@@ -32,7 +32,7 @@ You need .NET SDK 11.0.101 or later 11.0.x. From `backend/`:
     dotnet build
     dotnet test
 
-Running the API also needs SQL Server, a configured connection string and a migrated database. The simple way to prepare the database is the installer, which creates and migrates it:
+Running the API also needs SQL Server and a migrated database; its connection string [defaults to local SQL Server](persistence.md). The simple way to prepare the database is the installer, which creates and migrates it:
 
     dotnet run --project src/ClubAccounting.DbInstaller
 

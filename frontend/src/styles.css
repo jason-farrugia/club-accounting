@@ -1,1 +1,12 @@
 /* You can add global styles to this file, and also import other style files */
+
+/* Page headings. */
+h1 {
+  font: var(--mat-sys-headline-medium);
+}
+
+/* Top bars are white (the theme's surface colour) with a border below. */
+mat-toolbar {
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--mat-sys-outline-variant);
+}
