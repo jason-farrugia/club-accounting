@@ -38,7 +38,7 @@ Without Docker, install SQL Server Developer or Express edition, or use LocalDB 
 
 ### Configure
 
-Store the connection string in user secrets, which the API loads in Development only. The database installer reads the same secret:
+The committed `appsettings.json` files of the API and the database installer use `localhost`, the database `ClubAccounting` and Windows authentication. If that matches your SQL Server, no connection string setup is needed. Otherwise (for example with Docker, on Linux or with LocalDB), store your connection string in user secrets, which the API loads in Development only. The database installer reads the same secret:
 
     dotnet user-secrets set "ConnectionStrings:ClubAccounting" "Server=localhost,1433;Database=ClubAccounting;User Id=sa;Password=<your-sql-password>;TrustServerCertificate=True" --project src/ClubAccounting.Api
 
@@ -46,7 +46,7 @@ With LocalDB, use `Server=(localdb)\MSSQLLocalDB;Database=ClubAccounting;Integra
 
 | Setting | Environment variable | In Development | In other environments |
 | --- | --- | --- | --- |
-| `ConnectionStrings:ClubAccounting` | `ConnectionStrings__ClubAccounting` | Required | Required |
+| `ConnectionStrings:ClubAccounting` | `ConnectionStrings__ClubAccounting` | Defaults to local SQL Server | Defaults to local SQL Server; set it to your server |
 | `Jwt:SigningKey` (at least 32 bytes) | `Jwt__SigningKey` | Optional | Required |
 | `Admin:Password` | `Admin__Password` | Ignored | Needed to create the admin |
 
@@ -72,7 +72,7 @@ The committed `appsettings.json` uses `localhost`, the database `ClubAccounting`
 
     export ConnectionStrings__ClubAccounting="Server=localhost,1433;Database=ClubAccounting;User Id=sa;Password=<your-sql-password>;TrustServerCertificate=True"
 
-The API does not read the installer's `appsettings.json`. Point the API at the same server and database with the user secret or the environment variable, as in [Configure](#configure).
+The API does not read the installer's `appsettings.json`; it has its own in `src/ClubAccounting.Api/`. Point both at the same server and database, with the user secret or the environment variable as in [Configure](#configure), or by editing both files.
 
 The EF Core tools still work, using the API's configuration:
 
