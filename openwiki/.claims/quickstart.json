@@ -1,14 +1,18 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:3121e90fb5312810a4d229680a2011fc7d00a4aa2e1bb5ed25a0992976625359",
+  "pageVersion": "sha256:a404931c19c45cc62a928c6823666fa25de8dcc36cc3e4ef017bd736e11e231f",
   "claims": [
     {
       "id": "claim_2cd222d363374109997f7ab4011cf810",
-      "statement": "The repository holds a back-end API in backend/, which requires .NET SDK 11.0.101 or later, and an Angular web application in frontend/ that signs in and shows a greeting.",
+      "statement": "The repository holds a back end in backend/ (the API and a database installer), which requires .NET SDK 11.0.101 or later, and an Angular web application in frontend/ that signs in and shows a greeting.",
       "evidence": [
         {
           "resource": "repo://Readme.md",
-          "version": "repo-file-v1:sha256:9142a73d6239a189f06ea06004f9252c051804014317f6ec9ed841ae9dd2cf99"
+          "version": "repo-file-v1:sha256:2a3647899a15218719f5d45fc974293a7c29636e8963a5e9640b9c8feafb0ec3"
+        },
+        {
+          "resource": "repo://backend/ClubAccounting.slnx",
+          "version": "repo-file-v1:sha256:806134d5c9232d17134eb5879583daa303464db0359e13f67196dc644447869a"
         },
         {
           "resource": "repo://backend/global.json",
@@ -27,18 +31,32 @@
       ]
     },
     {
+      "id": "claim_f29bfc427d67413cb104de20a0e38cd3",
+      "statement": "The database installer, run with dotnet run --project src/ClubAccounting.DbInstaller, creates and migrates the database and by default targets localhost with Windows authentication.",
+      "evidence": [
+        {
+          "resource": "repo://Readme.md",
+          "version": "repo-file-v1:sha256:2a3647899a15218719f5d45fc974293a7c29636e8963a5e9640b9c8feafb0ec3"
+        },
+        {
+          "resource": "repo://backend/src/ClubAccounting.DbInstaller/appsettings.json",
+          "version": "repo-file-v1:sha256:11cf62f073cd82f3f7a234b0bfcc8fb837c33dc3c881c6dd4fea6934c0374cfd"
+        }
+      ]
+    },
+    {
       "id": "claim_d2665adbcf034a4fb9c7ffcaa0119850",
       "statement": "The web application needs Node.js ^22.22.3, ^24.15.0 or 26 and later, is installed with npm ci and started with npm start on port 4200.",
       "evidence": [
         {
           "resource": "repo://Readme.md",
-          "version": "repo-file-v1:sha256:9142a73d6239a189f06ea06004f9252c051804014317f6ec9ed841ae9dd2cf99"
+          "version": "repo-file-v1:sha256:2a3647899a15218719f5d45fc974293a7c29636e8963a5e9640b9c8feafb0ec3"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-31T09:59:17.661Z"
+    "at": "2026-12-31T10:26:33.099Z"
   }
 }

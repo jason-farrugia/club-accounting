@@ -5,8 +5,10 @@ description: How the back-end and web application tests run without SQL Server o
 tags: [testing, xunit, sqlite, vitest, angular]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-31T09:59:17.661Z
+    at: 2026-12-31T10:26:33.099Z
 sources:
+  - id: openwiki-source-f74a41dac35965d52eba820d
+    resource: repo://backend/ClubAccounting.slnx
   - id: openwiki-source-18ed736f5cdeb6f3b0808681
     resource: repo://backend/tests/ClubAccounting.Api.Tests/Infrastructure/ApiFactory.cs
   - id: openwiki-source-7aaa88341aa7cd2a41ae61bc
@@ -21,7 +23,7 @@ sources:
     resource: repo://frontend/src/app/app.routes.spec.ts
   - id: openwiki-source-ff8792d1092a4a34f6cac894
     resource: repo://frontend/src/testing/session.ts
-generated: { by: "copilot", at: "2026-12-31T09:59:17.661Z" }
+generated: { by: "copilot", at: "2026-12-31T10:26:33.099Z" }
 ---
 
 # Testing
@@ -58,3 +60,5 @@ Tests use the Angular CLI unit-test builder with Vitest and jsdom. They run head
 `SchemaTests` checks that migrations match the SQL Server model, but nothing runs them against a real SQL Server. When this change was made, migrating and logging in against a real server had not been verified.
 
 There are no browser end-to-end tests of the web application, and signing in from it against the real API had not been verified when it was added.
+
+`ClubAccounting.DbInstaller` has no automated tests, at the requester's choice, and neither test project references it. `dotnet build` still compiles it as part of the solution. Check changes to it by running it; a successful migration with it against a real SQL Server had not been verified when it was added.

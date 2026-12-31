@@ -5,20 +5,24 @@ description: Entry point to the Club Accounting repository, covering what exists
 tags: [quickstart, overview]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-31T09:59:17.661Z
+    at: 2026-12-31T10:26:33.099Z
 sources:
+  - id: openwiki-source-f74a41dac35965d52eba820d
+    resource: repo://backend/ClubAccounting.slnx
   - id: openwiki-source-0072a37cd18715379956d10b
     resource: repo://backend/global.json
   - id: openwiki-source-a1ca6013fb07c90bca95dc3a
     resource: repo://backend/src/ClubAccounting.Api/Properties/launchSettings.json
+  - id: openwiki-source-fd1519e71675c22f79e6bb20
+    resource: repo://backend/src/ClubAccounting.DbInstaller/appsettings.json
   - id: openwiki-source-75bb66ad241bd23ef980bbba
     resource: repo://Readme.md
-generated: { by: "copilot", at: "2026-12-31T09:59:17.661Z" }
+generated: { by: "copilot", at: "2026-12-31T10:26:33.099Z" }
 ---
 
 # Quickstart
 
-Club Accounting is intended to track members, fees, income, expenses and reports for clubs. Today it has a back-end API in `backend/`, offering login with a seeded admin account, and an Angular web application in `frontend/` that signs that admin in and shows a greeting. The accounting features are not built.
+Club Accounting is intended to track members, fees, income, expenses and reports for clubs. Today it has a back-end API in `backend/`, offering login with a seeded admin account, a console [database installer](persistence.md#database-installer), and an Angular web application in `frontend/` that signs that admin in and shows a greeting. The accounting features are not built.
 
 ## Back end
 
@@ -28,7 +32,11 @@ You need .NET SDK 11.0.101 or later 11.0.x. From `backend/`:
     dotnet build
     dotnet test
 
-Running the API also needs SQL Server, a configured connection string and a migrated database; `Readme.md` has the exact commands. Then:
+Running the API also needs SQL Server, a configured connection string and a migrated database. The simple way to prepare the database is the installer, which creates and migrates it:
+
+    dotnet run --project src/ClubAccounting.DbInstaller
+
+By default it targets `localhost` with Windows authentication; with Docker, Linux or LocalDB, override the connection string first ([details](persistence.md#database-installer)). `Readme.md` has the exact commands. Then:
 
     dotnet run --project src/ClubAccounting.Api
 

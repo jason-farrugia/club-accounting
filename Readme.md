@@ -16,7 +16,7 @@ The back-end API is in `backend/` and the web application (Angular) in `frontend
 ### Prerequisites
 
 - .NET SDK 11.0.x (11.0.101 or later)
-- SQL Server, to run the API (not needed to build or test)
+- SQL Server, to install the database and run the API (not needed to build or test)
 - Node.js `^22.22.3 || ^24.15.0 || >=26.0.0` with npm, for the web application
 
 ### Get the code
@@ -34,11 +34,11 @@ With Docker, choose your own `sa` password (at least 8 characters from three of:
 
     docker run -d --name club-accounting-sql -p 1433:1433 -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=<your-sql-password>" mcr.microsoft.com/mssql/server:2022-latest
 
-Without Docker, install SQL Server Developer or Express edition, or use LocalDB on Windows, and adjust the connection string below.
+Without Docker, install SQL Server Developer or Express edition, or use LocalDB on Windows, and adjust the connection strings below.
 
 ### Configure
 
-Store the connection string in user secrets, which are loaded in Development only:
+Store the connection string in user secrets, which the API loads in Development only. The database installer reads the same secret:
 
     dotnet user-secrets set "ConnectionStrings:ClubAccounting" "Server=localhost,1433;Database=ClubAccounting;User Id=sa;Password=<your-sql-password>;TrustServerCertificate=True" --project src/ClubAccounting.Api
 
@@ -52,9 +52,29 @@ With LocalDB, use `Server=(localdb)\MSSQLLocalDB;Database=ClubAccounting;Integra
 
 Without a signing key in Development, a temporary one is generated at each start, so access tokens stop working after a restart. To keep them valid, set `Jwt:SigningKey` with `dotnet user-secrets set` as above.
 
-### Migrate
+### Create the database
 
-Create or update the database, after setting the connection string:
+Create or update the database with the installer:
+
+    dotnet run --project src/ClubAccounting.DbInstaller
+
+It creates the database if it does not exist, applies the pending migrations and prints the server and database. It never drops a database and adds no users. It needs no signing key or admin password, and exits with a non-zero code on failure.
+
+The installer reads one setting, `ConnectionStrings:ClubAccounting`, from the first of these that has it:
+
+1. the environment variable `ConnectionStrings__ClubAccounting`;
+2. .NET user secrets, shared with the API, in every environment;
+3. `src/ClubAccounting.DbInstaller/appsettings.json`.
+
+The committed `appsettings.json` uses `localhost`, the database `ClubAccounting` and Windows authentication. Edit its connection string to change the target, but never put a user name or password in it. A user secret or environment variable overrides the file.
+
+**With Docker, on Linux or with LocalDB, you need an override.** Use the user secret from [Configure](#configure), which holds a SQL login (or the LocalDB string), or set the environment variable, for example in a POSIX shell:
+
+    export ConnectionStrings__ClubAccounting="Server=localhost,1433;Database=ClubAccounting;User Id=sa;Password=<your-sql-password>;TrustServerCertificate=True"
+
+The API does not read the installer's `appsettings.json`. Point the API at the same server and database with the user secret or the environment variable, as in [Configure](#configure).
+
+The EF Core tools still work, using the API's configuration:
 
     dotnet ef database update --project src/ClubAccounting.Infrastructure --startup-project src/ClubAccounting.Api
 
@@ -74,13 +94,13 @@ The response holds `accessToken`, `refreshToken` and `expiresIn` (seconds). Send
 
 ### Other environments
 
-Set the environment variables from the table above; user secrets are not loaded. For example, in a POSIX shell:
+Set the environment variables from the table above; the API does not load user secrets (the installer still does). For example, in a POSIX shell:
 
     export ASPNETCORE_ENVIRONMENT=Production
     export ConnectionStrings__ClubAccounting="<connection-string>"
     export Jwt__SigningKey="<random-value-of-at-least-32-bytes>"
     export Admin__Password="<admin-password>"
-    dotnet ef database update --project src/ClubAccounting.Infrastructure --startup-project src/ClubAccounting.Api
+    dotnet run --project src/ClubAccounting.DbInstaller
     dotnet run --no-launch-profile --project src/ClubAccounting.Api
 
 `--no-launch-profile` stops `dotnet run` from switching to Development. The API then listens on `http://localhost:5000` unless `ASPNETCORE_URLS` says otherwise. Startup fails without a signing key. Without `Admin:Password`, no admin is created and a warning is logged.

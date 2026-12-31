@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "pages": {
     "/openwiki/architecture.md": {
-      "gitHead": "3b923745ea5d2e0878e3a4cd483bd2fb8297473f",
-      "sourceFingerprint": "sha256:b67e65b12d5145451fcca052df3e3a30c7233fc50a2c4265acd0756acabb5615",
-      "pageVersion": "sha256:7948dc9d1dcb7f921d54dafc8a5e11fdffb2c9fbe052fc31d094492d35bd22a5",
+      "pageVersion": "sha256:e0bec25d4a9ac407bd4dc13e6eb20d36f6d78a6cf04d8aa962a2bc8be8b80d55",
       "completedBy": "copilot",
-      "completedRunId": "fdebe455-83cb-41a1-b00b-ac5aa93baa36"
+      "completedRunId": "6ee5e4be-7443-435a-8d52-9ec650bb487f",
+      "gitHead": "2b1ecd40d710bb61faf544ec9ac384687a0fcdb6",
+      "sourceFingerprint": "sha256:c5525abfd712979f6e4179bebff59e36997404f776a303598cb5511c337a2a53"
     },
     "/openwiki/authentication.md": {
       "pageVersion": "sha256:10d81046fd365f504d392808ce2df66ff871d17f630054ac8e73b365341a8fed",
@@ -16,25 +16,25 @@
       "sourceFingerprint": "sha256:899021e8c0912bac44ca6cef24fd28df1c1d8f9099e9dd0eac07c1a7f285bad8"
     },
     "/openwiki/persistence.md": {
-      "gitHead": "3b923745ea5d2e0878e3a4cd483bd2fb8297473f",
-      "sourceFingerprint": "sha256:b67e65b12d5145451fcca052df3e3a30c7233fc50a2c4265acd0756acabb5615",
-      "pageVersion": "sha256:c1caab9ebf8b3566d6f509dc5005330cf64bc07a81532000c37cb8d7efa3bcf5",
+      "pageVersion": "sha256:8e8b4bf8d4cbb0b81637152626e49dac37c2c4f653c01ffc503afa910fc36099",
       "completedBy": "copilot",
-      "completedRunId": "fdebe455-83cb-41a1-b00b-ac5aa93baa36"
+      "completedRunId": "6ee5e4be-7443-435a-8d52-9ec650bb487f",
+      "gitHead": "2b1ecd40d710bb61faf544ec9ac384687a0fcdb6",
+      "sourceFingerprint": "sha256:c5525abfd712979f6e4179bebff59e36997404f776a303598cb5511c337a2a53"
     },
     "/openwiki/quickstart.md": {
-      "pageVersion": "sha256:3121e90fb5312810a4d229680a2011fc7d00a4aa2e1bb5ed25a0992976625359",
+      "pageVersion": "sha256:a404931c19c45cc62a928c6823666fa25de8dcc36cc3e4ef017bd736e11e231f",
       "completedBy": "copilot",
-      "completedRunId": "954aa686-00bb-4f2e-af18-188875021dc5",
-      "gitHead": "e53713b65356c86f1ec7cab6c3f888446fcc0c70",
-      "sourceFingerprint": "sha256:899021e8c0912bac44ca6cef24fd28df1c1d8f9099e9dd0eac07c1a7f285bad8"
+      "completedRunId": "6ee5e4be-7443-435a-8d52-9ec650bb487f",
+      "gitHead": "2b1ecd40d710bb61faf544ec9ac384687a0fcdb6",
+      "sourceFingerprint": "sha256:c5525abfd712979f6e4179bebff59e36997404f776a303598cb5511c337a2a53"
     },
     "/openwiki/testing.md": {
-      "pageVersion": "sha256:19ef058e216b824414d252d070d31e5e932467cbc2713b9956cb1d119b14ee26",
+      "pageVersion": "sha256:73b3f85150a710f6bb69e5ba4af7883cfd81967b2f59d8ed6adf88cfb07abdf2",
       "completedBy": "copilot",
-      "completedRunId": "954aa686-00bb-4f2e-af18-188875021dc5",
-      "gitHead": "e53713b65356c86f1ec7cab6c3f888446fcc0c70",
-      "sourceFingerprint": "sha256:899021e8c0912bac44ca6cef24fd28df1c1d8f9099e9dd0eac07c1a7f285bad8"
+      "completedRunId": "6ee5e4be-7443-435a-8d52-9ec650bb487f",
+      "gitHead": "2b1ecd40d710bb61faf544ec9ac384687a0fcdb6",
+      "sourceFingerprint": "sha256:c5525abfd712979f6e4179bebff59e36997404f776a303598cb5511c337a2a53"
     },
     "/openwiki/web-app.md": {
       "pageVersion": "sha256:58b833569c3ec6bd25f6ef2eacd45567d8494b2e3009b4ef9dad6183227cc38d",
