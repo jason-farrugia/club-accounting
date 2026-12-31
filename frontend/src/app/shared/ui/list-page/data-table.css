@@ -1,0 +1,43 @@
+mat-card {
+  overflow: hidden;
+}
+
+.scroller {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  --mat-table-header-container-height: 56px;
+  --mat-table-row-item-container-height: 52px;
+  --mat-table-background-color: transparent;
+  --mat-table-row-item-outline-color: var(--mat-sys-outline-variant);
+}
+
+th:first-of-type {
+  width: 240px;
+}
+
+td {
+  overflow-wrap: anywhere;
+}
+
+.mat-column-actions {
+  width: 80px;
+  padding-right: 6px;
+}
+
+.hidden {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+
+mat-paginator {
+  --mat-paginator-container-background-color: transparent;
+  /* The page size choice has no box in the design; its focus outline stays. */
+  --mat-form-field-outlined-outline-color: transparent;
+  --mat-form-field-outlined-hover-outline-color: transparent;
+}

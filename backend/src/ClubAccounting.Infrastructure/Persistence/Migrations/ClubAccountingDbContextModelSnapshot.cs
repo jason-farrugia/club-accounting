@@ -16,7 +16,7 @@ partial class ClubAccountingDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261230134953_InitialCreate";
+    public override string LastMigrationId => "20261231151014_AddRoles";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -65,6 +65,54 @@ partial class ClubAccountingDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("RefreshTokens");
             });
 
+        modelBuilder.Entity("ClubAccounting.Domain.Entities.Role", b =>
+            {
+                var id = b.Property<long>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("bigint");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+
+                b.Property<string>("Code")
+                    .IsRequired()
+                    .HasMaxLength(10)
+                    .HasColumnType("nvarchar(10)");
+
+                b.Property<DateTime>("CreatedAt")
+                    .HasColumnType("datetime2");
+
+                b.Property<string>("Description")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("nvarchar(100)");
+
+                b.Property<string>("NormalizedCode")
+                    .IsRequired()
+                    .HasMaxLength(10)
+                    .HasColumnType("nvarchar(10)");
+
+                b.Property<string>("NormalizedDescription")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("nvarchar(100)");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion");
+
+                b.Property<DateTime>("UpdatedAt")
+                    .HasColumnType("datetime2");
+
+                b.HasKey("Id");
+
+                b.HasIndex("NormalizedCode")
+                    .IsUnique();
+
+                b.ToTable("Roles");
+            });
+
         modelBuilder.Entity("ClubAccounting.Domain.Entities.User", b =>
             {
                 var id = b.Property<long>("Id")
@@ -108,8 +156,59 @@ partial class ClubAccountingDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("Users");
             });
 
+        modelBuilder.Entity("ClubAccounting.Domain.Entities.UserRole", b =>
+            {
+                var id = b.Property<long>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("bigint");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+
+                b.Property<DateTime>("CreatedAt")
+                    .HasColumnType("datetime2");
+
+                b.Property<long>("RoleId")
+                    .HasColumnType("bigint");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion");
+
+                b.Property<DateTime>("UpdatedAt")
+                    .HasColumnType("datetime2");
+
+                b.Property<long>("UserId")
+                    .HasColumnType("bigint");
+
+                b.HasKey("Id");
+
+                b.HasIndex("RoleId");
+
+                b.HasIndex("UserId", "RoleId")
+                    .IsUnique();
+
+                b.ToTable("UserRoles");
+            });
+
         modelBuilder.Entity("ClubAccounting.Domain.Entities.RefreshToken", b =>
             {
+                b.HasOne("ClubAccounting.Domain.Entities.User", null)
+                    .WithMany()
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+            });
+
+        modelBuilder.Entity("ClubAccounting.Domain.Entities.UserRole", b =>
+            {
+                b.HasOne("ClubAccounting.Domain.Entities.Role", null)
+                    .WithMany()
+                    .HasForeignKey("RoleId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
                 b.HasOne("ClubAccounting.Domain.Entities.User", null)
                     .WithMany()
                     .HasForeignKey("UserId")

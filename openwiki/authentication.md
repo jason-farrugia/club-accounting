@@ -1,18 +1,22 @@
 ---
 type: feature
-title: Login and access tokens
-description: How POST /api/auth/login works, what it returns, how access tokens are validated and how the JWT signing key is configured.
-tags: [authentication, jwt, api]
+title: Login, access tokens and the ADMIN policy
+description: How POST /api/auth/login and GET /api/auth/me work, how access tokens are validated, the Administrator policy and when 401 or 403 is returned, and how the JWT signing key is configured.
+tags: [authentication, authorization, roles, jwt, api]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-31T09:59:17.661Z
+    at: 2026-12-31T15:42:17.640Z
 sources:
   - id: openwiki-source-c6d84c2a1458225d3e84ae3f
     resource: repo://backend/src/ClubAccounting.Api/Authentication/AuthenticationRegistration.cs
+  - id: openwiki-source-72e60713139a7e8c1328d2e7
+    resource: repo://backend/src/ClubAccounting.Api/Authentication/CurrentUserEndpoint.cs
   - id: openwiki-source-272d7b7d07be6e3a97809d3d
     resource: repo://backend/src/ClubAccounting.Api/Authentication/JwtBearerSetup.cs
   - id: openwiki-source-28f4eae072aa756c4e933db9
     resource: repo://backend/src/ClubAccounting.Api/Authentication/LoginEndpoint.cs
+  - id: openwiki-source-3e9518673f2c6a1a0f772f23
+    resource: repo://backend/src/ClubAccounting.Api/Authorization/AdministratorHandler.cs
   - id: openwiki-source-731d93f09c45a4197306beac
     resource: repo://backend/src/ClubAccounting.Application/Authentication/JwtSettings.cs
   - id: openwiki-source-0ec02eb03588574dab99402f
@@ -27,10 +31,12 @@ sources:
     resource: repo://frontend/src/app/core/auth/authentication.ts
   - id: openwiki-source-837826a5d44dd16ce2e2f9d2
     resource: repo://frontend/src/app/core/auth/bearer-interceptor.ts
-generated: { by: "copilot", at: "2026-12-31T09:59:17.661Z" }
+  - id: openwiki-source-b885b73a7a64db1551907bec
+    resource: repo://frontend/src/app/core/auth/forbidden-interceptor.ts
+generated: { by: "copilot", at: "2026-12-31T15:42:17.640Z" }
 ---
 
-# Login and access tokens
+# Login, access tokens and the ADMIN policy
 
 ## Endpoint
 
@@ -42,9 +48,9 @@ generated: { by: "copilot", at: "2026-12-31T09:59:17.661Z" }
 | Missing or blank username or password | `400` validation problem |
 | Unknown username or wrong password | `403` ProblemDetails, title `Invalid username or password.` |
 
-The endpoint returns `403` itself rather than calling `Forbid()`, which would go through the bearer handler and write no body. `401` is reserved for invalid access tokens, so a client can treat it as "session not valid".
+The endpoint returns `403` itself rather than calling `Forbid()`, which would go through the bearer handler and write no body. `401` is reserved for a session that is not valid (no usable access token, or a user that no longer exists), so a client can treat it that way.
 
-The [web application](web-app.md) calls this endpoint. It keeps the tokens in `sessionStorage`, sends the access token on its other `/api/` requests and signs out on `401`. It does not use the refresh token.
+The [web application](web-app.md) calls this endpoint. It keeps the tokens in `sessionStorage`, sends the access token on its other `/api/` requests and signs out on `401`. On a `403` from any request other than login it forgets the cached roles and goes to `/dashboard`. It does not use the refresh token.
 
 ## Flow
 
@@ -62,6 +68,22 @@ Passwords are hashed with ASP.NET Core's `PasswordHasher<T>` (salted); full Iden
 ## Protected endpoints
 
 A fallback authorization policy requires an authenticated user on every endpoint without its own authorization metadata. New endpoints are therefore protected by default; anonymous ones need `AllowAnonymous()`. Validation checks signature, algorithm, issuer, audience and lifetime with no clock skew. Inbound claim mapping is off, and `unique_name` is the identity name.
+
+## ADMIN role and the Administrator policy
+
+A user can hold several roles (see [persistence](persistence.md)). The access token carries no roles, and the login response is unchanged by them.
+
+The named policy `Administrator` requires an authenticated user who holds the role code `ADMIN`. `AdministratorHandler` takes the user id from the `sub` claim and reads the user's roles from the database on every request, so granting or removing the role takes effect without a new sign-in. The `/api/roles` endpoints use this policy (see [architecture](architecture.md)); a new admin-only endpoint adds `RequireAuthorization(AuthorizationPolicies.Administrator)`.
+
+| Caller of an admin-only endpoint | Response |
+| --- | --- |
+| No token, or an invalid or expired one | `401` |
+| Valid token, user without ADMIN (or no longer existing) | `403` |
+| Valid token, user with ADMIN | handled |
+
+## Signed-in user
+
+`GET /api/auth/me` needs only a valid token and returns `{ "username", "roles": [codes] }` as stored now. It answers `401` when the token has no usable user id or the user no longer exists. The web application uses it to decide what to show; the API still checks each request itself.
 
 ## Signing key
 

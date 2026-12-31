@@ -1,0 +1,15 @@
+<a matIconButton [routerLink]="editLink()" [attr.aria-label]="'Edit ' + name()">
+  <mat-icon svgIcon="edit" />
+</a>
+@if (deletable()) {
+  <button
+    matIconButton
+    type="button"
+    [attr.aria-label]="'Delete ' + name()"
+    (click)="deleteChosen.emit()"
+  >
+    <mat-icon svgIcon="delete" />
+  </button>
+} @else {
+  <span class="placeholder"></span>
+}

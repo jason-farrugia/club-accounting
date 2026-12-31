@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -21,13 +22,16 @@ internal sealed class ApiFactory : WebApplicationFactory<Program>
 
     private readonly SqliteConnection _connection;
     private readonly bool _ownsConnection;
+    private readonly IInterceptor? _interceptor;
 
     public ApiFactory(
         string environment = "Development",
         string? signingKey = null,
         string adminPassword = "",
-        SqliteConnection? connection = null)
+        SqliteConnection? connection = null,
+        IInterceptor? interceptor = null)
     {
+        _interceptor = interceptor;
         EnvironmentName = environment;
         ConfiguredSigningKey = signingKey ?? SigningKey;
         AdminPassword = adminPassword;
@@ -86,7 +90,15 @@ internal sealed class ApiFactory : WebApplicationFactory<Program>
                 services.Remove(service);
             }
 
-            services.AddDbContext<ClubAccountingDbContext>(options => UseSqlite(options, _connection));
+            services.AddDbContext<ClubAccountingDbContext>(options =>
+            {
+                UseSqlite(options, _connection);
+
+                if (_interceptor is not null)
+                {
+                    options.AddInterceptors(_interceptor);
+                }
+            });
             services.AddSingleton<Microsoft.AspNetCore.Hosting.IStartupFilter, ProtectedEndpointStartupFilter>();
         });
     }

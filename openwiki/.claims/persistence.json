@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:ca66a4ea1eb3215ac53e49a38513866130b2eb63f56ce02abebded5ce0afc66b",
+  "pageVersion": "sha256:cd388b0ab8704a7b6a70ec9158aa0a186190ac61711aef87ac952c197864c3a0",
   "claims": [
     {
       "id": "claim_a2c080cd0f8e4ab9af725548a4df7651",
@@ -28,17 +28,17 @@
       "evidence": [
         {
           "resource": "repo://backend/src/ClubAccounting.Infrastructure/DependencyInjection.cs",
-          "version": "repo-file-v1:sha256:290dbeb75818c6732548a2959f576ef3bb2b083e6745c3e66a0395c7f44b9ffe"
+          "version": "repo-file-v1:sha256:d9c69bc74efd6fcf9852f033a224c15a7af58446c52ced91a19088f9104f4983"
         }
       ]
     },
     {
       "id": "claim_651b2a40d47c4db7af253bef56f2a952",
-      "statement": "AdminSeeder creates admin only when absent, using pass in Development and Admin:Password elsewhere, logging a warning and creating none if blank, and tolerating a concurrent insert.",
+      "statement": "AdminSeeder ensures the ADMIN role, then the admin user (pass in Development, Admin:Password elsewhere, warning and no user if blank), then the admin user's ADMIN role, changing nothing that exists and tolerating concurrent inserts.",
       "evidence": [
         {
           "resource": "repo://backend/src/ClubAccounting.Infrastructure/Persistence/AdminSeeder.cs",
-          "version": "repo-file-v1:sha256:c54e878550f31493663498c36b856e98936f6514f7a85e34df0a43430b2c2d2e"
+          "version": "repo-file-v1:sha256:270f0227d34ad28ccfd26f60182f77fe3c017380d90a5eaa973bfb8e61123fc8"
         }
       ]
     },
@@ -115,10 +115,20 @@
           "version": "repo-lines-v1:sha256:f1d80733a3ecd7d1c08e98b534647baae7ddfd74e85c4c4bc3db4ab78acf8394:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzU4MzQ3YmE1OTlmNWNlOWE3YzEzM2NlZmJmNjQ2YjMyYmVlODBlYTEyMTRlMDNhYzFkZWQyNTdhODMyYzY1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjEsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTZmYjA4ZmRhMWFjYjk1N2I2MTE2YmQzNzgxMWExZmU0MWEwMTYxMWMwNjMxZWRiZjc4NmQ2ODg5YTI3YTU1YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTMxN2I0MmRlN2ZhNWE1YzhmMzM4NWFmN2M1YTE1YmM4NTAwZTcyZWIxZjI2ZWM3NjRiYjA5ODZiNzQwZDM1NiJ9"
         }
       ]
+    },
+    {
+      "id": "claim_3f31610ca00d4b31b2472c229558352f",
+      "statement": "The AddRoles migration creates Roles with a unique NormalizedCode index and UserRoles with a unique UserId/RoleId index, cascading on user delete and restricting role delete.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.Infrastructure/Persistence/Migrations/20261231151014_AddRoles.cs",
+          "version": "repo-file-v1:sha256:0d4bba1809d49c5bf8b94554c1ec9a376e191c890ccd301a60b2c435802ab7e9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-31T14:34:16.193Z"
+    "at": "2026-12-31T15:42:17.640Z"
   }
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:e0bec25d4a9ac407bd4dc13e6eb20d36f6d78a6cf04d8aa962a2bc8be8b80d55",
+  "pageVersion": "sha256:5773b11dcf32a739d2eba16917013c0af2da63c6b4e56d0058c60e5ad5ea885a",
   "claims": [
     {
       "id": "claim_8a9fe732713d4407bc068e323ef0301d",
@@ -11,8 +11,8 @@
           "version": "repo-file-v1:sha256:2cd3991a4b563e733c599d388b43a684238da9165337b17e08d5c4a5aa087060"
         },
         {
-          "resource": "repo://backend/src/ClubAccounting.Infrastructure/DependencyInjection.cs#L20-L56",
-          "version": "repo-lines-v1:sha256:1870b608752ad0f670178f5848669e67777c9a8b62f014f8e40dbe3effb174f7:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhZTQ0ZWVmMDNkZWNiN2FlMzE0YWFjYTYyYjQxZmE0YWIwOTg4NWQ5YWZhOTdiMGU1NTJhODVjYTdmYWU0MWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5ZDhjOTAwZjQ1MTUzNmRlMjM1ZWVkNjE4MTU2NjVlMTA3YWQ5YmVkMmVkNWIzNTNmYTIzMzA1OGVjNDQyNjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+          "resource": "repo://backend/src/ClubAccounting.Infrastructure/DependencyInjection.cs",
+          "version": "repo-file-v1:sha256:d9c69bc74efd6fcf9852f033a224c15a7af58446c52ced91a19088f9104f4983"
         }
       ]
     },
@@ -28,11 +28,11 @@
     },
     {
       "id": "claim_e7473b6f9aaa46769c37825322c0bd59",
-      "statement": "Program.cs composes the API with AddApplication, AddInfrastructure and AddApiAuthentication and maps the login endpoint.",
+      "statement": "Program.cs composes the API with AddApplication, AddInfrastructure and AddApiAuthentication and maps the login, current user and role endpoints.",
       "evidence": [
         {
           "resource": "repo://backend/src/ClubAccounting.Api/Program.cs",
-          "version": "repo-file-v1:sha256:ad8f77255cfd12b7ac378dd7d660088a4fafb7fe5f79d59340b8526c9ac02fcb"
+          "version": "repo-file-v1:sha256:52320df3aa41ff54c5e0dac315966c1ac2ef479c48ea36a0458bacc40a38b5c8"
         }
       ]
     },
@@ -73,10 +73,60 @@
           "version": "repo-file-v1:sha256:01b5689735d78b72fc67159e330a0e4c24bfcf748b53756ee81b5cf9b8ddd3aa"
         }
       ]
+    },
+    {
+      "id": "claim_b2db5508f13f4da9ba17e33f353479b8",
+      "statement": "All /api/roles endpoints (list, get, create, update, delete) are in one group that requires the Administrator policy.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.Api/Roles/RoleEndpoints.cs",
+          "version": "repo-file-v1:sha256:53545ec27a3a4a41277d9869630b763096b185b499f1b694a04d88c1ff2dc1e6"
+        }
+      ]
+    },
+    {
+      "id": "claim_b1a56ec2e6b145f594820718a8c31f2c",
+      "statement": "Role conflicts answer 409 with titles from RoleProblems, and the duplicate-code answer also carries field \"code\".",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.Api/Roles/RoleProblems.cs",
+          "version": "repo-file-v1:sha256:853d2eac811b885ef05178840499c1d1dba0400520d979456fc41f77f1e73741"
+        }
+      ]
+    },
+    {
+      "id": "claim_6885dd8097954182b02ce6b9b048a5a8",
+      "statement": "An update is refused as stale when the sent version differs from the role's row version; changing the ADMIN role's code is refused.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.Application/Roles/UpdateRoleHandler.cs",
+          "version": "repo-file-v1:sha256:095f75d31806357df368326bb16e2b30794160e036e759454b4a0505f46727d7"
+        }
+      ]
+    },
+    {
+      "id": "claim_8f0e79f7039844328a17088ba8cc3196",
+      "statement": "The ADMIN role and any role assigned to a user cannot be deleted.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.Application/Roles/DeleteRoleHandler.cs",
+          "version": "repo-file-v1:sha256:ea3de236a941805645359baadea5c45d447ef7d767679dd985dc3ad575926b8f"
+        }
+      ]
+    },
+    {
+      "id": "claim_7ce34cee0e4d433cb4e991b9ece0c7a7",
+      "statement": "ListQuery defaults page to 1 and page size to 10, caps page size at 100, and accepts only the allowed sort fields with the first as default.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.Application/Common/ListQuery.cs",
+          "version": "repo-file-v1:sha256:45dd9aa1ba91559790136dcef6dbea836cd765a0adde6dc0546fd29582498dcd"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-31T10:26:33.099Z"
+    "at": "2026-12-31T15:42:17.640Z"
   }
 }

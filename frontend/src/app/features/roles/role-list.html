@@ -1,0 +1,16 @@
+<app-list-page
+  title="Roles"
+  newLabel="New role"
+  newLink="/roles/new"
+  searchLabel="Search roles"
+  [columns]="columns"
+  [load]="load"
+  [editLink]="editLink"
+  [rowName]="rowName"
+  [canDelete]="canDelete"
+  (deleteChosen)="confirmDelete($event)"
+>
+  @if (deleteError()) {
+    <app-error-banner [message]="deleteError()" (dismissed)="deleteError.set('')" />
+  }
+</app-list-page>

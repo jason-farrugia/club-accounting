@@ -3,6 +3,7 @@ import { inject, Service } from '@angular/core';
 import { Observable } from 'rxjs';
 
 export const LOGIN_URL = '/api/auth/login';
+export const ME_URL = '/api/auth/me';
 
 export interface LoginRequest {
   username: string;
@@ -16,11 +17,21 @@ export interface LoginResponse {
   expiresIn: number;
 }
 
+export interface SignedInUser {
+  username: string;
+  /** Role codes. */
+  roles: string[];
+}
+
 @Service()
 export class AuthenticationApi {
   private readonly http = inject(HttpClient);
 
   logIn(request: LoginRequest): Observable<LoginResponse> {
     return this.http.post<LoginResponse>(LOGIN_URL, request);
+  }
+
+  me(): Observable<SignedInUser> {
+    return this.http.get<SignedInUser>(ME_URL);
   }
 }

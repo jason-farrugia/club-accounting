@@ -1,4 +1,5 @@
 using ClubAccounting.Application.Authentication;
+using ClubAccounting.Application.Roles;
 using ClubAccounting.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -8,7 +9,10 @@ using Microsoft.Extensions.Logging;
 
 namespace ClubAccounting.Infrastructure.Persistence;
 
-/// <summary>Creates the admin account on startup when it does not exist. An existing one is never changed.</summary>
+/// <summary>
+/// Makes sure on startup that the ADMIN role and the admin account exist and that the account holds the role.
+/// An existing role or account is never changed.
+/// </summary>
 public class AdminSeeder(
     IServiceScopeFactory scopeFactory,
     IConfiguration configuration,
@@ -16,45 +20,107 @@ public class AdminSeeder(
     bool isDevelopment) : IHostedService
 {
     private const string Username = "admin";
+    private const string RoleDescription = "Administrator";
     private const string DevelopmentPassword = "pass";
     private const string PasswordKey = "Admin:Password";
 
     public async Task StartAsync(CancellationToken cancellationToken)
     {
-        await using var scope = scopeFactory.CreateAsyncScope();
-        var users = scope.ServiceProvider.GetRequiredService<IUserRepository>();
-
-        if (await users.FindByUsernameAsync(Username, cancellationToken) is not null)
-        {
-            return;
-        }
-
-        var password = isDevelopment ? DevelopmentPassword : configuration[PasswordKey];
-
-        if (string.IsNullOrWhiteSpace(password))
-        {
-            logger.LogWarning("No admin account was created because {Setting} is not configured.", PasswordKey);
-            return;
-        }
-
-        var passwordHasher = scope.ServiceProvider.GetRequiredService<IPasswordHasher>();
-
-        try
-        {
-            await users.AddAsync(new User(Username, passwordHasher.Hash(password)), cancellationToken);
-        }
-        catch (DbUpdateException)
-        {
-            // Another instance may have seeded first and won the unique index.
-            if (await users.FindByUsernameAsync(Username, cancellationToken) is null)
-            {
-                throw;
-            }
-        }
+        await EnsureRoleAsync(cancellationToken);
+        await EnsureAdminAsync(cancellationToken);
+        await EnsureAssignmentAsync(cancellationToken);
     }
 
     public Task StopAsync(CancellationToken cancellationToken)
     {
         return Task.CompletedTask;
+    }
+
+    private Task EnsureRoleAsync(CancellationToken cancellationToken)
+    {
+        return EnsureAsync(
+            async services => await services.GetRequiredService<IRoleRepository>()
+                .FindByCodeAsync(Role.AdministratorCode, cancellationToken) is not null,
+            services => services.GetRequiredService<IRoleRepository>()
+                .AddAsync(new Role(Role.AdministratorCode, RoleDescription), cancellationToken));
+    }
+
+    private Task EnsureAdminAsync(CancellationToken cancellationToken)
+    {
+        return EnsureAsync(
+            async services => await services.GetRequiredService<IUserRepository>()
+                .FindByUsernameAsync(Username, cancellationToken) is not null,
+            async services =>
+            {
+                var password = isDevelopment ? DevelopmentPassword : configuration[PasswordKey];
+
+                if (string.IsNullOrWhiteSpace(password))
+                {
+                    logger.LogWarning("No admin account was created because {Setting} is not configured.", PasswordKey);
+                    return;
+                }
+
+                var passwordHasher = services.GetRequiredService<IPasswordHasher>();
+
+                await services.GetRequiredService<IUserRepository>()
+                    .AddAsync(new User(Username, passwordHasher.Hash(password)), cancellationToken);
+            });
+    }
+
+    private async Task EnsureAssignmentAsync(CancellationToken cancellationToken)
+    {
+        long userId;
+        long roleId;
+
+        await using (var scope = scopeFactory.CreateAsyncScope())
+        {
+            var user = await scope.ServiceProvider.GetRequiredService<IUserRepository>()
+                .FindByUsernameAsync(Username, cancellationToken);
+
+            if (user is null)
+            {
+                return;
+            }
+
+            var role = await scope.ServiceProvider.GetRequiredService<IRoleRepository>()
+                .FindByCodeAsync(Role.AdministratorCode, cancellationToken);
+
+            userId = user.Id;
+            roleId = role!.Id;
+        }
+
+        await EnsureAsync(
+            services => services.GetRequiredService<IRoleRepository>()
+                .IsAssignedToUserAsync(userId, roleId, cancellationToken),
+            services => services.GetRequiredService<IRoleRepository>()
+                .AssignAsync(new UserRole(userId, roleId), cancellationToken));
+    }
+
+    /// <summary>Adds a record unless it exists, tolerating another instance that adds it at the same time.</summary>
+    private async Task EnsureAsync(Func<IServiceProvider, Task<bool>> exists, Func<IServiceProvider, Task> add)
+    {
+        await using (var scope = scopeFactory.CreateAsyncScope())
+        {
+            if (await exists(scope.ServiceProvider))
+            {
+                return;
+            }
+
+            try
+            {
+                await add(scope.ServiceProvider);
+                return;
+            }
+            catch (DbUpdateException)
+            {
+                // Read again below, in a new scope that does not hold the record that failed to save.
+                await using var check = scopeFactory.CreateAsyncScope();
+
+                if (!await exists(check.ServiceProvider))
+                {
+                    throw;
+                }
+            }
+        }
     }
 }

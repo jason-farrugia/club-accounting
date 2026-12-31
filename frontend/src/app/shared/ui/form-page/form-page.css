@@ -1,0 +1,39 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+h1,
+.error {
+  margin: 0;
+}
+
+mat-card {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 640px;
+  padding: 32px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.error {
+  color: var(--mat-sys-error);
+}
+
+.buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+@media (max-width: 599.98px) {
+  mat-card {
+    padding: 16px;
+  }
+}

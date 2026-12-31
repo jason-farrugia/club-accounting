@@ -1,11 +1,11 @@
 ---
 type: data-model
-title: Persistence and admin seeding
-description: The SQL Server schema through EF Core, how migrations are applied by the database installer or EF Core tools, audit columns, and how the default admin account is seeded.
-tags: [persistence, ef-core, sql-server, seeding, installer]
+title: Persistence, roles and admin seeding
+description: The SQL Server schema through EF Core, how migrations are applied by the database installer or EF Core tools, audit columns, the role tables, and how the ADMIN role and default admin account are seeded.
+tags: [persistence, ef-core, sql-server, seeding, installer, roles]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-31T14:34:16.193Z
+    at: 2026-12-31T15:42:17.640Z
 sources:
   - id: openwiki-source-acffb18d8256c81af8c849bd
     resource: repo://backend/src/ClubAccounting.Api/appsettings.json
@@ -31,10 +31,12 @@ sources:
     resource: repo://backend/src/ClubAccounting.Infrastructure/Persistence/AuditingInterceptor.cs
   - id: openwiki-source-ca94e5680ed8e254670f1115
     resource: repo://backend/src/ClubAccounting.Infrastructure/Persistence/Migrations/20261230134953_InitialCreate.cs
-generated: { by: "copilot", at: "2026-12-31T14:34:16.193Z" }
+  - id: openwiki-source-1f162ba7e57226743b0b2d30
+    resource: repo://backend/src/ClubAccounting.Infrastructure/Persistence/Migrations/20261231151014_AddRoles.cs
+generated: { by: "copilot", at: "2026-12-31T15:42:17.640Z" }
 ---
 
-# Persistence and admin seeding
+# Persistence, roles and admin seeding
 
 `ClubAccountingDbContext` uses SQL Server. The connection string `ConnectionStrings:ClubAccounting` must be configured; the API's committed `appsettings.json` defaults it to `localhost`, database `ClubAccounting`, with Windows authentication and no credentials. In the API, a missing one throws when the context is first configured. The [database installer](#database-installer) reads the same setting and checks it itself.
 
@@ -45,11 +47,18 @@ The `InitialCreate` migration creates:
 - **Users:** `Username`, `NormalizedUsername` (unique index), `PasswordHash`. The normalized upper-case form makes usernames case-insensitive.
 - **RefreshTokens:** `UserId` (foreign key, cascade delete), `TokenHash`, `ExpiresAt`.
 
-Both have a `bigint` identity `Id`, a `rowversion`, `CreatedAt` and `UpdatedAt`. `AuditingInterceptor` sets the timestamps in UTC when saving, so application code does not.
+The `AddRoles` migration adds:
+
+- **Roles:** `Code` (at most 10 characters), `NormalizedCode` (unique index), `Description` (at most 100) and `NormalizedDescription`. The upper-case columns make uniqueness, search and sorting ignore letter case whatever the collation.
+- **UserRoles:** `UserId` and `RoleId`, unique as a pair, so a user can hold several roles. Deleting a user cascades; deleting a role that is assigned is refused by the database (`Restrict`).
+
+All tables have a `bigint` identity `Id`, a `rowversion`, `CreatedAt` and `UpdatedAt`. `AuditingInterceptor` sets the timestamps in UTC when saving, so application code does not.
+
+Role updates rely on the `rowversion` to refuse stale saves (see [architecture](architecture.md)). Role deletion uses `ExecuteDeleteAsync`, without a row version check, so an edit made meanwhile does not fail it.
 
 ## Migrations
 
-The API does not apply migrations at startup. The database must be migrated before the API starts, because seeding queries the users table at startup. There are two ways to do it, both from `backend/`: the installer, or the EF Core tools (after `dotnet tool restore`), which use the API's configuration:
+The API does not apply migrations at startup. The database must be migrated before the API starts, because seeding queries the role and user tables at startup. An existing database therefore needs `AddRoles` applied before the new API starts. There are two ways to do it, both from `backend/`: the installer, or the EF Core tools (after `dotnet tool restore`), which use the API's configuration:
 
     dotnet ef database update --project src/ClubAccounting.Infrastructure --startup-project src/ClubAccounting.Api
 
@@ -75,16 +84,22 @@ It exits with `0` on success and `1` on failure. A missing, empty or unparsable 
 
 Creating a database, rerunning and upgrading had not been verified against a real SQL Server when the installer was added.
 
-## Admin seeding
+## Role and admin seeding
 
-The hosted service `AdminSeeder` runs on startup and creates `admin` only if it does not exist:
+The hosted service `AdminSeeder` runs on startup, in every environment, and does three things in order, each only when missing:
 
-| Environment | Password used |
+1. creates the role `ADMIN` with description `Administrator`;
+2. creates the user `admin`;
+3. gives the user `admin`, if there is one, the `ADMIN` role.
+
+| Environment | Password used to create `admin` |
 | --- | --- |
 | Development | `pass`; `Admin:Password` is ignored |
-| Other | `Admin:Password`; if blank, no admin is created and a warning is logged |
+| Other | `Admin:Password`; if blank, no admin is created and a warning is logged (the role is still created) |
 
-An existing admin is never changed, so changing configuration does not rotate the password. A database first seeded in Development keeps `admin` / `pass`, so do not reuse it elsewhere. If two instances seed at once, the loser of the unique index tolerates the failure.
+An existing role or account is never changed, so an edited ADMIN description survives, changing configuration does not rotate the password, and a database that already had `admin` gets the role without a password change. Because the assignment is its own step, it is also restored on the next start if it was removed. A database first seeded in Development keeps `admin` / `pass`, so do not reuse it elsewhere. If two instances seed at once, a failed insert is tolerated when the record then exists.
+
+The database installer seeds nothing.
 
 ## Changing the schema
 

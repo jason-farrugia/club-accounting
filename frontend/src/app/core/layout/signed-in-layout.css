@@ -1,0 +1,63 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.container {
+  height: 100%;
+  background: var(--mat-sys-background);
+  color: var(--mat-sys-on-surface);
+}
+
+.drawer {
+  --mat-sidenav-container-width: 240px;
+  --mat-sidenav-container-shape: 0;
+  --mat-sidenav-container-background-color: var(--app-menu-background);
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+}
+
+.top-bar {
+  flex: none;
+  justify-content: space-between;
+  height: 64px;
+  padding: 0 24px;
+}
+
+/* The toolbar gives its buttons its own text colour; the design uses the primary colour. */
+.top-bar button.sign-out.mat-mdc-button-base {
+  --mat-button-outlined-label-text-color: var(--mat-sys-primary);
+  margin-left: auto;
+}
+
+.body {
+  display: flex;
+  flex: 1 0 auto;
+}
+
+app-side-menu {
+  flex: none;
+}
+
+.content {
+  box-sizing: border-box;
+  flex: 1;
+  min-width: 0;
+  padding: 32px 24px;
+}
+
+@media (max-width: 599.98px) {
+  .top-bar {
+    justify-content: flex-start;
+    gap: 4px;
+    padding: 0 16px 0 8px;
+    font-size: 18px;
+  }
+
+  .content {
+    padding: 24px 16px;
+  }
+}

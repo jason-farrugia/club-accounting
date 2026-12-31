@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:10d81046fd365f504d392808ce2df66ff871d17f630054ac8e73b365341a8fed",
+  "pageVersion": "sha256:a6213aba1c0cc478c9662561445bcd43c1f062f2bdca0c51ca3cbc1210579761",
   "claims": [
     {
       "id": "claim_e714809898e74da2992d3933089f9fde",
@@ -48,7 +48,7 @@
       "evidence": [
         {
           "resource": "repo://backend/src/ClubAccounting.Api/Authentication/AuthenticationRegistration.cs",
-          "version": "repo-file-v1:sha256:f84f3fae0663716d7485b05b6ea83d1dda9ed3ab7ffcb705bb5c57ab6569a33c"
+          "version": "repo-file-v1:sha256:3c71dae4f1f62173eeaf4621308dfe80a6bfd81c468aaa6ed3c7627391bc3153"
         },
         {
           "resource": "repo://backend/src/ClubAccounting.Api/Authentication/JwtBearerSetup.cs",
@@ -83,10 +83,44 @@
           "version": "repo-file-v1:sha256:c58ebc1f1e23ea2a6c2a0ce711084c0f37008e91402b76c40d94eae56e8cf89f"
         }
       ]
+    },
+    {
+      "id": "claim_27722f5839d944d1815932c29b6f856c",
+      "statement": "The Administrator policy requires an authenticated user, and AdministratorHandler reads the user's roles by the sub claim from the database on each request, succeeding only with ADMIN.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.Api/Authentication/AuthenticationRegistration.cs",
+          "version": "repo-file-v1:sha256:3c71dae4f1f62173eeaf4621308dfe80a6bfd81c468aaa6ed3c7627391bc3153"
+        },
+        {
+          "resource": "repo://backend/src/ClubAccounting.Api/Authorization/AdministratorHandler.cs",
+          "version": "repo-file-v1:sha256:b0ad2db68ff9b552181625f32215c67ca94f5b0cbd6dd6a21648df93b1ac5c87"
+        }
+      ]
+    },
+    {
+      "id": "claim_393de5f74b664778b79f8f43bb3a2443",
+      "statement": "GET /api/auth/me returns the username and role codes, and 401 when there is no usable user id or the user does not exist.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.Api/Authentication/CurrentUserEndpoint.cs",
+          "version": "repo-file-v1:sha256:c15075a7cdaf3ad30551f45afaa8af0c8bdadc810aa18f33764238e13ebf0f81"
+        }
+      ]
+    },
+    {
+      "id": "claim_7d4850cd621e41f8a1d4f29abba77b19",
+      "statement": "On a 403 from an /api/ request other than login, the web app forgets the cached roles and navigates to /dashboard.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/app/core/auth/forbidden-interceptor.ts",
+          "version": "repo-file-v1:sha256:a6f379cfcb6e6dbd317a1d0346fe6b3361627e56f170a14335fc86c568b57938"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-31T09:59:17.661Z"
+    "at": "2026-12-31T15:42:17.640Z"
   }
 }
