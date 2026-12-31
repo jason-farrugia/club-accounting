@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:a6213aba1c0cc478c9662561445bcd43c1f062f2bdca0c51ca3cbc1210579761",
+  "pageVersion": "sha256:28483ea81d171b3edd0c3100bea5081e54c175f96f99899f129ffcabf6b20dc9",
   "claims": [
     {
       "id": "claim_e714809898e74da2992d3933089f9fde",
@@ -14,11 +14,11 @@
     },
     {
       "id": "claim_f5fa83c69f514f1d8437c6e92b20be37",
-      "statement": "For an unknown username LoginHandler verifies the password against a dummy hash, and on success stores only the refresh token hash and expiry.",
+      "statement": "For an unknown username LoginHandler verifies the password against a dummy hash, refuses an inactive user only after verifying the password, and on success stores only the refresh token hash and expiry.",
       "evidence": [
         {
           "resource": "repo://backend/src/ClubAccounting.Application/Authentication/LoginHandler.cs",
-          "version": "repo-file-v1:sha256:2cd3991a4b563e733c599d388b43a684238da9165337b17e08d5c4a5aa087060"
+          "version": "repo-file-v1:sha256:00fc479bb21e3ab8fbe10481dbdc6dde91429dd19f93ccfce3f5f07a0ef29062"
         }
       ]
     },
@@ -48,11 +48,11 @@
       "evidence": [
         {
           "resource": "repo://backend/src/ClubAccounting.Api/Authentication/AuthenticationRegistration.cs",
-          "version": "repo-file-v1:sha256:3c71dae4f1f62173eeaf4621308dfe80a6bfd81c468aaa6ed3c7627391bc3153"
+          "version": "repo-file-v1:sha256:4e77e43688cae0b1854c50a8bfb3db1ccabca6de784486a519c4df8674a40212"
         },
         {
           "resource": "repo://backend/src/ClubAccounting.Api/Authentication/JwtBearerSetup.cs",
-          "version": "repo-file-v1:sha256:3634e78a85810e988f806185bba9b9fa4658b0b7f81ac42ccca9b608a81b3738"
+          "version": "repo-file-v1:sha256:05b7ec42bd41d029b89516e697f72166811137fcfc2fbc3717db13c565862f05"
         }
       ]
     },
@@ -90,7 +90,7 @@
       "evidence": [
         {
           "resource": "repo://backend/src/ClubAccounting.Api/Authentication/AuthenticationRegistration.cs",
-          "version": "repo-file-v1:sha256:3c71dae4f1f62173eeaf4621308dfe80a6bfd81c468aaa6ed3c7627391bc3153"
+          "version": "repo-file-v1:sha256:4e77e43688cae0b1854c50a8bfb3db1ccabca6de784486a519c4df8674a40212"
         },
         {
           "resource": "repo://backend/src/ClubAccounting.Api/Authorization/AdministratorHandler.cs",
@@ -100,11 +100,11 @@
     },
     {
       "id": "claim_393de5f74b664778b79f8f43bb3a2443",
-      "statement": "GET /api/auth/me returns the username and role codes, and 401 when there is no usable user id or the user does not exist.",
+      "statement": "GET /api/auth/me returns the user's id, username and role codes, and 401 when there is no usable user id or the user does not exist.",
       "evidence": [
         {
           "resource": "repo://backend/src/ClubAccounting.Api/Authentication/CurrentUserEndpoint.cs",
-          "version": "repo-file-v1:sha256:c15075a7cdaf3ad30551f45afaa8af0c8bdadc810aa18f33764238e13ebf0f81"
+          "version": "repo-file-v1:sha256:9c91928e4218dd689f6c7e65d1369cfb0bde56c9e189ee7899fb34242c557492"
         }
       ]
     },
@@ -117,10 +117,34 @@
           "version": "repo-file-v1:sha256:a6f379cfcb6e6dbd317a1d0346fe6b3361627e56f170a14335fc86c568b57938"
         }
       ]
+    },
+    {
+      "id": "claim_dfcdf22499a94407a5d04ad5f1a35aeb",
+      "statement": "Bearer validation loads the user on every request and fails authentication when the user is inactive or does not exist.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.Api/Authentication/JwtBearerSetup.cs",
+          "version": "repo-file-v1:sha256:05b7ec42bd41d029b89516e697f72166811137fcfc2fbc3717db13c565862f05"
+        },
+        {
+          "resource": "repo://backend/src/ClubAccounting.Application/Authentication/IsUserActiveHandler.cs",
+          "version": "repo-file-v1:sha256:7d7d9e8b77e4176495783de5f30aa0b0b68076bcab5ea25ff89253ca02db5875"
+        }
+      ]
+    },
+    {
+      "id": "claim_2416be1456084fb8850b26e7b7964e20",
+      "statement": "The AdministratorOrSelf policy admits the user named by the route id and users holding ADMIN.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.Api/Authorization/AdministratorOrSelfHandler.cs",
+          "version": "repo-file-v1:sha256:47a053ce2f091b04b2038830b6a5da6ad82f4005414c11b7a8da4311f81bc3f5"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-31T15:42:17.640Z"
+    "at": "2026-12-31T16:45:27.116Z"
   }
 }

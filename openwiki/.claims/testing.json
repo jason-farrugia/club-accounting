@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:de67aced2a2e90701d4b3d5af37875036f37f2e1e21b7efd9e4599fc9d809143",
+  "pageVersion": "sha256:c23803e7eecaa125aa8f07ec73fab4dbaecb7e7a296d11d1ef5c45b61e273373",
   "claims": [
     {
       "id": "claim_cf30bb60ff984106aa7d175a37f7ecbc",
@@ -28,7 +28,7 @@
       "evidence": [
         {
           "resource": "repo://backend/tests/ClubAccounting.Api.Tests/Persistence/SchemaTests.cs",
-          "version": "repo-file-v1:sha256:6221b217f5606d0a0eb678fe2704abdace9aed5ffa9a3bd50374f0b3e9ad1323"
+          "version": "repo-file-v1:sha256:9267d3150278f9cb31c5916b7483ed8859fac9ea3b77ece7d13c1c4b211cca18"
         }
       ]
     },
@@ -62,7 +62,7 @@
       "evidence": [
         {
           "resource": "repo://frontend/src/app/app.routes.spec.ts",
-          "version": "repo-file-v1:sha256:0ece0b78d27e703aa95f3b1ff1181ebd20952e2cbe90151cbab584abf9ce8764"
+          "version": "repo-file-v1:sha256:bd459e8e5f5d55a9f0173289da6c6e0119b0b31b5c84fe90e84c13746cc0f44d"
         },
         {
           "resource": "repo://frontend/src/testing/session.ts",
@@ -99,10 +99,20 @@
           "version": "repo-file-v1:sha256:076314179fc8773be57fc6fa2057af635186a4111601f7f4e97474eaf3202241"
         }
       ]
+    },
+    {
+      "id": "claim_c6cfcbaa351844b58a2b5b372f9da3fb",
+      "statement": "The AddUserMaintenance migration is tested by reading its operations, not by running it.",
+      "evidence": [
+        {
+          "resource": "repo://backend/tests/ClubAccounting.Api.Tests/Persistence/AddUserMaintenanceMigrationTests.cs",
+          "version": "repo-file-v1:sha256:3466a5d119b4c63ee40e46c4b67a06cd40a38270bda500be315ec2d739e1d5f7"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-31T15:42:17.640Z"
+    "at": "2026-12-31T16:45:27.116Z"
   }
 }

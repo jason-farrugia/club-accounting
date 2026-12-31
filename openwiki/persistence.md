@@ -1,11 +1,11 @@
 ---
 type: data-model
 title: Persistence, roles and admin seeding
-description: The SQL Server schema through EF Core, how migrations are applied by the database installer or EF Core tools, audit columns, the role tables, and how the ADMIN role and default admin account are seeded.
-tags: [persistence, ef-core, sql-server, seeding, installer, roles]
+description: The SQL Server schema through EF Core, how migrations are applied by the database installer or EF Core tools, audit columns, the user, photo and role tables, user deactivation, and how the ADMIN role and default admin account are seeded.
+tags: [persistence, ef-core, sql-server, seeding, installer, roles, users]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-31T15:42:17.640Z
+    at: 2026-12-31T16:45:27.116Z
 sources:
   - id: openwiki-source-acffb18d8256c81af8c849bd
     resource: repo://backend/src/ClubAccounting.Api/appsettings.json
@@ -23,6 +23,8 @@ sources:
     resource: repo://backend/src/ClubAccounting.DbInstaller/Program.cs
   - id: openwiki-source-221eca9cbf13241bf72206b9
     resource: repo://backend/src/ClubAccounting.DbInstaller/TargetDatabase.cs
+  - id: openwiki-source-5c11b95dc38ddfb1cd55c924
+    resource: repo://backend/src/ClubAccounting.Domain/Entities/User.cs
   - id: openwiki-source-a9dd7abc6d32fd9bfef1d15d
     resource: repo://backend/src/ClubAccounting.Infrastructure/DependencyInjection.cs
   - id: openwiki-source-032b1919f6c9316a393ed8f6
@@ -33,7 +35,9 @@ sources:
     resource: repo://backend/src/ClubAccounting.Infrastructure/Persistence/Migrations/20261230134953_InitialCreate.cs
   - id: openwiki-source-1f162ba7e57226743b0b2d30
     resource: repo://backend/src/ClubAccounting.Infrastructure/Persistence/Migrations/20261231151014_AddRoles.cs
-generated: { by: "copilot", at: "2026-12-31T15:42:17.640Z" }
+  - id: openwiki-source-e3fdb4aff9e1aa471fd77be4
+    resource: repo://backend/src/ClubAccounting.Infrastructure/Persistence/Migrations/20261231162117_AddUserMaintenance.cs
+generated: { by: "copilot", at: "2026-12-31T16:45:27.116Z" }
 ---
 
 # Persistence, roles and admin seeding
@@ -52,13 +56,20 @@ The `AddRoles` migration adds:
 - **Roles:** `Code` (at most 10 characters), `NormalizedCode` (unique index), `Description` (at most 100) and `NormalizedDescription`. The upper-case columns make uniqueness, search and sorting ignore letter case whatever the collation.
 - **UserRoles:** `UserId` and `RoleId`, unique as a pair, so a user can hold several roles. Deleting a user cascades; deleting a role that is assigned is refused by the database (`Restrict`).
 
+The `AddUserMaintenance` migration adds:
+
+- **Users columns:** `FirstName`, `LastName` (at most 100), `Email` (at most 256), a normalized upper-case form of each, and `IsActive`. The name and email columns are nullable, so users stored before them stay valid; the fields become mandatory when the user is next saved through the API. `NormalizedEmail` has a unique index filtered to non-null values.
+- **UserPhotos:** `UserId` (unique foreign key, cascade delete), `ContentType` and `Content` (`varbinary(max)`). Photos sit apart from `Users`, so login and lists load no image bytes.
+
+`IsActive` has a database default of true, edited into the migration by hand so existing users stay active. Keep that edit if the migration is ever regenerated. Users are never deleted: [deactivation](architecture.md#user-maintenance) clears `IsActive` and keeps the row, roles and photo.
+
 All tables have a `bigint` identity `Id`, a `rowversion`, `CreatedAt` and `UpdatedAt`. `AuditingInterceptor` sets the timestamps in UTC when saving, so application code does not.
 
-Role updates rely on the `rowversion` to refuse stale saves (see [architecture](architecture.md)). Role deletion uses `ExecuteDeleteAsync`, without a row version check, so an edit made meanwhile does not fail it.
+User and role updates rely on the `rowversion` to refuse stale saves (see [architecture](architecture.md)). Role deletion uses `ExecuteDeleteAsync`, without a row version check, so an edit made meanwhile does not fail it.
 
 ## Migrations
 
-The API does not apply migrations at startup. The database must be migrated before the API starts, because seeding queries the role and user tables at startup. An existing database therefore needs `AddRoles` applied before the new API starts. There are two ways to do it, both from `backend/`: the installer, or the EF Core tools (after `dotnet tool restore`), which use the API's configuration:
+The API does not apply migrations at startup. The database must be migrated before the API starts, because seeding queries the role and user tables at startup. An existing database therefore needs `AddRoles` and `AddUserMaintenance` applied before the new API starts. There are two ways to do it, both from `backend/`: the installer, or the EF Core tools (after `dotnet tool restore`), which use the API's configuration:
 
     dotnet ef database update --project src/ClubAccounting.Infrastructure --startup-project src/ClubAccounting.Api
 
@@ -98,6 +109,8 @@ The hosted service `AdminSeeder` runs on startup, in every environment, and does
 | Other | `Admin:Password`; if blank, no admin is created and a warning is logged (the role is still created) |
 
 An existing role or account is never changed, so an edited ADMIN description survives, changing configuration does not rotate the password, and a database that already had `admin` gets the role without a password change. Because the assignment is its own step, it is also restored on the next start if it was removed. A database first seeded in Development keeps `admin` / `pass`, so do not reuse it elsewhere. If two instances seed at once, a failed insert is tolerated when the record then exists.
+
+The seeded `admin` has no name, email or photo, and the password rule for [user maintenance](architecture.md#user-maintenance) does not apply to the seeded password.
 
 The database installer seeds nothing.
 

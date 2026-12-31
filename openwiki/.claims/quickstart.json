@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:e678cda8d04f1cce381e576cb8f0e06d30425563c45c537cb5afb2f8d7d817db",
+  "pageVersion": "sha256:92fb5d4d2c09dd2c69fe77ef557795beb391678659103a1b911d39118231f8d6",
   "claims": [
     {
       "id": "claim_2cd222d363374109997f7ab4011cf810",
@@ -53,10 +53,20 @@
           "version": "repo-file-v1:sha256:e61cfddca73692530cb831fca1360a66e7c786f89dbfa926dccdd9b3a421dd8c"
         }
       ]
+    },
+    {
+      "id": "claim_3b12b3da803c4450b4abc916841ef3f4",
+      "statement": "The web application lets an administrator maintain roles and users.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/app/app.routes.ts",
+          "version": "repo-file-v1:sha256:40ed66532225d036d01628c3b7ee172b5ddcb6a9d5de9a39a6773963e3c9b8dc"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-31T15:42:17.640Z"
+    "at": "2026-12-31T16:45:27.116Z"
   }
 }
