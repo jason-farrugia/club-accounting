@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:25570f147ed4b068c6ab55a0ae0cdff89f6820e9ac699e9a13aae4565d4cbd49",
+  "pageVersion": "sha256:131037c4addea82d386c866475418ad0ff8cfcf8f435759d9b3df55aeb690be8",
   "claims": [
     {
       "id": "claim_cf30bb60ff984106aa7d175a37f7ecbc",
@@ -31,10 +31,20 @@
           "version": "repo-file-v1:sha256:15a0688b36c6d25aed93a51d513b202c925732d88c69e3cfea50481c8755be4d"
         }
       ]
+    },
+    {
+      "id": "claim_7a78dca4ad1d4454a2ffc4450eab4ff9",
+      "statement": "The solution includes ClubAccounting.DbInstaller but has no test project for it.",
+      "evidence": [
+        {
+          "resource": "repo://backend/ClubAccounting.slnx",
+          "version": "repo-file-v1:sha256:806134d5c9232d17134eb5879583daa303464db0359e13f67196dc644447869a"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-30T14:10:58.669Z"
+    "at": "2026-12-31T10:26:33.099Z"
   }
 }

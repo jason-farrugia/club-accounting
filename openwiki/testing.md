@@ -5,15 +5,17 @@ description: How the Application and API test projects run without SQL Server, t
 tags: [testing, xunit, sqlite]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-30T14:10:58.669Z
+    at: 2026-12-31T10:26:33.099Z
 sources:
+  - id: openwiki-source-f74a41dac35965d52eba820d
+    resource: repo://backend/ClubAccounting.slnx
   - id: openwiki-source-18ed736f5cdeb6f3b0808681
     resource: repo://backend/tests/ClubAccounting.Api.Tests/Infrastructure/ApiFactory.cs
   - id: openwiki-source-7aaa88341aa7cd2a41ae61bc
     resource: repo://backend/tests/ClubAccounting.Api.Tests/Infrastructure/ProtectedEndpointStartupFilter.cs
   - id: openwiki-source-f3214c4b82e5b6e0e9caf202
     resource: repo://backend/tests/ClubAccounting.Api.Tests/Persistence/SchemaTests.cs
-generated: { by: "copilot", at: "2026-12-30T14:10:58.669Z" }
+generated: { by: "copilot", at: "2026-12-31T10:26:33.099Z" }
 ---
 
 # Testing
@@ -36,3 +38,5 @@ When startup fails, the test host may surface `ObjectDisposedException` instead 
 ## Gaps
 
 `SchemaTests` checks that migrations match the SQL Server model, but nothing runs them against a real SQL Server. When this change was made, migrating and logging in against a real server had not been verified.
+
+`ClubAccounting.DbInstaller` has no automated tests, at the requester's choice, and neither test project references it. `dotnet build` still compiles it as part of the solution. Check changes to it by running it; a successful migration with it against a real SQL Server had not been verified when it was added.
