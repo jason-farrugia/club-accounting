@@ -2,6 +2,7 @@
   <Folder Name="/src/">
     <Project Path="src/ClubAccounting.Api/ClubAccounting.Api.csproj" />
     <Project Path="src/ClubAccounting.Application/ClubAccounting.Application.csproj" />
+    <Project Path="src/ClubAccounting.DbInstaller/ClubAccounting.DbInstaller.csproj" />
     <Project Path="src/ClubAccounting.Domain/ClubAccounting.Domain.csproj" />
     <Project Path="src/ClubAccounting.Infrastructure/ClubAccounting.Infrastructure.csproj" />
   </Folder>
