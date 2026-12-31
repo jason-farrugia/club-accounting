@@ -11,12 +11,13 @@ A simple accounting tool for clubs and societies: track members, fees, income an
 
 ## Getting started
 
-Only the back-end API in `backend/` exists so far.
+The back-end API is in `backend/` and the web application (Angular) in `frontend/`. So far the web application signs the admin in and shows a greeting.
 
 ### Prerequisites
 
 - .NET SDK 11.0.x (11.0.101 or later)
 - SQL Server, to install the database and run the API (not needed to build or test)
+- Node.js `^22.22.3 || ^24.15.0 || >=26.0.0` with npm, for the web application
 
 ### Get the code
 
@@ -25,7 +26,7 @@ Only the back-end API in `backend/` exists so far.
     dotnet tool restore
     dotnet restore
 
-All commands below run in `backend/`.
+All commands below run in `backend/`, except those under [Web application](#web-application).
 
 ### Local SQL Server
 
@@ -37,7 +38,7 @@ Without Docker, install SQL Server Developer or Express edition, or use LocalDB 
 
 ### Configure
 
-Store the connection string in user secrets, which the API loads in Development only. The database installer reads the same secret:
+The committed `appsettings.json` files of the API and the database installer use `localhost`, the database `ClubAccounting` and Windows authentication. If that matches your SQL Server, no connection string setup is needed. Otherwise (for example with Docker, on Linux or with LocalDB), store your connection string in user secrets, which the API loads in Development only. The database installer reads the same secret:
 
     dotnet user-secrets set "ConnectionStrings:ClubAccounting" "Server=localhost,1433;Database=ClubAccounting;User Id=sa;Password=<your-sql-password>;TrustServerCertificate=True" --project src/ClubAccounting.Api
 
@@ -45,7 +46,7 @@ With LocalDB, use `Server=(localdb)\MSSQLLocalDB;Database=ClubAccounting;Integra
 
 | Setting | Environment variable | In Development | In other environments |
 | --- | --- | --- | --- |
-| `ConnectionStrings:ClubAccounting` | `ConnectionStrings__ClubAccounting` | Required | Required |
+| `ConnectionStrings:ClubAccounting` | `ConnectionStrings__ClubAccounting` | Defaults to local SQL Server | Defaults to local SQL Server; set it to your server |
 | `Jwt:SigningKey` (at least 32 bytes) | `Jwt__SigningKey` | Optional | Required |
 | `Admin:Password` | `Admin__Password` | Ignored | Needed to create the admin |
 
@@ -71,7 +72,7 @@ The committed `appsettings.json` uses `localhost`, the database `ClubAccounting`
 
     export ConnectionStrings__ClubAccounting="Server=localhost,1433;Database=ClubAccounting;User Id=sa;Password=<your-sql-password>;TrustServerCertificate=True"
 
-The API does not read the installer's `appsettings.json`. Point the API at the same server and database with the user secret or the environment variable, as in [Configure](#configure).
+The API does not read the installer's `appsettings.json`; it has its own in `src/ClubAccounting.Api/`. Point both at the same server and database, with the user secret or the environment variable as in [Configure](#configure), or by editing both files.
 
 The EF Core tools still work, using the API's configuration:
 
@@ -110,6 +111,23 @@ Set the environment variables from the table above; the API does not load user s
     dotnet test
 
 The tests use SQLite, so they need neither SQL Server nor Docker.
+
+### Web application
+
+These commands run in `frontend/`. Install the dependencies:
+
+    npm ci
+
+To use the application, start the API as described under [Run](#run), then in a second terminal:
+
+    npm start
+
+Open `http://localhost:4200` and sign in. The dev server forwards `/api` requests to the API on `http://localhost:5171` (see `frontend/proxy.conf.json`).
+
+Run the unit tests (headless, no API needed) and make a production build (written to `frontend/dist/`):
+
+    npm test -- --watch=false
+    npm run build
 
 ## Usage
 

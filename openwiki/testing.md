@@ -1,8 +1,8 @@
 ---
 type: testing
 title: Testing
-description: How the Application and API test projects run without SQL Server, the SQLite test host, and what remains unverified.
-tags: [testing, xunit, sqlite]
+description: How the back-end and web application tests run without SQL Server or a live API, the SQLite test host, and what remains unverified.
+tags: [testing, xunit, sqlite, vitest, angular]
 verified:
   - by: openwiki/0.9.0
     at: 2026-12-31T10:26:33.099Z
@@ -15,19 +15,29 @@ sources:
     resource: repo://backend/tests/ClubAccounting.Api.Tests/Infrastructure/ProtectedEndpointStartupFilter.cs
   - id: openwiki-source-f3214c4b82e5b6e0e9caf202
     resource: repo://backend/tests/ClubAccounting.Api.Tests/Persistence/SchemaTests.cs
+  - id: openwiki-source-1e411e52b7ca756071fbabb5
+    resource: repo://frontend/angular.json
+  - id: openwiki-source-1047363cf615000e4c9bb694
+    resource: repo://frontend/package.json
+  - id: openwiki-source-5503f58dfc6464d556ee3259
+    resource: repo://frontend/src/app/app.routes.spec.ts
+  - id: openwiki-source-ff8792d1092a4a34f6cac894
+    resource: repo://frontend/src/testing/session.ts
 generated: { by: "copilot", at: "2026-12-31T10:26:33.099Z" }
 ---
 
 # Testing
 
+## Back end
+
 Run `dotnet build` and `dotnet test` in `backend/`. Neither needs SQL Server or Docker. `dotnet format --verify-no-changes` checks formatting.
 
-## Projects
+### Projects
 
 - `ClubAccounting.Application.Tests`: unit tests of `LoginHandler` using hand-written fakes.
 - `ClubAccounting.Api.Tests`: HTTP tests of login, protected endpoints, signing key startup rules, admin seeding and schema.
 
-## API test host
+### API test host
 
 `ApiFactory` replaces the SQL Server registration with in-memory SQLite. The schema comes from `EnsureCreated`, not from the migrations, and `SqliteRowVersionModelCustomizer` defaults `RowVersion`, which SQLite cannot generate. Factories sharing one connection act like restarts on the same database. The factory always sets the connection string, signing key and admin password so local user secrets cannot affect tests.
 
@@ -35,8 +45,20 @@ Run `dotnet build` and `dotnet test` in `backend/`. Neither needs SQL Server or 
 
 When startup fails, the test host may surface `ObjectDisposedException` instead of the real error, so assert on the captured log.
 
+## Web application
+
+In `frontend/`, after `npm ci`:
+
+    npm test -- --watch=false
+    npm run lint
+    npm run build
+
+Tests use the Angular CLI unit-test builder with Vitest and jsdom. They run headless and need no API: HTTP is faked with `HttpTestingController`. Specs sit beside the code they test. `src/testing/session.ts` stores a session as an earlier sign-in would have; specs clear `sessionStorage` before and after. `app.routes.spec.ts` drives the real routes to check redirects (see [web application](web-app.md)).
+
 ## Gaps
 
 `SchemaTests` checks that migrations match the SQL Server model, but nothing runs them against a real SQL Server. When this change was made, migrating and logging in against a real server had not been verified.
+
+There are no browser end-to-end tests of the web application, and signing in from it against the real API had not been verified when it was added.
 
 `ClubAccounting.DbInstaller` has no automated tests, at the requester's choice, and neither test project references it. `dotnet build` still compiles it as part of the solution. Check changes to it by running it; a successful migration with it against a real SQL Server had not been verified when it was added.

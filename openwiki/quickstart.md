@@ -1,7 +1,7 @@
 ---
 type: overview
 title: Quickstart
-description: Entry point to the Club Accounting repository, covering what exists, how to build and run the API, and where to read next.
+description: Entry point to the Club Accounting repository, covering what exists, how to build and run the API and web application, and where to read next.
 tags: [quickstart, overview]
 verified:
   - by: openwiki/0.9.0
@@ -22,9 +22,9 @@ generated: { by: "copilot", at: "2026-12-31T10:26:33.099Z" }
 
 # Quickstart
 
-Club Accounting is intended to track members, fees, income, expenses and reports for clubs. Today only the back-end API in `backend/` exists, offering login with a seeded admin account, plus a console [database installer](persistence.md#database-installer); the accounting features and the user interface are not built.
+Club Accounting is intended to track members, fees, income, expenses and reports for clubs. Today it has a back-end API in `backend/`, offering login with a seeded admin account, a console [database installer](persistence.md#database-installer), and an Angular web application in `frontend/` that signs that admin in and shows a greeting. The accounting features are not built.
 
-## Build, test, run
+## Back end
 
 You need .NET SDK 11.0.101 or later 11.0.x. From `backend/`:
 
@@ -42,8 +42,20 @@ By default it targets `localhost` with Windows authentication; with Docker, Linu
 
 In Development it listens on `http://localhost:5171` and seeds `admin` / `pass`.
 
+## Web application
+
+You need Node.js `^22.22.3 || ^24.15.0 || >=26.0.0` with npm. From `frontend/`:
+
+    npm ci
+    npm start
+    npm test -- --watch=false
+    npm run build
+
+`npm start` serves `http://localhost:4200` and forwards `/api` to the API, which must be running to sign in.
+
 ## Where to read next
 
+- [Web application](web-app.md): screens, session handling, adding a screen.
 - [Back-end architecture](architecture.md): projects, dependency rules, adding a feature.
 - [Login and access tokens](authentication.md): the login contract and endpoint protection.
 - [Persistence and admin seeding](persistence.md): schema, migrations, admin account.

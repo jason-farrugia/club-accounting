@@ -1,0 +1,21 @@
+.top-bar {
+  justify-content: space-between;
+  height: 64px;
+  padding: 0 24px;
+  background-color: var(--mat-sys-surface-container);
+}
+
+.content {
+  padding: 32px 24px;
+}
+
+.greeting {
+  margin: 0;
+  font: var(--mat-sys-headline-medium);
+  overflow-wrap: anywhere;
+}
+
+/* The toolbar gives its buttons its own text colour; the design uses the primary colour. */
+.top-bar button.mat-mdc-button-base {
+  --mat-button-outlined-label-text-color: var(--mat-sys-primary);
+}
