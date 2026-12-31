@@ -11,7 +11,7 @@ A simple accounting tool for clubs and societies: track members, fees, income an
 
 ## Getting started
 
-The back-end API is in `backend/` and the web application (Angular) in `frontend/`. So far the web application signs the admin in and shows a greeting.
+The back-end API is in `backend/` and the web application (Angular) in `frontend/`. So far the web application signs the admin in, shows a greeting and lets an administrator maintain roles.
 
 ### Prerequisites
 
@@ -80,15 +80,19 @@ The EF Core tools still work, using the API's configuration:
 
 The API does not apply migrations at startup.
 
+**Upgrading an existing database:** run the installer before starting a new version of the API. The version with roles fails to start on a database without the role tables.
+
 ### Run
 
     dotnet run --project src/ClubAccounting.Api
 
-The API listens on `http://localhost:5171` in Development. On first start it creates the user `admin` with password `pass`. Log in with:
+The API listens on `http://localhost:5171` in Development. On first start it creates the user `admin` with password `pass`. On every start, in every environment, it creates the `ADMIN` role when it is missing and gives it to an existing `admin` user, without changing the password. Log in with:
 
     curl -i http://localhost:5171/api/auth/login -H "Content-Type: application/json" -d '{"username":"admin","password":"pass"}'
 
 The response holds `accessToken`, `refreshToken` and `expiresIn` (seconds). Send the access token to protected endpoints as `Authorization: Bearer <accessToken>`.
+
+`GET /api/auth/me` returns the signed-in user's username and role codes. The role endpoints under `/api/roles` (list, get, create, update, delete) are for users with the `ADMIN` role; others get `403`.
 
 > **Warning:** a database first used in Development keeps `admin` / `pass`, because an existing admin is never changed. Do not reuse it in any other environment.
 
@@ -123,6 +127,8 @@ To use the application, start the API as described under [Run](#run), then in a 
     npm start
 
 Open `http://localhost:4200` and sign in. The dev server forwards `/api` requests to the API on `http://localhost:5171` (see `frontend/proxy.conf.json`).
+
+An administrator finds **Roles** in the side menu (behind the menu button on a phone). A role has a code of at most 10 characters, unique ignoring letter case, and a description of at most 100 characters. The `ADMIN` role cannot be deleted or have its code changed, and a role that a user holds cannot be deleted.
 
 Run the unit tests (headless, no API needed) and make a production build (written to `frontend/dist/`):
 

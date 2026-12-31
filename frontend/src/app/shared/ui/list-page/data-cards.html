@@ -1,0 +1,54 @@
+<div class="sorting">
+  <span>Sort by:</span>
+  <button
+    class="sort-field"
+    matButton
+    type="button"
+    [attr.aria-label]="'Sort by: ' + sortLabel()"
+    [matMenuTriggerFor]="fields"
+  >
+    {{ sortLabel() }}
+  </button>
+  <button
+    matIconButton
+    type="button"
+    [attr.aria-label]="direction() === 'asc' ? 'Sort descending' : 'Sort ascending'"
+    (click)="reverse()"
+  >
+    <mat-icon [svgIcon]="direction() === 'asc' ? 'arrow-up' : 'arrow-down'" />
+  </button>
+  <mat-menu #fields="matMenu">
+    @for (column of columns(); track column.key) {
+      <button mat-menu-item type="button" (click)="sortBy(column.key)">{{ column.label }}</button>
+    }
+  </mat-menu>
+</div>
+
+<ul class="cards">
+  @for (row of rows(); track row.id) {
+    <li>
+      <mat-card>
+        <div class="values">
+          @for (column of columns(); track column.key) {
+            <span [class.heading]="$first">{{ column.value(row) }}</span>
+          }
+        </div>
+        <app-row-actions
+          [editLink]="editLink()(row)"
+          [name]="rowName()(row)"
+          [deletable]="canDelete()(row)"
+          (deleteChosen)="deleteChosen.emit(row)"
+        />
+      </mat-card>
+    </li>
+  }
+</ul>
+
+<mat-paginator
+  aria-label="Pages"
+  hidePageSize
+  [length]="totalCount()"
+  [pageIndex]="page() - 1"
+  [pageSize]="pageSize()"
+  (page)="changePage($event)"
+/>

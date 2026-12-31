@@ -1,6 +1,7 @@
 using ClubAccounting.Api.Tests.Infrastructure;
 using ClubAccounting.Domain.Entities;
 using ClubAccounting.Infrastructure.Persistence;
+using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 
 namespace ClubAccounting.Api.Tests.Persistence;
@@ -29,6 +30,64 @@ public class SchemaTests
 
         Assert.InRange(user.CreatedAt, DateTime.UtcNow.AddMinutes(-1), DateTime.UtcNow);
         Assert.Equal(user.CreatedAt, user.UpdatedAt);
+    }
+
+    [Fact]
+    public async Task A_role_code_differing_only_in_case_is_rejected()
+    {
+        using var factory = new ApiFactory();
+
+        await Assert.ThrowsAsync<DbUpdateException>(() => factory.QueryAsync(db =>
+        {
+            db.Roles.Add(new Role("admin", "Other"));
+
+            return db.SaveChangesAsync();
+        }));
+    }
+
+    [Fact]
+    public async Task A_duplicate_assignment_is_rejected()
+    {
+        using var factory = new ApiFactory();
+        var existing = await factory.QueryAsync(db => db.UserRoles.SingleAsync());
+
+        await Assert.ThrowsAsync<DbUpdateException>(() => factory.QueryAsync(db =>
+        {
+            db.UserRoles.Add(new UserRole(existing.UserId, existing.RoleId));
+
+            return db.SaveChangesAsync();
+        }));
+    }
+
+    [Fact]
+    public async Task Users_hold_several_roles_and_roles_several_users()
+    {
+        using var factory = new ApiFactory();
+
+        var assignments = await factory.QueryAsync(async db =>
+        {
+            var admin = await db.Users.SingleAsync();
+            var adminRole = await db.Roles.SingleAsync();
+            var user = new User("other", "hash");
+            var role = new Role("CHAIR", "Chair");
+            db.AddRange(user, role);
+            await db.SaveChangesAsync();
+            db.AddRange(new UserRole(admin.Id, role.Id), new UserRole(user.Id, adminRole.Id));
+            await db.SaveChangesAsync();
+
+            return await db.UserRoles.ToListAsync();
+        });
+
+        Assert.Contains(assignments.GroupBy(assignment => assignment.UserId), user => user.Count() == 2);
+        Assert.Contains(assignments.GroupBy(assignment => assignment.RoleId), role => role.Count() == 2);
+    }
+
+    [Fact]
+    public async Task The_database_refuses_to_delete_a_held_role()
+    {
+        using var factory = new ApiFactory();
+
+        await Assert.ThrowsAsync<SqliteException>(() => factory.QueryAsync(db => db.Roles.ExecuteDeleteAsync()));
     }
 
     [Fact]

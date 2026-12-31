@@ -1,0 +1,14 @@
+<nav class="menu" aria-label="Main">
+  @for (entry of entries(); track entry.path) {
+    <a
+      class="entry"
+      [routerLink]="entry.path"
+      routerLinkActive="active"
+      ariaCurrentWhenActive="page"
+      (click)="chosen.emit()"
+    >
+      <mat-icon [svgIcon]="entry.icon" aria-hidden="true" />
+      <span>{{ entry.label }}</span>
+    </a>
+  }
+</nav>

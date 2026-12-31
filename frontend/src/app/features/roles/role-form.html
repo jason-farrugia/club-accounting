@@ -1,0 +1,32 @@
+@if (notFound()) {
+  <div class="not-found">
+    <h1>{{ title }}</h1>
+    <p role="alert">The role was not found.</p>
+    <a matButton="outlined" routerLink="/roles">Back to roles</a>
+  </div>
+} @else {
+  <app-form-page
+    [title]="title"
+    [form]="form"
+    [saving]="saving()"
+    [saveDisabled]="loading"
+    [error]="error()"
+    (save)="save()"
+    (cancelled)="close()"
+  >
+    <mat-form-field subscriptSizing="dynamic" [class.locked]="codeLocked()">
+      <mat-label>Code</mat-label>
+      <input matInput [formControl]="form.controls.code" [readonly]="codeLocked()" />
+      @if (codeLocked()) {
+        <mat-hint>The code of the ADMIN role cannot be changed.</mat-hint>
+      }
+      <mat-error>{{ errorMessage(form.controls.code, 'Code') }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field subscriptSizing="dynamic">
+      <mat-label>Description</mat-label>
+      <input matInput [formControl]="form.controls.description" />
+      <mat-error>{{ errorMessage(form.controls.description, 'Description') }}</mat-error>
+    </mat-form-field>
+  </app-form-page>
+}

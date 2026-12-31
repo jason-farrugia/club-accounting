@@ -15,6 +15,11 @@ public class UserRepository(ClubAccountingDbContext dbContext) : IUserRepository
             cancellationToken);
     }
 
+    public Task<User?> FindByIdAsync(long id, CancellationToken cancellationToken)
+    {
+        return dbContext.Users.SingleOrDefaultAsync(user => user.Id == id, cancellationToken);
+    }
+
     public async Task AddAsync(User user, CancellationToken cancellationToken)
     {
         dbContext.Users.Add(user);

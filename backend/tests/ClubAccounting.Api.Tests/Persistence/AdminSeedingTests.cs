@@ -74,6 +74,89 @@ public sealed class AdminSeedingTests : IDisposable
         Assert.Equal(HttpStatusCode.OK, await LoginStatusAsync(restarted, "first-password"));
     }
 
+    [Fact]
+    public async Task An_empty_database_gets_one_role_held_by_the_admin()
+    {
+        using var factory = Start("Development");
+
+        await AssertAdminHoldsTheOnlyRoleAsync(factory);
+    }
+
+    [Fact]
+    public async Task Without_an_admin_password_the_role_is_still_created()
+    {
+        using var factory = Start("Production");
+
+        Assert.Equal("Administrator", (await factory.QueryAsync(db => db.Roles.SingleAsync())).Description);
+        Assert.False(await factory.QueryAsync(db => db.Users.AnyAsync()));
+        Assert.False(await factory.QueryAsync(db => db.UserRoles.AnyAsync()));
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("another-password")]
+    public async Task An_existing_admin_gets_the_role_and_keeps_the_password(string configuredPassword)
+    {
+        string originalHash;
+        using (var first = Start("Production", "first-password"))
+        {
+            originalHash = (await SingleUserAsync(first)).PasswordHash;
+
+            // As a database from before roles existed, after its migration.
+            await first.QueryAsync(async db =>
+            {
+                await db.UserRoles.ExecuteDeleteAsync();
+                return await db.Roles.ExecuteDeleteAsync();
+            });
+        }
+
+        using var restarted = Start("Production", configuredPassword);
+
+        await AssertAdminHoldsTheOnlyRoleAsync(restarted);
+        Assert.Equal(originalHash, (await SingleUserAsync(restarted)).PasswordHash);
+        Assert.Equal(HttpStatusCode.OK, await LoginStatusAsync(restarted, "first-password"));
+    }
+
+    [Fact]
+    public async Task A_restart_adds_nothing_and_keeps_an_edited_description()
+    {
+        using (var first = Start("Development"))
+        {
+            await first.QueryAsync(async db =>
+            {
+                (await db.Roles.SingleAsync()).SetDescription("Edited");
+                return await db.SaveChangesAsync();
+            });
+        }
+
+        using var restarted = Start("Development");
+
+        await AssertAdminHoldsTheOnlyRoleAsync(restarted);
+        Assert.Equal("Edited", (await restarted.QueryAsync(db => db.Roles.SingleAsync())).Description);
+    }
+
+    [Fact]
+    public async Task Another_instance_seeding_at_the_same_time_does_not_fail_startup()
+    {
+        var competitor = new CompetingSeederInterceptor(_database);
+
+        using var factory = new ApiFactory(connection: _database, interceptor: competitor);
+        factory.CreateClient().Dispose();
+
+        Assert.Equal(2, competitor.Inserted);
+        await AssertAdminHoldsTheOnlyRoleAsync(factory);
+    }
+
+    private static async Task AssertAdminHoldsTheOnlyRoleAsync(ApiFactory factory)
+    {
+        var user = await SingleUserAsync(factory);
+        var role = await factory.QueryAsync(db => db.Roles.SingleAsync());
+        var assignment = await factory.QueryAsync(db => db.UserRoles.SingleAsync());
+
+        Assert.Equal("ADMIN", role.Code);
+        Assert.Equal((user.Id, role.Id), (assignment.UserId, assignment.RoleId));
+    }
+
     private static Task<User> SingleUserAsync(ApiFactory factory)
     {
         return factory.QueryAsync(db => db.Users.SingleAsync());

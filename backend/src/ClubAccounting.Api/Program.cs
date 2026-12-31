@@ -1,4 +1,5 @@
 using ClubAccounting.Api.Authentication;
+using ClubAccounting.Api.Roles;
 using ClubAccounting.Application;
 using ClubAccounting.Infrastructure;
 
@@ -13,5 +14,7 @@ var app = builder.Build();
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapLogin();
+app.MapCurrentUser();
+app.MapRoles();
 
 app.Run();

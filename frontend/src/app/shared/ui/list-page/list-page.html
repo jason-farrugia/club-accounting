@@ -1,0 +1,58 @@
+<div class="header">
+  <h1>{{ title() }}</h1>
+  <a matButton="filled" [routerLink]="newLink()">{{ newLabel() }}</a>
+</div>
+
+<mat-form-field class="search" subscriptSizing="dynamic">
+  <mat-icon matPrefix svgIcon="search" aria-hidden="true" />
+  <input
+    matInput
+    type="text"
+    autocomplete="off"
+    [formControl]="searchControl"
+    [placeholder]="searchLabel()"
+    [attr.aria-label]="searchLabel()"
+  />
+</mat-form-field>
+
+<ng-content />
+
+@if (failed()) {
+  <p class="message" role="alert">The list could not be loaded.</p>
+} @else if (result(); as result) {
+  @if (!result.totalCount) {
+    <p class="message" role="status">Nothing found.</p>
+  } @else if (isPhone()) {
+    <app-data-cards
+      [columns]="columns()"
+      [rows]="result.items"
+      [totalCount]="result.totalCount"
+      [page]="page()"
+      [pageSize]="pageSize()"
+      [sort]="sort()"
+      [direction]="direction()"
+      [editLink]="editLink()"
+      [canDelete]="canDelete()"
+      [rowName]="rowName()"
+      (sortChange)="changeSort($event)"
+      (pageChange)="changePage($event)"
+      (deleteChosen)="deleteChosen.emit($event)"
+    />
+  } @else {
+    <app-data-table
+      [columns]="columns()"
+      [rows]="result.items"
+      [totalCount]="result.totalCount"
+      [page]="page()"
+      [pageSize]="pageSize()"
+      [sort]="sort()"
+      [direction]="direction()"
+      [editLink]="editLink()"
+      [canDelete]="canDelete()"
+      [rowName]="rowName()"
+      (sortChange)="changeSort($event)"
+      (pageChange)="changePage($event)"
+      (deleteChosen)="deleteChosen.emit($event)"
+    />
+  }
+}
