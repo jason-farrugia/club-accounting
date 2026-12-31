@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:8e8b4bf8d4cbb0b81637152626e49dac37c2c4f653c01ffc503afa910fc36099",
+  "pageVersion": "sha256:ca66a4ea1eb3215ac53e49a38513866130b2eb63f56ce02abebded5ce0afc66b",
   "claims": [
     {
       "id": "claim_a2c080cd0f8e4ab9af725548a4df7651",
@@ -105,10 +105,20 @@
           "version": "repo-file-v1:sha256:01b5689735d78b72fc67159e330a0e4c24bfcf748b53756ee81b5cf9b8ddd3aa"
         }
       ]
+    },
+    {
+      "id": "claim_9156b98d63b84340a7396012d482ec48",
+      "statement": "The API's committed appsettings.json defaults ConnectionStrings:ClubAccounting to database ClubAccounting on localhost with integrated security and no credentials.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.Api/appsettings.json#L2-L4",
+          "version": "repo-lines-v1:sha256:f1d80733a3ecd7d1c08e98b534647baae7ddfd74e85c4c4bc3db4ab78acf8394:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzU4MzQ3YmE1OTlmNWNlOWE3YzEzM2NlZmJmNjQ2YjMyYmVlODBlYTEyMTRlMDNhYzFkZWQyNTdhODMyYzY1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjEsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTZmYjA4ZmRhMWFjYjk1N2I2MTE2YmQzNzgxMWExZmU0MWEwMTYxMWMwNjMxZWRiZjc4NmQ2ODg5YTI3YTU1YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTMxN2I0MmRlN2ZhNWE1YzhmMzM4NWFmN2M1YTE1YmM4NTAwZTcyZWIxZjI2ZWM3NjRiYjA5ODZiNzQwZDM1NiJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-31T10:26:33.099Z"
+    "at": "2026-12-31T14:34:16.193Z"
   }
 }

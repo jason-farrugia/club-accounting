@@ -1,16 +1,18 @@
 ---
 type: architecture
 title: Web application
-description: The Angular app in frontend/, covering its structure, routes, login and dashboard screens, session lifecycle, route guards, HTTP interceptor and dev proxy.
-tags: [frontend, angular, authentication, session]
+description: The Angular app in frontend/, covering its structure, routes, app-wide look, login and dashboard screens, session lifecycle, route guards, HTTP interceptor and dev proxy.
+tags: [frontend, angular, authentication, session, theme]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-31T09:59:17.661Z
+    at: 2026-12-31T14:34:16.193Z
 sources:
   - id: openwiki-source-1e411e52b7ca756071fbabb5
     resource: repo://frontend/angular.json
   - id: openwiki-source-5ac0c581a74a8f4d9a1c63a2
     resource: repo://frontend/proxy.conf.json
+  - id: openwiki-source-f7308eb6eebd1383721ff064
+    resource: repo://frontend/src/app/app.config.ts
   - id: openwiki-source-25ce0a71b5694e3176f5061c
     resource: repo://frontend/src/app/app.routes.ts
   - id: openwiki-source-d40d2b94800ad8ce30f758cc
@@ -23,7 +25,11 @@ sources:
     resource: repo://frontend/src/app/features/login/login.html
   - id: openwiki-source-cc9569c8cb9fddc0d5682ea4
     resource: repo://frontend/src/app/features/login/login.ts
-generated: { by: "copilot", at: "2026-12-31T09:59:17.661Z" }
+  - id: openwiki-source-e0d2528ecae0acfe091d723d
+    resource: repo://frontend/src/material-theme.scss
+  - id: openwiki-source-3ff4abdbd6522e4a1a90b684
+    resource: repo://frontend/src/styles.css
+generated: { by: "copilot", at: "2026-12-31T14:34:16.193Z" }
 ---
 
 # Web application
@@ -56,7 +62,21 @@ A field that is empty or only whitespace shows its required message and no reque
 
 ## Dashboard
 
-A toolbar with the application name and `Sign out`, then `Hello, <username>`. The name is the one typed at sign-in, not one returned by the API. Sign out clears the session and navigates to `/login` without calling the API.
+A white top bar with a bottom border, holding the application name and `Sign out`, then `Hello, <username>`. The name is the one typed at sign-in, not one returned by the API. Sign out clears the session and navigates to `/login` without calling the API.
+
+## Look and theme
+
+The application is light only, with no dark mode or theme switch, and uses Angular Material. The look is defined app-wide so screens do not restate values:
+
+| Place | What it defines |
+| --- | --- |
+| `src/material-theme.scss` | `mat.theme()` with a blue base palette, then system token overrides for the colours (indigo `#4f46e5` primary) and weight-600 headline tokens; button, field, card and dialog overrides for 10px (buttons, fields) and 16px (cards, dialogs) corners |
+| `src/material-theme.scss` variables | `--app-card-shadow`, and `--app-menu-background`, `-text`, `-active-background`, `-active-text` for a dark side menu |
+| `src/styles.css` | `h1` headings and the bottom border of every `mat-toolbar` |
+| `src/app/app.config.ts` | Cards and form fields are outlined by default |
+| `src/index.html` | Loads Roboto including weight 600 |
+
+The card border, corners and shadow are set on the outlined card, and the field corners on the outlined field, so a screen that picks another appearance loses them. The `--app-menu-*` variables are not used yet, as there is no side menu. In screen CSS, use `--mat-sys-*` and `--app-*` variables rather than literal colours or corner sizes. The `web-look` spec in `openspec/specs/` states the required appearance.
 
 ## Session lifecycle
 
@@ -72,4 +92,4 @@ Always call the API with relative `/api/...` URLs; an absolute URL gets no token
 
 ## Extending
 
-Add a screen under `src/app/features/`, add a route with `sessionGuard` before the wildcard route, and keep HTTP calls in a separate API service as `AuthenticationApi` does. See [testing](testing.md) for how to run tests and lint.
+Add a screen under `src/app/features/` (it gets the [look](#look-and-theme) without extra styling), add a route with `sessionGuard` before the wildcard route, and keep HTTP calls in a separate API service as `AuthenticationApi` does. See [testing](testing.md) for how to run tests and lint.

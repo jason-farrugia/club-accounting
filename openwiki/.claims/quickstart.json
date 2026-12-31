@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:a404931c19c45cc62a928c6823666fa25de8dcc36cc3e4ef017bd736e11e231f",
+  "pageVersion": "sha256:ea3bb3639164de6f84a4743b914b582dc8686d952bd3881e7a2c1009baa27263",
   "claims": [
     {
       "id": "claim_2cd222d363374109997f7ab4011cf810",
@@ -8,7 +8,7 @@
       "evidence": [
         {
           "resource": "repo://Readme.md",
-          "version": "repo-file-v1:sha256:2a3647899a15218719f5d45fc974293a7c29636e8963a5e9640b9c8feafb0ec3"
+          "version": "repo-file-v1:sha256:237ed4341175554cc8e2a62f41698a0f20a2d2c991084e02defc6b260b964638"
         },
         {
           "resource": "repo://backend/ClubAccounting.slnx",
@@ -36,7 +36,7 @@
       "evidence": [
         {
           "resource": "repo://Readme.md",
-          "version": "repo-file-v1:sha256:2a3647899a15218719f5d45fc974293a7c29636e8963a5e9640b9c8feafb0ec3"
+          "version": "repo-file-v1:sha256:237ed4341175554cc8e2a62f41698a0f20a2d2c991084e02defc6b260b964638"
         },
         {
           "resource": "repo://backend/src/ClubAccounting.DbInstaller/appsettings.json",
@@ -50,13 +50,13 @@
       "evidence": [
         {
           "resource": "repo://Readme.md",
-          "version": "repo-file-v1:sha256:2a3647899a15218719f5d45fc974293a7c29636e8963a5e9640b9c8feafb0ec3"
+          "version": "repo-file-v1:sha256:237ed4341175554cc8e2a62f41698a0f20a2d2c991084e02defc6b260b964638"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-31T10:26:33.099Z"
+    "at": "2026-12-31T14:34:16.193Z"
   }
 }
