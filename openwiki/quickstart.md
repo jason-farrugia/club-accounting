@@ -5,7 +5,7 @@ description: Entry point to the Club Accounting repository, covering what exists
 tags: [quickstart, overview]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-31T14:34:16.193Z
+    at: 2026-12-31T15:42:17.640Z
 sources:
   - id: openwiki-source-f74a41dac35965d52eba820d
     resource: repo://backend/ClubAccounting.slnx
@@ -17,12 +17,12 @@ sources:
     resource: repo://backend/src/ClubAccounting.DbInstaller/appsettings.json
   - id: openwiki-source-75bb66ad241bd23ef980bbba
     resource: repo://Readme.md
-generated: { by: "copilot", at: "2026-12-31T14:34:16.193Z" }
+generated: { by: "copilot", at: "2026-12-31T15:42:17.640Z" }
 ---
 
 # Quickstart
 
-Club Accounting is intended to track members, fees, income, expenses and reports for clubs. Today it has a back-end API in `backend/`, offering login with a seeded admin account, a console [database installer](persistence.md#database-installer), and an Angular web application in `frontend/` that signs that admin in and shows a greeting. The accounting features are not built.
+Club Accounting is intended to track members, fees, income, expenses and reports for clubs. Today it has a back-end API in `backend/`, offering login with a seeded admin account, a console [database installer](persistence.md#database-installer), and an Angular web application in `frontend/` that signs that admin in, shows a greeting and lets an administrator maintain [roles](web-app.md#role-screens). Role endpoints are for users with the `ADMIN` role. The accounting features, user maintenance and assigning roles to users are not built.
 
 ## Back end
 
@@ -36,11 +36,11 @@ Running the API also needs SQL Server and a migrated database; its connection st
 
     dotnet run --project src/ClubAccounting.DbInstaller
 
-By default it targets `localhost` with Windows authentication; with Docker, Linux or LocalDB, override the connection string first ([details](persistence.md#database-installer)). `Readme.md` has the exact commands. Then:
+Run it again before starting a new API version on an existing database: the API fails to start without the role tables. By default it targets `localhost` with Windows authentication; with Docker, Linux or LocalDB, override the connection string first ([details](persistence.md#database-installer)). `Readme.md` has the exact commands. Then:
 
     dotnet run --project src/ClubAccounting.Api
 
-In Development it listens on `http://localhost:5171` and seeds `admin` / `pass`.
+In Development it listens on `http://localhost:5171` and seeds `admin` / `pass` with the `ADMIN` role.
 
 ## Web application
 
@@ -55,10 +55,10 @@ You need Node.js `^22.22.3 || ^24.15.0 || >=26.0.0` with npm. From `frontend/`:
 
 ## Where to read next
 
-- [Web application](web-app.md): screens, session handling, adding a screen.
+- [Web application](web-app.md): screens, layout, session handling, adding a screen.
 - [Back-end architecture](architecture.md): projects, dependency rules, adding a feature.
-- [Login and access tokens](authentication.md): the login contract and endpoint protection.
-- [Persistence and admin seeding](persistence.md): schema, migrations, admin account.
+- [Login, access tokens and the ADMIN policy](authentication.md): the login contract and endpoint protection.
+- [Persistence, roles and admin seeding](persistence.md): schema, migrations, seeded role and account.
 - [Testing](testing.md): test host and gaps.
 
 Specifications of current behaviour are in `openspec/specs/`.

@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:ea3bb3639164de6f84a4743b914b582dc8686d952bd3881e7a2c1009baa27263",
+  "pageVersion": "sha256:e678cda8d04f1cce381e576cb8f0e06d30425563c45c537cb5afb2f8d7d817db",
   "claims": [
     {
       "id": "claim_2cd222d363374109997f7ab4011cf810",
-      "statement": "The repository holds a back end in backend/ (the API and a database installer), which requires .NET SDK 11.0.101 or later, and an Angular web application in frontend/ that signs in and shows a greeting.",
+      "statement": "The repository holds a back end in backend/ (the API and a database installer), which requires .NET SDK 11.0.101 or later, and an Angular web application in frontend/ that signs in, shows a greeting and lets an administrator maintain roles.",
       "evidence": [
         {
           "resource": "repo://Readme.md",
-          "version": "repo-file-v1:sha256:237ed4341175554cc8e2a62f41698a0f20a2d2c991084e02defc6b260b964638"
+          "version": "repo-file-v1:sha256:e61cfddca73692530cb831fca1360a66e7c786f89dbfa926dccdd9b3a421dd8c"
         },
         {
           "resource": "repo://backend/ClubAccounting.slnx",
@@ -36,7 +36,7 @@
       "evidence": [
         {
           "resource": "repo://Readme.md",
-          "version": "repo-file-v1:sha256:237ed4341175554cc8e2a62f41698a0f20a2d2c991084e02defc6b260b964638"
+          "version": "repo-file-v1:sha256:e61cfddca73692530cb831fca1360a66e7c786f89dbfa926dccdd9b3a421dd8c"
         },
         {
           "resource": "repo://backend/src/ClubAccounting.DbInstaller/appsettings.json",
@@ -50,13 +50,13 @@
       "evidence": [
         {
           "resource": "repo://Readme.md",
-          "version": "repo-file-v1:sha256:237ed4341175554cc8e2a62f41698a0f20a2d2c991084e02defc6b260b964638"
+          "version": "repo-file-v1:sha256:e61cfddca73692530cb831fca1360a66e7c786f89dbfa926dccdd9b3a421dd8c"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-31T14:34:16.193Z"
+    "at": "2026-12-31T15:42:17.640Z"
   }
 }

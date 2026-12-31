@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:fb7201c174c640cb6f5bb442a05fb84043e9667490f2c93c3bea914f1df1c678",
+  "pageVersion": "sha256:de67aced2a2e90701d4b3d5af37875036f37f2e1e21b7efd9e4599fc9d809143",
   "claims": [
     {
       "id": "claim_cf30bb60ff984106aa7d175a37f7ecbc",
@@ -8,7 +8,7 @@
       "evidence": [
         {
           "resource": "repo://backend/tests/ClubAccounting.Api.Tests/Infrastructure/ApiFactory.cs",
-          "version": "repo-file-v1:sha256:a5f5e276d63f147a9e02ae6cd3bdc7b93444fb4c4650198fa14eb9b3245e7cd5"
+          "version": "repo-file-v1:sha256:c47e0c1e01ee253b2bfb0a8da66e2612b6281cc504afa0769d51a3d779ac3992"
         }
       ]
     },
@@ -28,7 +28,7 @@
       "evidence": [
         {
           "resource": "repo://backend/tests/ClubAccounting.Api.Tests/Persistence/SchemaTests.cs",
-          "version": "repo-file-v1:sha256:15a0688b36c6d25aed93a51d513b202c925732d88c69e3cfea50481c8755be4d"
+          "version": "repo-file-v1:sha256:6221b217f5606d0a0eb678fe2704abdace9aed5ffa9a3bd50374f0b3e9ad1323"
         }
       ]
     },
@@ -62,7 +62,7 @@
       "evidence": [
         {
           "resource": "repo://frontend/src/app/app.routes.spec.ts",
-          "version": "repo-file-v1:sha256:f4dab3f5ae8aaa404a97e6f0dc1762493844778c5c72deb5ad332c39e985baef"
+          "version": "repo-file-v1:sha256:0ece0b78d27e703aa95f3b1ff1181ebd20952e2cbe90151cbab584abf9ce8764"
         },
         {
           "resource": "repo://frontend/src/testing/session.ts",
@@ -79,10 +79,30 @@
           "version": "repo-file-v1:sha256:587e81fffc569bf41767135dab423b7b7c5b7f449f5871ff421685fc3557972c"
         }
       ]
+    },
+    {
+      "id": "claim_d116efaf02cd4fafb05a9eedcd913c1c",
+      "statement": "CompetingSeederInterceptor inserts the ADMIN role and the assignment just before the seeder saves them, acting as a second instance.",
+      "evidence": [
+        {
+          "resource": "repo://backend/tests/ClubAccounting.Api.Tests/Infrastructure/CompetingSeederInterceptor.cs",
+          "version": "repo-file-v1:sha256:9c7c936eeaebbb609975f2cbf42bd9633af8572ef8c98b5c0d7c093c42da2807"
+        }
+      ]
+    },
+    {
+      "id": "claim_1d8d851f5f7b4f4c8844817089e07916",
+      "statement": "FakeBreakpointObserver stands in for the screen width in web tests.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/testing/fake-breakpoint-observer.ts",
+          "version": "repo-file-v1:sha256:076314179fc8773be57fc6fa2057af635186a4111601f7f4e97474eaf3202241"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-31T14:34:16.193Z"
+    "at": "2026-12-31T15:42:17.640Z"
   }
 }

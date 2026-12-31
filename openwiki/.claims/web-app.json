@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:933498f93fe2cf69aa1349847dcb8ceda82b740ce3887b8dd528ca9b13f18569",
+  "pageVersion": "sha256:77fec10bd104165beaba003e1cb42b11d59d50d44e0af1577827c1ec4ccd377a",
   "claims": [
     {
       "id": "claim_09146233492c4b0e904000835e1db670",
-      "statement": "/login is protected by guestGuard, /dashboard by sessionGuard, and the empty and unknown paths redirect to /dashboard; both screens are lazily loaded.",
+      "statement": "/login uses guestGuard; /dashboard and /roles are lazy children of a layout route protected by sessionGuard, /roles also by adminGuard; empty and unknown paths redirect to /dashboard.",
       "evidence": [
         {
           "resource": "repo://frontend/src/app/app.routes.ts",
-          "version": "repo-file-v1:sha256:f96c98a16b29e3f48047f883fcbe0da2422be93fbad8b4fca08bbfe31aab2e97"
+          "version": "repo-file-v1:sha256:327ef914980b22d3cb1fc917ad198bb7e5561a50fdcd425ba1b2076c149fa142"
         }
       ]
     },
@@ -48,15 +48,19 @@
     },
     {
       "id": "claim_76dfdb66ed1841b9b508e7d728a8d6d5",
-      "statement": "The dashboard greets the username held in the session and offers Sign out, which clears the session and goes to /login without an API call.",
+      "statement": "The dashboard greets the username held in the session; Sign out, in the signed-in layout, clears the session and goes to /login without an API call.",
       "evidence": [
         {
-          "resource": "repo://frontend/src/app/core/auth/authentication.ts#L49-L57",
-          "version": "repo-lines-v1:sha256:aa54fb08ca85a196ee14d7939c9b4719a5b566d231acfdcd373c9653ecee28f1:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDkxOTI2ZDI1MGExM2NmODNhNTg0ZjM4YzFkMTRhYzUwMWFhNDgxNjJjMGVkNmI2YTgwYzViMzU2NjA4YjI1OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmE5ZWMwZDgxMmJmYThjMjJjZDVmMGRhODcxZGE2MDE4MjQxMzI2OTMwYmU5MWJmMmExZTQyN2FkNjZmZDgzOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWY0YmNmZmM0OTc0NjYwZmZkYmIxZDg3MDMzMDQxMjE3NGQ4NmIxNDcwMmU3YmQzYmVkMzJkNzk3MzZjNDFkMSJ9"
+          "resource": "repo://frontend/src/app/core/auth/authentication.ts",
+          "version": "repo-file-v1:sha256:21596be9142660c00fdf3aa47a434b20525cbcf2b49f5f4442f9e15a41dcf376"
+        },
+        {
+          "resource": "repo://frontend/src/app/core/layout/signed-in-layout.ts",
+          "version": "repo-file-v1:sha256:8f1b7cfc88d1b880127cb9dba3770b04d0a9489dc0be5daec052550d87895d83"
         },
         {
           "resource": "repo://frontend/src/app/features/dashboard/dashboard.ts",
-          "version": "repo-file-v1:sha256:0b5f53d44103166adf12da68ff7680881c656b6cf591731240d47b881e6e6ec0"
+          "version": "repo-file-v1:sha256:766e9a946b7d9bdc1b3262be7e32493b0f3ce3f321e537d6fdffefc37d0fa7bb"
         }
       ]
     },
@@ -110,7 +114,7 @@
       "evidence": [
         {
           "resource": "repo://frontend/src/app/app.config.ts",
-          "version": "repo-file-v1:sha256:8121833e9c7a35c1dbd23faf53302b64ceb01ec75c2ffcbb838405273c7eb3a6"
+          "version": "repo-file-v1:sha256:b9642c89c24b4565cc36da40ce9ae37194f07598a83407daa7d8c1d600d1f172"
         }
       ]
     },
@@ -123,10 +127,82 @@
           "version": "repo-file-v1:sha256:b18e5f78f0b0fe158b7ca3173b34b7cc32d224ec2b3baf7b6f77903590bcc916"
         }
       ]
+    },
+    {
+      "id": "claim_7fbf0d6fdc7a49c18e0f823da184e78f",
+      "statement": "CurrentUser asks /api/auth/me once per access token and treats a load failure as not administrator without caching it.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/app/core/auth/current-user.ts",
+          "version": "repo-file-v1:sha256:e78655f1097207e4e08913b0babb389dd82289aa50d67af0b9b2e15b4a516953"
+        }
+      ]
+    },
+    {
+      "id": "claim_438b6ebdef314cbcae028604eb82a6ed",
+      "statement": "The side menu shows Dashboard to everyone and Roles only to administrators.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/app/core/layout/side-menu.ts",
+          "version": "repo-file-v1:sha256:871c3c88c93cf43456bccce3017264f8fbbe2c9b15fabf6bc5f45244ca073915"
+        }
+      ]
+    },
+    {
+      "id": "claim_65db3fedbc324aa49aca702c4eda2fb3",
+      "statement": "Phone layouts apply below 600px: the menu opens from a top-bar button and lists show as cards.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/app/core/layout/signed-in-layout.html",
+          "version": "repo-file-v1:sha256:6b34b2b7c0293a70644c567fec5ef29950059afde5a8013af469c1cacf85a082"
+        },
+        {
+          "resource": "repo://frontend/src/app/shared/ui/list-page/list-page.html",
+          "version": "repo-file-v1:sha256:efd26975316e3fd5cda9428a61c8e67f8ce2b15b124daae0f478017142dd9688"
+        },
+        {
+          "resource": "repo://frontend/src/app/shared/ui/phone.ts",
+          "version": "repo-file-v1:sha256:79da2e788887e243b3f5854be9a8bc1d5f088a621969acc7ce868571e9ff5b0a"
+        }
+      ]
+    },
+    {
+      "id": "claim_26d915680ee942ad91f8d4a6ff73f71d",
+      "statement": "ListPage searches, sorts and pages through a load function, debounces search by 300 ms, drops earlier answers and offers page sizes 10, 25 and 50.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/app/shared/ui/list-page/list-page.ts",
+          "version": "repo-file-v1:sha256:418f1c683028c770f59c7adcbd40f0a9400d12dc2d14528266709084f3a024e5"
+        },
+        {
+          "resource": "repo://frontend/src/app/shared/ui/list-page/list-types.ts",
+          "version": "repo-file-v1:sha256:9285fb5f5883a286cdff82a70770527845166ce1c0a5ad55e7150d558851761f"
+        }
+      ]
+    },
+    {
+      "id": "claim_1d275cfae337430d88b22541617c404e",
+      "statement": "applyServerErrors places 400 messages and 409 messages with a field on form controls, returning other conflict titles for the form.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/app/shared/ui/form-page/server-errors.ts",
+          "version": "repo-file-v1:sha256:cc6acedb7c0703b9f89a5709e6dfcbdadc26f366b89fac937fd7d4673e84a547"
+        }
+      ]
+    },
+    {
+      "id": "claim_a30675af91514728a1de531cd72c3f58",
+      "statement": "The role form locks the code for ADMIN and sends the read version on update.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/app/features/roles/role-form.ts",
+          "version": "repo-file-v1:sha256:9ed0fa6d66962d3bedd7be21bac769f0bf864287485966801d1c40415ec6c99a"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-31T14:34:16.193Z"
+    "at": "2026-12-31T15:42:17.640Z"
   }
 }
