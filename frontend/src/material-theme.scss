@@ -5,18 +5,74 @@
 // custom components at https://material.angular.dev/guide/theming
 @use '@angular/material' as mat;
 
+// The application's look (colours, corners, card shadow) is defined here only.
+// Screens use these definitions and do not restate the values.
 html {
   height: 100%;
   @include mat.theme(
     (
       color: (
-        primary: mat.$azure-palette,
-        tertiary: mat.$blue-palette,
+        primary: mat.$blue-palette,
+        theme-type: light,
       ),
       typography: Roboto,
       density: 0,
     )
   );
+  @include mat.theme-overrides(
+    (
+      primary: #4f46e5,
+      on-primary: #ffffff,
+      primary-container: #e0e7ff,
+      on-primary-container: #1e1b4b,
+      background: #f3f4f9,
+      surface: #ffffff,
+      surface-container-low: #ffffff,
+      surface-container: #ffffff,
+      on-surface: #111827,
+      on-surface-variant: #4b5563,
+      outline: #6b7280,
+      outline-variant: #e3e5ee,
+      error: #ba1a1a,
+      // Semibold headings; size, line height and family are Material's own.
+      headline-small: 600 1.5rem #{'/'} 2rem Roboto,
+      headline-small-weight: 600,
+      headline-medium: 600 1.75rem #{'/'} 2.25rem Roboto,
+      headline-medium-weight: 600,
+    )
+  );
+
+  @include mat.button-overrides(
+    (
+      filled-container-shape: 10px,
+      outlined-container-shape: 10px,
+      protected-container-shape: 10px,
+      text-container-shape: 10px,
+      tonal-container-shape: 10px,
+    )
+  );
+  @include mat.form-field-overrides(
+    (
+      outlined-container-shape: 10px,
+    )
+  );
+  @include mat.card-overrides(
+    (
+      outlined-container-shape: 16px,
+      outlined-container-elevation: var(--app-card-shadow),
+    )
+  );
+  @include mat.dialog-overrides(
+    (
+      container-shape: 16px,
+    )
+  );
+
+  --app-card-shadow: 0 4px 16px rgba(17, 24, 39, 0.08);
+  --app-menu-background: #151b35;
+  --app-menu-text: #c3c8dc;
+  --app-menu-active-background: var(--mat-sys-primary);
+  --app-menu-active-text: var(--mat-sys-on-primary);
 }
 
 body {
@@ -28,7 +84,7 @@ body {
   // Set a default background, font and text colors for the application using
   // Angular Material's system-level CSS variables. Learn more about these
   // variables at https://material.angular.dev/guide/system-variables
-  background-color: var(--mat-sys-surface);
+  background-color: var(--mat-sys-background);
   color: var(--mat-sys-on-surface);
   font: var(--mat-sys-body-medium);
 
