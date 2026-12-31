@@ -11,12 +11,13 @@ A simple accounting tool for clubs and societies: track members, fees, income an
 
 ## Getting started
 
-Only the back-end API in `backend/` exists so far.
+The back-end API is in `backend/` and the web application (Angular) in `frontend/`. So far the web application signs the admin in and shows a greeting.
 
 ### Prerequisites
 
 - .NET SDK 11.0.x (11.0.101 or later)
 - SQL Server, to run the API (not needed to build or test)
+- Node.js `^22.22.3 || ^24.15.0 || >=26.0.0` with npm, for the web application
 
 ### Get the code
 
@@ -25,7 +26,7 @@ Only the back-end API in `backend/` exists so far.
     dotnet tool restore
     dotnet restore
 
-All commands below run in `backend/`.
+All commands below run in `backend/`, except those under [Web application](#web-application).
 
 ### Local SQL Server
 
@@ -90,6 +91,23 @@ Set the environment variables from the table above; user secrets are not loaded.
     dotnet test
 
 The tests use SQLite, so they need neither SQL Server nor Docker.
+
+### Web application
+
+These commands run in `frontend/`. Install the dependencies:
+
+    npm ci
+
+To use the application, start the API as described under [Run](#run), then in a second terminal:
+
+    npm start
+
+Open `http://localhost:4200` and sign in. The dev server forwards `/api` requests to the API on `http://localhost:5171` (see `frontend/proxy.conf.json`).
+
+Run the unit tests (headless, no API needed) and make a production build (written to `frontend/dist/`):
+
+    npm test -- --watch=false
+    npm run build
 
 ## Usage
 
