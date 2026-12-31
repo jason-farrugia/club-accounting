@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:28483ea81d171b3edd0c3100bea5081e54c175f96f99899f129ffcabf6b20dc9",
+  "pageVersion": "sha256:95e2ad390d1c24f0b6afe68db1e9cac3e81d59ed86c4988e2209268f1a8c76d7",
   "claims": [
     {
       "id": "claim_e714809898e74da2992d3933089f9fde",
@@ -48,7 +48,7 @@
       "evidence": [
         {
           "resource": "repo://backend/src/ClubAccounting.Api/Authentication/AuthenticationRegistration.cs",
-          "version": "repo-file-v1:sha256:4e77e43688cae0b1854c50a8bfb3db1ccabca6de784486a519c4df8674a40212"
+          "version": "repo-file-v1:sha256:2f74bb83ab6361f72442cd956b26b9de51213e9047ce3358670f09d54382e33b"
         },
         {
           "resource": "repo://backend/src/ClubAccounting.Api/Authentication/JwtBearerSetup.cs",
@@ -90,7 +90,7 @@
       "evidence": [
         {
           "resource": "repo://backend/src/ClubAccounting.Api/Authentication/AuthenticationRegistration.cs",
-          "version": "repo-file-v1:sha256:4e77e43688cae0b1854c50a8bfb3db1ccabca6de784486a519c4df8674a40212"
+          "version": "repo-file-v1:sha256:2f74bb83ab6361f72442cd956b26b9de51213e9047ce3358670f09d54382e33b"
         },
         {
           "resource": "repo://backend/src/ClubAccounting.Api/Authorization/AdministratorHandler.cs",
@@ -110,11 +110,11 @@
     },
     {
       "id": "claim_7d4850cd621e41f8a1d4f29abba77b19",
-      "statement": "On a 403 from an /api/ request other than login, the web app forgets the cached roles and navigates to /dashboard.",
+      "statement": "On a 403 from an /api/ request other than login, the web app forgets the cached roles, reloads them unless the request was the current-user one, and navigates to /dashboard.",
       "evidence": [
         {
           "resource": "repo://frontend/src/app/core/auth/forbidden-interceptor.ts",
-          "version": "repo-file-v1:sha256:a6f379cfcb6e6dbd317a1d0346fe6b3361627e56f170a14335fc86c568b57938"
+          "version": "repo-file-v1:sha256:2a996711b79de70039eda5ef51eca5320a78f45c0daf4d566818cf3db70b58f9"
         }
       ]
     },
@@ -141,10 +141,44 @@
           "version": "repo-file-v1:sha256:47a053ce2f091b04b2038830b6a5da6ad82f4005414c11b7a8da4311f81bc3f5"
         }
       ]
+    },
+    {
+      "id": "claim_f823940764dc4f2ca5911894dd261a4e",
+      "statement": "The AdministratorOrDepartmentAccountant policy succeeds only for a user who holds ADMIN or DEPTACC, read from the database on each request.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.Api/Authorization/AdministratorOrDepartmentAccountantHandler.cs",
+          "version": "repo-file-v1:sha256:968099ed48f66ba91d51f1bbb99a6f42215446d5cac200e6410e8bdc773a1f14"
+        }
+      ]
+    },
+    {
+      "id": "claim_34f04e2788854cd68cb03472fe441cd7",
+      "statement": "A department outside the caller's scope answers 404 when read.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.Api/Departments/DepartmentEndpoints.cs",
+          "version": "repo-file-v1:sha256:b1eca08905806c040362e6cd6cbebd62649a3b1cfa9304d533a6d2b51c5b8659"
+        },
+        {
+          "resource": "repo://backend/src/ClubAccounting.Application/Departments/GetDepartmentHandler.cs",
+          "version": "repo-file-v1:sha256:1772c6f3019f8cef9153e6ce49a88f233fe29e8f2559837138c4865a3de1d23b"
+        }
+      ]
+    },
+    {
+      "id": "claim_26af4ca4f6fb48198aef78aeffe14058",
+      "statement": "The department list is filtered to the caller's scope before search, counting and paging.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.Infrastructure/Persistence/Repositories/DepartmentRepository.cs",
+          "version": "repo-file-v1:sha256:50f69b5f735efad421ac3fb5218df675e83129f3b406f151409df279581af029"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-31T16:45:27.116Z"
+    "at": "2026-12-31T17:48:42.725Z"
   }
 }

@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:11835339a74e2914774f08b9409dbb4cbfb552968fd70f21a57f2ce77b7be336",
+  "pageVersion": "sha256:a1d77a69fcf0613c58c33c9f24224df4feae3f7fa566eec181e8b0c240744406",
   "claims": [
     {
       "id": "claim_09146233492c4b0e904000835e1db670",
-      "statement": "/login uses guestGuard; /dashboard, /roles and /users are lazy children of a layout route protected by sessionGuard, /roles and /users also by adminGuard; empty and unknown paths redirect to /dashboard.",
+      "statement": "/login uses guestGuard; /dashboard, /roles, /users and /departments are lazy children of a layout route protected by sessionGuard, /roles and /users also by adminGuard and /departments by departmentGuard; empty and unknown paths redirect to /dashboard.",
       "evidence": [
         {
           "resource": "repo://frontend/src/app/app.routes.ts",
-          "version": "repo-file-v1:sha256:40ed66532225d036d01628c3b7ee172b5ddcb6a9d5de9a39a6773963e3c9b8dc"
+          "version": "repo-file-v1:sha256:7638ed7b8fe59ea69cc330da4d0a6fc66edd25def2b16a94a21c3fbd15bca64c"
         }
       ]
     },
@@ -130,21 +130,21 @@
     },
     {
       "id": "claim_7fbf0d6fdc7a49c18e0f823da184e78f",
-      "statement": "CurrentUser asks /api/auth/me once per access token and treats a load failure as not administrator without caching it.",
+      "statement": "CurrentUser asks /api/auth/me once per access token, records whether the user holds ADMIN and DEPTACC, and treats a load failure as no access without caching it.",
       "evidence": [
         {
           "resource": "repo://frontend/src/app/core/auth/current-user.ts",
-          "version": "repo-file-v1:sha256:e16a2ba6297af19fe62562cc1b4cbcce721e408dc00522a5f08b906a172f1e06"
+          "version": "repo-file-v1:sha256:d3038bc1fa354fca14cd740eea92f9b150cca4eae61e28fd5ab74d76eac68c7a"
         }
       ]
     },
     {
       "id": "claim_438b6ebdef314cbcae028604eb82a6ed",
-      "statement": "The side menu shows Dashboard to everyone and Roles and Users only to administrators.",
+      "statement": "The side menu shows Dashboard to everyone, Roles and Users only to administrators, and Departments to administrators and Department Accountants.",
       "evidence": [
         {
           "resource": "repo://frontend/src/app/core/layout/side-menu.ts",
-          "version": "repo-file-v1:sha256:852155f9d2165215943911eea178331ea4b17556e44f21c34a23122a19e22225"
+          "version": "repo-file-v1:sha256:a67673d7ed65baef220e7185fb896e3824b952b7602840d94cdd8c8341b17b22"
         }
       ]
     },
@@ -158,7 +158,7 @@
         },
         {
           "resource": "repo://frontend/src/app/shared/ui/list-page/list-page.html",
-          "version": "repo-file-v1:sha256:08924059905ebb81cea6c75ead8b316b24a162b05975e4e9cedd9084daf2ad3c"
+          "version": "repo-file-v1:sha256:1911e3958bccaad2bb9a5af2f7cb7543685772f2234130454990ce8d52aec87a"
         },
         {
           "resource": "repo://frontend/src/app/shared/ui/phone.ts",
@@ -172,7 +172,7 @@
       "evidence": [
         {
           "resource": "repo://frontend/src/app/shared/ui/list-page/list-page.ts",
-          "version": "repo-file-v1:sha256:01c79a908db8829377c1e1886aad114e5eb41f0302f19ed921abe737565e629c"
+          "version": "repo-file-v1:sha256:45d0eb384d7422411391248a872d0eeecacac08069e7f35da548b6a9dbd4cf40"
         },
         {
           "resource": "repo://frontend/src/app/shared/ui/list-page/list-types.ts",
@@ -192,11 +192,15 @@
     },
     {
       "id": "claim_a30675af91514728a1de531cd72c3f58",
-      "statement": "The role form locks the code for ADMIN and sends the read version on update.",
+      "statement": "The role form locks the code for the system roles ADMIN and DEPTACC and sends the read version on update.",
       "evidence": [
         {
           "resource": "repo://frontend/src/app/features/roles/role-form.ts",
-          "version": "repo-file-v1:sha256:9ed0fa6d66962d3bedd7be21bac769f0bf864287485966801d1c40415ec6c99a"
+          "version": "repo-file-v1:sha256:d00969160580200b0ca3389b856ce8a7fdbd30cbf5733b58a8a62f6a7dc40823"
+        },
+        {
+          "resource": "repo://frontend/src/app/features/roles/role.ts",
+          "version": "repo-file-v1:sha256:2fb98980fc1436b6898aca7edf840856335204aa0cc0cf22b6aefac9958fe2d0"
         }
       ]
     },
@@ -226,7 +230,7 @@
       "evidence": [
         {
           "resource": "repo://frontend/src/app/features/users/user-form.ts",
-          "version": "repo-file-v1:sha256:4147a1a580379b4b6e122c62aaed9a6086a2f9e95b09542fa1c0deabc7db8a38"
+          "version": "repo-file-v1:sha256:f7d2db8df9cd3202f2581bf5f8da6c7c439270a1acc92a1efe0b06bfa1c8f079"
         }
       ]
     },
@@ -239,10 +243,48 @@
           "version": "repo-file-v1:sha256:ee40046a1f235bd02f081dc066ed2865fa4fa9c983b96f264911564db901a63e"
         }
       ]
+    },
+    {
+      "id": "claim_d496ac7390124f1e8258920c9ef9685e",
+      "statement": "The department list is read-only for users who are not administrators, which hides the New action and row actions.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/app/features/departments/department-list.ts",
+          "version": "repo-file-v1:sha256:ffbd68ddd1ae3be6f4d3d73bbe628ab41eb7f2a1391a80af1f8f003703cb3ad8"
+        },
+        {
+          "resource": "repo://frontend/src/app/shared/ui/list-page/list-page.html",
+          "version": "repo-file-v1:sha256:1911e3958bccaad2bb9a5af2f7cb7543685772f2234130454990ce8d52aec87a"
+        }
+      ]
+    },
+    {
+      "id": "claim_2cf0318902e14c1093c5c72995ef8cc7",
+      "statement": "The new and edit department routes require adminGuard.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/app/features/departments/departments.routes.ts",
+          "version": "repo-file-v1:sha256:8150a4919816dbd50354faec2d75553cd663af7827f1c451511de88fdd7c6506"
+        }
+      ]
+    },
+    {
+      "id": "claim_057c7d83cfc042d291c29e306523a85b",
+      "statement": "The user form shows the Departments chip select only while DEPTACC is chosen and then requires at least one department.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/app/features/users/user-form.html",
+          "version": "repo-file-v1:sha256:085fbf76864d4c7489308a1212cec7e120a65e3e356724c17ebcf900a6cbfd2c"
+        },
+        {
+          "resource": "repo://frontend/src/app/features/users/user-form.ts",
+          "version": "repo-file-v1:sha256:f7d2db8df9cd3202f2581bf5f8da6c7c439270a1acc92a1efe0b06bfa1c8f079"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-31T16:45:27.116Z"
+    "at": "2026-12-31T17:48:42.725Z"
   }
 }

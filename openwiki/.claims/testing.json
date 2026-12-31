@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:c23803e7eecaa125aa8f07ec73fab4dbaecb7e7a296d11d1ef5c45b61e273373",
+  "pageVersion": "sha256:e5f57e0e15ab0abccf0e50db6a477566d2241bf14970936a21fbd7f1f5e8f84c",
   "claims": [
     {
       "id": "claim_cf30bb60ff984106aa7d175a37f7ecbc",
@@ -28,7 +28,7 @@
       "evidence": [
         {
           "resource": "repo://backend/tests/ClubAccounting.Api.Tests/Persistence/SchemaTests.cs",
-          "version": "repo-file-v1:sha256:9267d3150278f9cb31c5916b7483ed8859fac9ea3b77ece7d13c1c4b211cca18"
+          "version": "repo-file-v1:sha256:2f4559b4d83e353d59a40ecf0f2aa16ebef1ca7df7237e847c24fd198f4f45f2"
         }
       ]
     },
@@ -62,7 +62,7 @@
       "evidence": [
         {
           "resource": "repo://frontend/src/app/app.routes.spec.ts",
-          "version": "repo-file-v1:sha256:bd459e8e5f5d55a9f0173289da6c6e0119b0b31b5c84fe90e84c13746cc0f44d"
+          "version": "repo-file-v1:sha256:948c37de11a506bb9afd4301737f61da0146cf6db58d3767df4226799dfb9065"
         },
         {
           "resource": "repo://frontend/src/testing/session.ts",
@@ -113,6 +113,6 @@
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-31T16:45:27.116Z"
+    "at": "2026-12-31T17:48:42.725Z"
   }
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:e44f253f374025c9b943ff28c5d8a9362b02a72a1cf8e75ff63f5e1f90bb3368",
+  "pageVersion": "sha256:bc43802fc6b825bebd979389410d87bb02b26625f46c3ba8bd14dcbf3928dae3",
   "claims": [
     {
       "id": "claim_8a9fe732713d4407bc068e323ef0301d",
@@ -12,7 +12,7 @@
         },
         {
           "resource": "repo://backend/src/ClubAccounting.Infrastructure/DependencyInjection.cs",
-          "version": "repo-file-v1:sha256:f6f53a654d086fe2af0e0e9a3e862dae451faf8faa55d8571ad8ff65d63d8b15"
+          "version": "repo-file-v1:sha256:d9ea709fe31c5b544a1f2d566215164e0e3f81b92ac293c57b00dd3460dbcf8a"
         }
       ]
     },
@@ -28,11 +28,11 @@
     },
     {
       "id": "claim_e7473b6f9aaa46769c37825322c0bd59",
-      "statement": "Program.cs composes the API with AddApplication, AddInfrastructure and AddApiAuthentication and maps the login, current user, role, user and user photo endpoints.",
+      "statement": "Program.cs composes the API with AddApplication, AddInfrastructure and AddApiAuthentication and maps the login, current user, role, department, user and user photo endpoints.",
       "evidence": [
         {
           "resource": "repo://backend/src/ClubAccounting.Api/Program.cs",
-          "version": "repo-file-v1:sha256:f8a332cc44c2589f560263a26211d96c3e8819cac6ef9eff24c9b3cb90a85163"
+          "version": "repo-file-v1:sha256:e4d4123c642f8ef1c1d2080ecd2e2e68de9a1cc90ed0711ac71b93a6bbd60024"
         }
       ]
     },
@@ -80,27 +80,31 @@
       "evidence": [
         {
           "resource": "repo://backend/src/ClubAccounting.Api/Roles/RoleEndpoints.cs",
-          "version": "repo-file-v1:sha256:53545ec27a3a4a41277d9869630b763096b185b499f1b694a04d88c1ff2dc1e6"
+          "version": "repo-file-v1:sha256:879a4cd42856ef70988a8947a18e6e0248af18b5d27c2b694627e0247aa8c881"
         }
       ]
     },
     {
       "id": "claim_b1a56ec2e6b145f594820718a8c31f2c",
-      "statement": "Role conflicts answer 409 with titles from RoleProblems, and the duplicate-code answer also carries field \"code\".",
+      "statement": "Role conflicts answer 409 with titles from RoleProblems (a protected role's title names its code), and the duplicate-code answer also carries field \"code\".",
       "evidence": [
         {
           "resource": "repo://backend/src/ClubAccounting.Api/Roles/RoleProblems.cs",
-          "version": "repo-file-v1:sha256:853d2eac811b885ef05178840499c1d1dba0400520d979456fc41f77f1e73741"
+          "version": "repo-file-v1:sha256:4a3f0517b988cd6dba3a948fe3a82716fbeba1aa980589cb578b23075f174f2a"
         }
       ]
     },
     {
       "id": "claim_6885dd8097954182b02ce6b9b048a5a8",
-      "statement": "An update is refused as stale when the sent version differs from the role's row version; changing the ADMIN role's code is refused.",
+      "statement": "A role update is refused as stale when the sent version differs from the role's row version; changing the code of a system role (ADMIN or DEPTACC) is refused.",
       "evidence": [
         {
           "resource": "repo://backend/src/ClubAccounting.Application/Roles/UpdateRoleHandler.cs",
-          "version": "repo-file-v1:sha256:095f75d31806357df368326bb16e2b30794160e036e759454b4a0505f46727d7"
+          "version": "repo-file-v1:sha256:e85fde92ff875255233148b0d396d45401f890ab293e81d35a60035a684d9b2a"
+        },
+        {
+          "resource": "repo://backend/src/ClubAccounting.Domain/Entities/Role.cs",
+          "version": "repo-file-v1:sha256:e258ba3e6eb55c0c9cb342baeb2553ac07d488e9d044d0bcc787ed135ac91741"
         }
       ]
     },
@@ -110,7 +114,7 @@
       "evidence": [
         {
           "resource": "repo://backend/src/ClubAccounting.Application/Roles/DeleteRoleHandler.cs",
-          "version": "repo-file-v1:sha256:ea3de236a941805645359baadea5c45d447ef7d767679dd985dc3ad575926b8f"
+          "version": "repo-file-v1:sha256:04cd8f0d2014def88af91aecbfce9e99895c0259610cb4018995271bb65ef20c"
         }
       ]
     },
@@ -130,7 +134,7 @@
       "evidence": [
         {
           "resource": "repo://backend/src/ClubAccounting.Api/Users/UserEndpoints.cs",
-          "version": "repo-file-v1:sha256:1876204ed35caf3f182d4d8439c8488c4a1f01f0983b2c6363b474870016d2c5"
+          "version": "repo-file-v1:sha256:915fc2d67e04f27e3f5d2d307242e131009c0032b81ad826b2ca458e658f5cc7"
         },
         {
           "resource": "repo://backend/src/ClubAccounting.Api/Users/UserPhotoEndpoints.cs",
@@ -154,11 +158,11 @@
       "evidence": [
         {
           "resource": "repo://backend/src/ClubAccounting.Application/Users/UpdateUserHandler.cs",
-          "version": "repo-file-v1:sha256:252d37f243b9193af9a7bb0829af2b1f70d14e30619da6c66ba1efd836d0fa46"
+          "version": "repo-file-v1:sha256:c62fc8300c67264aeb986f81697b74d56af775aa9e3fc59087997364f4679d98"
         },
         {
           "resource": "repo://backend/src/ClubAccounting.Application/Users/UserInput.cs",
-          "version": "repo-file-v1:sha256:cf8c835ec7ec2722f05c695cde6116e13e2ba3303903f1646c3246c7b3be4b54"
+          "version": "repo-file-v1:sha256:f9ff7a7cb662c2ce4d1bf8023526ae1a85a0d2321c751b0feaabfa6706a75b6f"
         }
       ]
     },
@@ -175,10 +179,50 @@
           "version": "repo-file-v1:sha256:1d5d9d71de5e0134a7d1f2c56ba12d42386a0129ac983a91a39be34d66710574"
         }
       ]
+    },
+    {
+      "id": "claim_19e6e240098d4e20a65bc8f509cacbeb",
+      "statement": "Reading departments requires the ADMIN or DEPTACC role, and creating, updating and deleting them also require the Administrator policy.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.Api/Departments/DepartmentEndpoints.cs",
+          "version": "repo-file-v1:sha256:b1eca08905806c040362e6cd6cbebd62649a3b1cfa9304d533a6d2b51c5b8659"
+        }
+      ]
+    },
+    {
+      "id": "claim_33c22427e4be4951a437ef54f843c423",
+      "statement": "DepartmentAccess gives ADMIN holders all departments, DEPTACC holders only their assigned ones and others none.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.Application/Departments/DepartmentAccess.cs",
+          "version": "repo-file-v1:sha256:84bb1c3de836ce4b3858d168b7bf40746f0a2a9632941f2bbfc9e25210693f2a"
+        }
+      ]
+    },
+    {
+      "id": "claim_67aa6855f12c4eaa9d99dccf211f9695",
+      "statement": "A department assigned to any user cannot be deleted.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.Application/Departments/DeleteDepartmentHandler.cs",
+          "version": "repo-file-v1:sha256:21d8389e56ddb863b6afbc1205d76410ef116fe1b9fdbd6a8942ac00a6e0f9bd"
+        }
+      ]
+    },
+    {
+      "id": "claim_9fba7e1695174ce6ba8de55a682e28db",
+      "statement": "A user with the DEPTACC role must have at least one existing department, and a user without it cannot be given any.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.Application/Users/UserDepartmentCheck.cs",
+          "version": "repo-file-v1:sha256:2496aead43a94103bec3d25a7de21e87d4e93c44eaebeb0573205b4b014c5e19"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-31T16:45:27.116Z"
+    "at": "2026-12-31T17:48:42.725Z"
   }
 }

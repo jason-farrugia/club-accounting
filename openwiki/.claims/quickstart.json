@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:92fb5d4d2c09dd2c69fe77ef557795beb391678659103a1b911d39118231f8d6",
+  "pageVersion": "sha256:861d6944f771630d5841e0dfa194782eb94f9ada4f4e10341b6f262ec6d93e0d",
   "claims": [
     {
       "id": "claim_2cd222d363374109997f7ab4011cf810",
@@ -56,17 +56,21 @@
     },
     {
       "id": "claim_3b12b3da803c4450b4abc916841ef3f4",
-      "statement": "The web application lets an administrator maintain roles and users.",
+      "statement": "The web application lets an administrator maintain roles, users and departments, and lets a Department Accountant open the department list.",
       "evidence": [
         {
           "resource": "repo://frontend/src/app/app.routes.ts",
-          "version": "repo-file-v1:sha256:40ed66532225d036d01628c3b7ee172b5ddcb6a9d5de9a39a6773963e3c9b8dc"
+          "version": "repo-file-v1:sha256:7638ed7b8fe59ea69cc330da4d0a6fc66edd25def2b16a94a21c3fbd15bca64c"
+        },
+        {
+          "resource": "repo://frontend/src/app/core/auth/department-guard.ts",
+          "version": "repo-file-v1:sha256:44916f577e55a1554ce0435a466fd4a28bd60f7f172671ad3050724e5ff752d2"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-31T16:45:27.116Z"
+    "at": "2026-12-31T17:48:42.725Z"
   }
 }

@@ -1,11 +1,11 @@
 ---
 type: feature
-title: Login, access tokens and the ADMIN policy
-description: How POST /api/auth/login and GET /api/auth/me work, how access tokens are validated, how inactive users are refused, the Administrator policy and when 401 or 403 is returned, and how the JWT signing key is configured.
-tags: [authentication, authorization, roles, jwt, api]
+title: Login, access tokens and role policies
+description: How POST /api/auth/login and GET /api/auth/me work, how access tokens are validated, how inactive users are refused, the Administrator and Department Accountant policies, department scoping, when 401 or 403 is returned, and how the JWT signing key is configured.
+tags: [authentication, authorization, roles, departments, jwt, api]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-31T16:45:27.116Z
+    at: 2026-12-31T17:48:42.725Z
 sources:
   - id: openwiki-source-c6d84c2a1458225d3e84ae3f
     resource: repo://backend/src/ClubAccounting.Api/Authentication/AuthenticationRegistration.cs
@@ -17,30 +17,38 @@ sources:
     resource: repo://backend/src/ClubAccounting.Api/Authentication/LoginEndpoint.cs
   - id: openwiki-source-3e9518673f2c6a1a0f772f23
     resource: repo://backend/src/ClubAccounting.Api/Authorization/AdministratorHandler.cs
+  - id: openwiki-source-37056702bd1f53207688707f
+    resource: repo://backend/src/ClubAccounting.Api/Authorization/AdministratorOrDepartmentAccountantHandler.cs
   - id: openwiki-source-f93ee791969a62bae4a33167
     resource: repo://backend/src/ClubAccounting.Api/Authorization/AdministratorOrSelfHandler.cs
+  - id: openwiki-source-735dd51a39683409300c9f18
+    resource: repo://backend/src/ClubAccounting.Api/Departments/DepartmentEndpoints.cs
   - id: openwiki-source-df80a1f0d7093e7599edabf3
     resource: repo://backend/src/ClubAccounting.Application/Authentication/IsUserActiveHandler.cs
   - id: openwiki-source-731d93f09c45a4197306beac
     resource: repo://backend/src/ClubAccounting.Application/Authentication/JwtSettings.cs
   - id: openwiki-source-0ec02eb03588574dab99402f
     resource: repo://backend/src/ClubAccounting.Application/Authentication/LoginHandler.cs
+  - id: openwiki-source-5f7314d59d4096bc482e7aa5
+    resource: repo://backend/src/ClubAccounting.Application/Departments/GetDepartmentHandler.cs
   - id: openwiki-source-8aaf7395b8f491e1a1c863d0
     resource: repo://backend/src/ClubAccounting.Infrastructure/Authentication/JwtSettingsSetup.cs
   - id: openwiki-source-cc3cb1091a62905aff307a55
     resource: repo://backend/src/ClubAccounting.Infrastructure/Authentication/JwtSettingsValidator.cs
   - id: openwiki-source-e9ae0e63ac9ded430bed8cc0
     resource: repo://backend/src/ClubAccounting.Infrastructure/Authentication/JwtTokenIssuer.cs
+  - id: openwiki-source-92c5bcdd048924f6dea791b8
+    resource: repo://backend/src/ClubAccounting.Infrastructure/Persistence/Repositories/DepartmentRepository.cs
   - id: openwiki-source-d40d2b94800ad8ce30f758cc
     resource: repo://frontend/src/app/core/auth/authentication.ts
   - id: openwiki-source-837826a5d44dd16ce2e2f9d2
     resource: repo://frontend/src/app/core/auth/bearer-interceptor.ts
   - id: openwiki-source-b885b73a7a64db1551907bec
     resource: repo://frontend/src/app/core/auth/forbidden-interceptor.ts
-generated: { by: "copilot", at: "2026-12-31T16:45:27.116Z" }
+generated: { by: "copilot", at: "2026-12-31T17:48:42.725Z" }
 ---
 
-# Login, access tokens and the ADMIN policy
+# Login, access tokens and role policies
 
 ## Endpoint
 
@@ -54,7 +62,7 @@ generated: { by: "copilot", at: "2026-12-31T16:45:27.116Z" }
 
 The endpoint returns `403` itself rather than calling `Forbid()`, which would go through the bearer handler and write no body. `401` is reserved for a session that is not valid (no usable access token, or a user that no longer exists or is inactive), so a client can treat it that way.
 
-The [web application](web-app.md) calls this endpoint. It keeps the tokens in `sessionStorage`, sends the access token on its other `/api/` requests and signs out on `401`. On a `403` from any request other than login it forgets the cached roles and goes to `/dashboard`. It does not use the refresh token.
+The [web application](web-app.md) calls this endpoint. It keeps the tokens in `sessionStorage`, sends the access token on its other `/api/` requests and signs out on `401`. On a `403` from any request other than login it forgets the cached roles, loads them again (except when the refused request was `/api/auth/me` itself) and goes to `/dashboard`. It does not use the refresh token.
 
 ## Flow
 
@@ -83,7 +91,7 @@ Nothing revokes tokens, so a reactivated user's unexpired access token works aga
 
 A user can hold several roles (see [persistence](persistence.md)). The access token carries no roles, and the login response is unchanged by them.
 
-The named policy `Administrator` requires an authenticated user who holds the role code `ADMIN`. `AdministratorHandler` takes the user id from the `sub` claim and reads the user's roles from the database on every request, so granting or removing the role takes effect without a new sign-in. The `/api/roles` and `/api/users` endpoints use this policy (see [architecture](architecture.md)); a new admin-only endpoint adds `RequireAuthorization(AuthorizationPolicies.Administrator)`.
+The named policy `Administrator` requires an authenticated user who holds the role code `ADMIN`. `AdministratorHandler` takes the user id from the `sub` claim and reads the user's roles from the database on every request, so granting or removing the role takes effect without a new sign-in. The `/api/roles` and `/api/users` endpoints and department create, update and delete use this policy (see [architecture](architecture.md)); a new admin-only endpoint adds `RequireAuthorization(AuthorizationPolicies.Administrator)`.
 
 | Caller of an admin-only endpoint | Response |
 | --- | --- |
@@ -92,6 +100,21 @@ The named policy `Administrator` requires an authenticated user who holds the ro
 | Valid token, user with ADMIN | handled |
 
 A second policy, `AdministratorOrSelf`, also admits the user whose id is the route's `id`. It protects `GET /api/users/{id}/photo`, so every signed-in user can read their own photo.
+
+## Department Accountant policy and department scoping
+
+The policy `AdministratorOrDepartmentAccountant` requires an authenticated user who holds `ADMIN` or `DEPTACC`. Its handler reads the roles from the database on every request, like `AdministratorHandler`. It guards the whole `/api/departments` group; `POST`, `PUT` and `DELETE` also require `Administrator`, so an accountant is read-only.
+
+The policy only says who may call. Which rows they see comes from the Application service `DepartmentAccess`, also read on every request: all departments for `ADMIN` (even if the user also has `DEPTACC`), only the assigned ones for `DEPTACC`, none otherwise. The list is filtered before search, count and paging, so totals do not reveal other departments, and reading a department outside the scope answers `404`, not `403`.
+
+| Caller | Read departments | Write departments |
+| --- | --- | --- |
+| No valid token | `401` | `401` |
+| Neither role | `403` | `403` |
+| `DEPTACC` only | assigned ones (`404` for others) | `403` |
+| `ADMIN` | all | allowed |
+
+Role and assignment changes therefore apply on the user's next request without a new sign-in.
 
 ## Signed-in user
 

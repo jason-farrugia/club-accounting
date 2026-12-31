@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:2f6da576bdf9f77d6451ff93dd5ceda0cf4b96848477ed3a72737a6f751f26cd",
+  "pageVersion": "sha256:ec4b4c976830effef64b0eaa8c591e119c1369c1242a9c14821c91a940eae88a",
   "claims": [
     {
       "id": "claim_a2c080cd0f8e4ab9af725548a4df7651",
@@ -28,17 +28,17 @@
       "evidence": [
         {
           "resource": "repo://backend/src/ClubAccounting.Infrastructure/DependencyInjection.cs",
-          "version": "repo-file-v1:sha256:f6f53a654d086fe2af0e0e9a3e862dae451faf8faa55d8571ad8ff65d63d8b15"
+          "version": "repo-file-v1:sha256:d9ea709fe31c5b544a1f2d566215164e0e3f81b92ac293c57b00dd3460dbcf8a"
         }
       ]
     },
     {
       "id": "claim_651b2a40d47c4db7af253bef56f2a952",
-      "statement": "AdminSeeder ensures the ADMIN role, then the admin user (pass in Development, Admin:Password elsewhere, warning and no user if blank), then the admin user's ADMIN role, changing nothing that exists and tolerating concurrent inserts.",
+      "statement": "AdminSeeder ensures the ADMIN and DEPTACC roles, then the admin user (pass in Development, Admin:Password elsewhere, warning and no user if blank), then the admin user's ADMIN role, changing nothing that exists and tolerating concurrent inserts.",
       "evidence": [
         {
           "resource": "repo://backend/src/ClubAccounting.Infrastructure/Persistence/AdminSeeder.cs",
-          "version": "repo-file-v1:sha256:228e4e53bba7ab7e7c67392150e053a74129ed8aa330df76b8927debe087aa75"
+          "version": "repo-file-v1:sha256:9b809df20ae3348badea54451b74851efae85cb734a94f1b9592d6aa9e3dcb07"
         }
       ]
     },
@@ -145,10 +145,20 @@
           "version": "repo-file-v1:sha256:db3f5ab9a7e442f5d6ce132d0b9ee1be6ef897113ac4574ea7508d602d021459"
         }
       ]
+    },
+    {
+      "id": "claim_4ebd41dd41ac417895d41a64e815e959",
+      "statement": "The AddDepartments migration creates Departments with a unique NormalizedCode index and UserDepartments, unique per user and department, cascading on user deletion and restricting department deletion.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/ClubAccounting.Infrastructure/Persistence/Migrations/20261231172733_AddDepartments.cs",
+          "version": "repo-file-v1:sha256:04ed3f624d5543c8564222907da07dcc5a6436ff8e0a5f153c418f11ff8de9f6"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-31T16:45:27.116Z"
+    "at": "2026-12-31T17:48:42.725Z"
   }
 }
