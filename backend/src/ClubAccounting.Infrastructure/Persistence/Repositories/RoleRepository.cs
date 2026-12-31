@@ -44,6 +44,32 @@ public class RoleRepository(ClubAccountingDbContext dbContext) : IRoleRepository
         return dbContext.Roles.SingleOrDefaultAsync(role => role.Id == id, cancellationToken);
     }
 
+    public async Task<IReadOnlyList<Role>> FindByIdsAsync(
+        IReadOnlyCollection<long> ids,
+        CancellationToken cancellationToken)
+    {
+        return await dbContext.Roles.Where(role => ids.Contains(role.Id))
+            .OrderBy(role => role.NormalizedCode)
+            .ToListAsync(cancellationToken);
+    }
+
+    public async Task<ILookup<long, Role>> GetForUsersAsync(
+        IReadOnlyCollection<long> userIds,
+        CancellationToken cancellationToken)
+    {
+        var held = await dbContext.UserRoles
+            .Where(userRole => userIds.Contains(userRole.UserId))
+            .Join(
+                dbContext.Roles,
+                userRole => userRole.RoleId,
+                role => role.Id,
+                (userRole, role) => new { userRole.UserId, Role = role })
+            .OrderBy(pair => pair.Role.NormalizedCode)
+            .ToListAsync(cancellationToken);
+
+        return held.ToLookup(pair => pair.UserId, pair => pair.Role);
+    }
+
     public Task<Role?> FindByCodeAsync(string code, CancellationToken cancellationToken)
     {
         var normalizedCode = Role.Normalize(code);

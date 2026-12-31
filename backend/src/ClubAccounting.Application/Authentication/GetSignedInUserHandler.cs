@@ -11,6 +11,6 @@ public class GetSignedInUserHandler(IUserRepository users, IRoleRepository roles
 
         return user is null
             ? null
-            : new SignedInUser(user.Username, await roles.GetCodesForUserAsync(userId, cancellationToken));
+            : new SignedInUser(user.Id, user.Username, await roles.GetCodesForUserAsync(userId, cancellationToken));
     }
 }

@@ -18,6 +18,10 @@ th:first-of-type {
   width: 240px;
 }
 
+th.compact {
+  width: 40px;
+}
+
 td {
   overflow-wrap: anywhere;
 }

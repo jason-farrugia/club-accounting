@@ -1,0 +1,42 @@
+.not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+h1,
+p {
+  margin: 0;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+.names {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+}
+
+.locked {
+  --mat-form-field-outlined-outline-color: var(--mat-sys-outline-variant);
+  --mat-form-field-outlined-hover-outline-color: var(--mat-sys-outline-variant);
+  --mat-form-field-outlined-focus-outline-color: var(--mat-sys-outline-variant);
+  --mat-form-field-outlined-input-text-color: var(--mat-sys-on-surface-variant);
+}
+
+/* The field has no setting for its fill. */
+.locked ::ng-deep .mat-mdc-text-field-wrapper {
+  border-radius: 10px;
+  background: var(--mat-sys-background);
+}
+
+@media (max-width: 599.98px) {
+  .names {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}

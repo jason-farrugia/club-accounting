@@ -13,6 +13,7 @@ interface MenuEntry {
 const ENTRIES: MenuEntry[] = [
   { label: 'Dashboard', path: '/dashboard', icon: 'dashboard' },
   { label: 'Roles', path: '/roles', icon: 'roles', adminOnly: true },
+  { label: 'Users', path: '/users', icon: 'users', adminOnly: true },
 ];
 
 @Component({

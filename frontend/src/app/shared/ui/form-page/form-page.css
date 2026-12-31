@@ -32,8 +32,21 @@ form {
   gap: 12px;
 }
 
+/* The card is 720px in all, padding and border included. */
+:host(.wide) mat-card {
+  max-width: 720px;
+}
+
 @media (max-width: 599.98px) {
   mat-card {
     padding: 16px;
+  }
+
+  /* A wide form is long: on a phone it sits on the page itself, without a card. */
+  :host(.wide) mat-card {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
   }
 }

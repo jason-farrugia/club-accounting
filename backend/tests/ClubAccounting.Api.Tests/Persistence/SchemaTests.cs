@@ -22,6 +22,50 @@ public class SchemaTests
     }
 
     [Fact]
+    public async Task An_email_differing_only_in_case_is_rejected()
+    {
+        using var factory = new ApiFactory();
+
+        await Assert.ThrowsAsync<DbUpdateException>(() => factory.QueryAsync(db =>
+        {
+            db.Users.AddRange(NewUser("first", "a@b.org"), NewUser("second", "A@B.ORG"));
+
+            return db.SaveChangesAsync();
+        }));
+    }
+
+    [Fact]
+    public async Task Several_users_can_be_without_an_email()
+    {
+        using var factory = new ApiFactory();
+
+        var count = await factory.QueryAsync(async db =>
+        {
+            db.Users.AddRange(new User("first", "hash"), new User("second", "hash"));
+            await db.SaveChangesAsync();
+
+            return await db.Users.CountAsync(user => user.NormalizedEmail == null);
+        });
+
+        Assert.Equal(3, count);
+    }
+
+    [Fact]
+    public async Task A_second_photo_of_a_user_is_rejected()
+    {
+        using var factory = new ApiFactory();
+        byte[] image = [0xFF, 0xD8, 0xFF];
+
+        await Assert.ThrowsAsync<DbUpdateException>(() => factory.QueryAsync(async db =>
+        {
+            var id = (await db.Users.SingleAsync()).Id;
+            db.UserPhotos.AddRange(new UserPhoto(id, image), new UserPhoto(id, image));
+
+            return await db.SaveChangesAsync();
+        }));
+    }
+
+    [Fact]
     public async Task Timestamps_are_set_when_saving()
     {
         using var factory = new ApiFactory();
@@ -99,5 +143,13 @@ public class SchemaTests
 
         Assert.NotEmpty(dbContext.Database.GetMigrations());
         Assert.False(dbContext.Database.HasPendingModelChanges());
+    }
+
+    private static User NewUser(string username, string email)
+    {
+        var user = new User(username, "hash");
+        user.SetEmail(email);
+
+        return user;
     }
 }

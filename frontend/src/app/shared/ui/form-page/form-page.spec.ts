@@ -54,6 +54,19 @@ describe('FormPage', () => {
     await fixture.whenStable();
   });
 
+  it('widens the card only when asked', async () => {
+    const page = TestBed.createComponent(FormPage);
+    page.componentRef.setInput('title', 'Wide');
+    page.componentRef.setInput('form', host.form);
+    await page.whenStable();
+    expect(page.nativeElement.classList.contains('wide')).toBe(false);
+
+    page.componentRef.setInput('wide', true);
+    await page.whenStable();
+
+    expect(page.nativeElement.classList.contains('wide')).toBe(true);
+  });
+
   async function type(value: string): Promise<void> {
     const input = element.querySelector('input')!;
     input.value = value;

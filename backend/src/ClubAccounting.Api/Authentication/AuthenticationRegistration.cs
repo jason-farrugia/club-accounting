@@ -15,8 +15,12 @@ public static class AuthenticationRegistration
             .SetFallbackPolicy(new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build())
             .AddPolicy(
                 AuthorizationPolicies.Administrator,
-                policy => policy.RequireAuthenticatedUser().AddRequirements(new AdministratorRequirement()));
+                policy => policy.RequireAuthenticatedUser().AddRequirements(new AdministratorRequirement()))
+            .AddPolicy(
+                AuthorizationPolicies.AdministratorOrSelf,
+                policy => policy.RequireAuthenticatedUser().AddRequirements(new AdministratorOrSelfRequirement()));
         services.AddScoped<IAuthorizationHandler, AdministratorHandler>();
+        services.AddScoped<IAuthorizationHandler, AdministratorOrSelfHandler>();
 
         return services;
     }

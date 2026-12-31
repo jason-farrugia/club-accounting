@@ -1,4 +1,13 @@
-import { Component, input, OnInit, output, signal } from '@angular/core';
+import {
+  Component,
+  computed,
+  contentChild,
+  contentChildren,
+  input,
+  OnInit,
+  output,
+  signal,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
@@ -10,6 +19,8 @@ import { catchError, debounceTime, map, Observable, of, Subject, switchMap } fro
 import { injectIsPhone } from '../phone';
 import { DataCards } from './data-cards';
 import { DataTable } from './data-table';
+import { ListCard } from './list-card';
+import { ListCell } from './list-cell';
 import {
   ListColumn,
   ListQuery,
@@ -17,6 +28,7 @@ import {
   PageChange,
   PagedResult,
   PAGE_SIZES,
+  RowAction,
   SortChange,
   SortDirection,
 } from './list-types';
@@ -25,7 +37,8 @@ export const SEARCH_DEBOUNCE_MILLISECONDS = 300;
 
 /**
  * A maintenance list: title, New action, search and one page of records, searched, sorted and
- * paged by the server through `load`. Content is shown above the records.
+ * paged by the server through `load`. Content is shown above the records. An `appListCell`
+ * template replaces the text of a column, an `appListCard` template the content of a card.
  */
 @Component({
   imports: [
@@ -47,13 +60,21 @@ export class ListPage<T extends ListRecord> implements OnInit {
   readonly newLabel = input.required<string>();
   readonly newLink = input.required<string>();
   readonly searchLabel = input.required<string>();
-  /** The first column is the default sort. */
+  /** The first sortable column is the default sort. */
   readonly columns = input.required<ListColumn<T>[]>();
   readonly load = input.required<(query: ListQuery) => Observable<PagedResult<T>>>();
   readonly editLink = input.required<(row: T) => string | unknown[]>();
   readonly rowName = input.required<(row: T) => string>();
   readonly canDelete = input<(row: T) => boolean>(() => true);
+  readonly rowAction = input<(row: T) => RowAction | null>(() => null);
   readonly deleteChosen = output<T>();
+  readonly actionChosen = output<T>();
+
+  private readonly cellTemplates = contentChildren(ListCell);
+  protected readonly cells = computed(
+    () => new Map(this.cellTemplates().map((cell) => [cell.key(), cell.template])),
+  );
+  protected readonly card = contentChild(ListCard);
 
   protected readonly isPhone = injectIsPhone();
   protected readonly searchControl = new FormControl('', { nonNullable: true });
@@ -92,7 +113,7 @@ export class ListPage<T extends ListRecord> implements OnInit {
   }
 
   ngOnInit(): void {
-    this.sort.set(this.columns()[0].key);
+    this.sort.set(this.columns().find((column) => column.sortable !== false)?.key ?? '');
     this.reload();
   }
 

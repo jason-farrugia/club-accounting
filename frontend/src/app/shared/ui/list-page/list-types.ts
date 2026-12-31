@@ -30,6 +30,17 @@ export interface ListColumn<T> {
   key: string;
   label: string;
   value: (row: T) => string;
+  /** False for a column the server cannot sort by. */
+  sortable?: boolean;
+  /** A narrow column whose label only assistive technology gets, for example for a picture. */
+  compact?: boolean;
+}
+
+/** An action a row offers besides edit and delete. */
+export interface RowAction {
+  /** Followed by the record's name in the accessible name. */
+  label: string;
+  icon: string;
 }
 
 export const PAGE_SIZES = [10, 25, 50];

@@ -26,6 +26,11 @@ export const routes: Routes = [
         canActivate: [adminGuard],
         loadChildren: () => import('./features/roles/roles.routes').then((m) => m.rolesRoutes),
       },
+      {
+        path: 'users',
+        canActivate: [adminGuard],
+        loadChildren: () => import('./features/users/users.routes').then((m) => m.usersRoutes),
+      },
     ],
   },
   { path: '**', redirectTo: 'dashboard' },

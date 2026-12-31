@@ -1,4 +1,4 @@
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
@@ -7,6 +7,7 @@ import { storeSession } from '../testing/session';
 import { routes } from './app.routes';
 import { SESSION_STORAGE_KEY } from './core/auth/authentication';
 import { ME_URL } from './core/auth/authentication-api';
+import { forbiddenInterceptor } from './core/auth/forbidden-interceptor';
 import { provideAppIcons } from './shared/ui/icons/app-icons';
 
 describe('routes', () => {
@@ -69,13 +70,13 @@ describe('routes', () => {
       expect(found.length).toBeGreaterThan(0);
       return found;
     });
-    requests.forEach((request) => request.flush({ username: 'admin', roles }));
+    requests.forEach((request) => request.flush({ id: 1, username: 'admin', roles }));
     await navigation;
     await harness.fixture.whenStable();
     return TestBed.inject(Router).url;
   }
 
-  for (const url of ['/roles', '/roles/new', '/roles/3']) {
+  for (const url of ['/roles', '/roles/new', '/roles/3', '/users', '/users/new', '/users/3']) {
     it(`sends a user without ADMIN from ${url} to /dashboard`, async () => {
       expect(await openAs(url, [])).toBe('/dashboard');
     });
@@ -88,6 +89,25 @@ describe('routes', () => {
       expect((await open(url)).url).toBe('/login');
     });
   }
+
+  it('leaves a user page on a 403', async () => {
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter(routes),
+        provideHttpClient(withInterceptors([forbiddenInterceptor])),
+        provideHttpClientTesting(),
+        provideAppIcons(),
+      ],
+    });
+    expect(await openAs('/users', ['ADMIN'])).toBe('/users');
+    const http = TestBed.inject(HttpTestingController);
+
+    const list = await vi.waitFor(() => http.expectOne((request) => request.url === '/api/users'));
+    list.flush(null, { status: 403, statusText: 'Forbidden' });
+
+    await vi.waitFor(() => expect(TestBed.inject(Router).url).toBe('/dashboard'));
+  });
 
   it('leaves a signed-in page when the session has expired on navigation', async () => {
     storeSession();

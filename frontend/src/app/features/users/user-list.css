@@ -1,0 +1,34 @@
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 12px;
+  background: var(--app-badge-positive-background);
+  color: var(--app-badge-positive-text);
+  font: var(--mat-sys-label-medium);
+}
+
+.badge.inactive {
+  background: var(--app-badge-neutral-background);
+  color: var(--app-badge-neutral-text);
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.values {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  min-width: 0;
+  color: var(--mat-sys-on-surface-variant);
+  overflow-wrap: anywhere;
+}
+
+.username {
+  color: var(--mat-sys-on-surface);
+  font-weight: 500;
+}

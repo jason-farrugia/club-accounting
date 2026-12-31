@@ -1,8 +1,11 @@
+import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { Subject } from 'rxjs';
+import { of, Subject } from 'rxjs';
 import { FakeBreakpointObserver } from '../../../../testing/fake-breakpoint-observer';
 import { provideAppIcons } from '../icons/app-icons';
+import { ListCard } from './list-card';
+import { ListCell } from './list-cell';
 import { ListPage, SEARCH_DEBOUNCE_MILLISECONDS } from './list-page';
 import { ListColumn, ListQuery, PagedResult } from './list-types';
 
@@ -213,6 +216,91 @@ describe('ListPage', () => {
     fixture.componentInstance.reload();
     await answer();
     expect(element.textContent).toContain('Flagship');
+  });
+
+  describe('with a picture column and a state action', () => {
+    @Component({
+      imports: [ListCard, ListCell, ListPage],
+      template: `<app-list-page
+        title="Boats"
+        newLabel="New boat"
+        newLink="/boats/new"
+        searchLabel="Search boats"
+        [columns]="columns"
+        [load]="load"
+        [editLink]="editLink"
+        [rowName]="rowName"
+        [canDelete]="canDelete"
+        [rowAction]="rowAction"
+        (actionChosen)="chosen.push($event)"
+      >
+        <ng-template appListCell="flag" let-boat
+          ><b>flag {{ boat.id }}</b></ng-template
+        >
+        <ng-template appListCard let-boat
+          ><i>card {{ boat.name }}</i></ng-template
+        >
+      </app-list-page>`,
+    })
+    class Host {
+      readonly columns: ListColumn<Boat>[] = [
+        { key: 'flag', label: 'Flag', value: () => '', sortable: false, compact: true },
+        ...COLUMNS,
+      ];
+      readonly sorts: string[] = [];
+      readonly chosen: Boat[] = [];
+      readonly load = (query: ListQuery) => {
+        this.sorts.push(query.sort);
+        return of({ items: BOATS, totalCount: 2 });
+      };
+      readonly editLink = (boat: Boat) => ['/boats', boat.id];
+      readonly rowName = (boat: Boat) => boat.name;
+      readonly canDelete = (boat: Boat) => boat.id === 1;
+      readonly rowAction = (boat: Boat) =>
+        boat.id === 2 ? { label: 'Restore', icon: 'restore' } : null;
+    }
+
+    async function renderHost(phone: boolean): Promise<Host> {
+      TestBed.configureTestingModule({
+        providers: [
+          provideRouter([]),
+          provideAppIcons(),
+          new FakeBreakpointObserver(phone).provide(),
+        ],
+      });
+      const host = TestBed.createComponent(Host);
+      element = host.nativeElement;
+      fixture = host as unknown as ComponentFixture<ListPage<Boat>>;
+      await host.whenStable();
+      return host.componentInstance;
+    }
+
+    it('shows the cell template, sorts by the first sortable column and offers the action', async () => {
+      const host = await renderHost(false);
+
+      expect(host.sorts).toEqual(['name']);
+      expect(element.querySelector('tbody td b')!.textContent).toBe('flag 1');
+      const flag = element.querySelector('th.compact')!;
+      expect(flag.querySelector('.hidden')!.textContent).toBe('Flag');
+      await click(flag);
+      expect(host.sorts).toEqual(['name']);
+      expect(named('Delete Dinghy')).toBeNull();
+      expect(named('Restore Flagship')).toBeNull();
+      await click(named('Restore Dinghy'));
+      expect(host.chosen).toEqual([BOATS[1]]);
+    });
+
+    it('shows the card template with the actions on a phone', async () => {
+      const host = await renderHost(true);
+
+      expect(element.querySelector('li i')!.textContent).toBe('card Flagship');
+      expect(named('Delete Flagship')).not.toBeNull();
+      await click(named('Restore Dinghy'));
+      expect(host.chosen).toEqual([BOATS[1]]);
+      await click(named('Sort by: Name'));
+      const offered = [...document.querySelectorAll('[mat-menu-item]')];
+      expect(offered.map((item) => item.textContent!.trim())).toEqual(['Name', 'Harbour']);
+    });
   });
 
   describe('on a phone', () => {

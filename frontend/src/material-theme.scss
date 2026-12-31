@@ -69,6 +69,10 @@ html {
   );
 
   --app-card-shadow: 0 4px 16px rgba(17, 24, 39, 0.08);
+  --app-badge-positive-background: #dcfce7;
+  --app-badge-positive-text: #14532d;
+  --app-badge-neutral-background: #e5e7eb;
+  --app-badge-neutral-text: var(--mat-sys-on-surface-variant);
   --app-menu-background: #151b35;
   --app-menu-text: #c3c8dc;
   --app-menu-active-background: var(--mat-sys-primary);

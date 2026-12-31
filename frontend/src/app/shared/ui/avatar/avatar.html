@@ -1,0 +1,5 @@
+@if (src(); as src) {
+  <img [src]="src" alt="" (error)="failed.emit()" />
+} @else {
+  <mat-icon svgIcon="person" aria-hidden="true" />
+}

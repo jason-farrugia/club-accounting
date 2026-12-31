@@ -18,7 +18,7 @@
     <mat-icon [svgIcon]="direction() === 'asc' ? 'arrow-up' : 'arrow-down'" />
   </button>
   <mat-menu #fields="matMenu">
-    @for (column of columns(); track column.key) {
+    @for (column of sortableColumns(); track column.key) {
       <button mat-menu-item type="button" (click)="sortBy(column.key)">{{ column.label }}</button>
     }
   </mat-menu>
@@ -28,16 +28,24 @@
   @for (row of rows(); track row.id) {
     <li>
       <mat-card>
-        <div class="values">
-          @for (column of columns(); track column.key) {
-            <span [class.heading]="$first">{{ column.value(row) }}</span>
-          }
-        </div>
+        @if (card(); as card) {
+          <div class="content">
+            <ng-container *ngTemplateOutlet="card; context: { $implicit: row }" />
+          </div>
+        } @else {
+          <div class="values">
+            @for (column of columns(); track column.key) {
+              <span [class.heading]="$first">{{ column.value(row) }}</span>
+            }
+          </div>
+        }
         <app-row-actions
           [editLink]="editLink()(row)"
           [name]="rowName()(row)"
           [deletable]="canDelete()(row)"
+          [action]="rowAction()(row)"
           (deleteChosen)="deleteChosen.emit(row)"
+          (actionChosen)="actionChosen.emit(row)"
         />
       </mat-card>
     </li>

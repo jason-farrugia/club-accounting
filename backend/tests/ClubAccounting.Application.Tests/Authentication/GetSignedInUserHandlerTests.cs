@@ -17,7 +17,8 @@ public class GetSignedInUserHandlerTests
 
         var user = await HandleAsync(7);
 
-        Assert.Equal("admin", user!.Username);
+        Assert.Equal(7, user!.Id);
+        Assert.Equal("admin", user.Username);
         Assert.Equal(["ADMIN", "TREASURER"], user.Roles);
     }
 

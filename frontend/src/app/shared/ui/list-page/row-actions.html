@@ -10,6 +10,16 @@
   >
     <mat-icon svgIcon="delete" />
   </button>
-} @else {
+}
+@if (action(); as action) {
+  <button
+    matIconButton
+    type="button"
+    [attr.aria-label]="action.label + ' ' + name()"
+    (click)="actionChosen.emit()"
+  >
+    <mat-icon [svgIcon]="action.icon" />
+  </button>
+} @else if (!deletable()) {
   <span class="placeholder"></span>
 }

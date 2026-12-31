@@ -1,0 +1,42 @@
+<app-list-page
+  title="Users"
+  newLabel="New user"
+  newLink="/users/new"
+  searchLabel="Search users"
+  [columns]="columns"
+  [load]="load"
+  [editLink]="editLink"
+  [rowName]="rowName"
+  [canDelete]="canDelete"
+  [rowAction]="rowAction"
+  (deleteChosen)="confirmDelete($event)"
+  (actionChosen)="reactivate($event)"
+>
+  @if (actionError()) {
+    <app-error-banner [message]="actionError()" (dismissed)="actionError.set('')" />
+  }
+
+  <ng-template appListCell="photo" let-user>
+    <app-user-photo [userId]="user.id" [size]="36" />
+  </ng-template>
+
+  <ng-template appListCell="status" let-user>
+    <span class="badge" [class.inactive]="!user.isActive">
+      {{ user.isActive ? 'Active' : 'Inactive' }}
+    </span>
+  </ng-template>
+
+  <ng-template appListCard let-user>
+    <div class="card">
+      <app-user-photo [userId]="user.id" [size]="44" />
+      <div class="values">
+        <span class="username">{{ user.username }}</span>
+        <span>{{ fullName(user) }}</span>
+        <span>{{ user.email ?? none }}</span>
+        <span class="badge" [class.inactive]="!user.isActive">
+          {{ user.isActive ? 'Active' : 'Inactive' }}
+        </span>
+      </div>
+    </div>
+  </ng-template>
+</app-list-page>

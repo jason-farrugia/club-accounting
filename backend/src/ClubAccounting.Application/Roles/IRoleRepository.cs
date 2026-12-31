@@ -9,6 +9,12 @@ public interface IRoleRepository
 
     Task<Role?> FindByIdAsync(long id, CancellationToken cancellationToken);
 
+    /// <returns>The roles that exist among the ids.</returns>
+    Task<IReadOnlyList<Role>> FindByIdsAsync(IReadOnlyCollection<long> ids, CancellationToken cancellationToken);
+
+    /// <returns>The roles of each user, by code.</returns>
+    Task<ILookup<long, Role>> GetForUsersAsync(IReadOnlyCollection<long> userIds, CancellationToken cancellationToken);
+
     Task<Role?> FindByCodeAsync(string code, CancellationToken cancellationToken);
 
     Task<IReadOnlyList<string>> GetCodesForUserAsync(long userId, CancellationToken cancellationToken);
