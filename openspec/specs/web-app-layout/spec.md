@@ -14,34 +14,38 @@ Every signed-in page SHALL show a white top bar with `Club Accounting`, the sign
 - **THEN** the top bar, side menu and page content are shown
 
 ### Requirement: Menu entries
-The menu SHALL offer `Dashboard` and, only for users holding `ADMIN`, `Roles` followed by `Users`, each with an icon. The entry of the current section, including its sub-pages, SHALL be filled with the accent colour.
+The menu SHALL offer `Dashboard`; then, only for users holding `ADMIN`, `Roles` and `Users`; then, for users holding `ADMIN` or `DEPTACC`, `Departments`. Each SHALL have an icon. The entry of the current section, including its sub-pages, SHALL be filled with the accent colour.
 
 #### Scenario: Administrator on a role form
 - **WHEN** an administrator is on a role form page
-- **THEN** all three entries are shown and `Roles` is highlighted
+- **THEN** `Dashboard`, `Roles`, `Users` and `Departments` are shown and `Roles` is highlighted
 
 #### Scenario: Administrator on a user form
 - **WHEN** an administrator is on a user form page
 - **THEN** `Users` is highlighted
 
+#### Scenario: Department Accountant
+- **WHEN** a user with `DEPTACC` and without `ADMIN` is signed in
+- **THEN** the menu shows only `Dashboard` and `Departments`
+
 #### Scenario: User without the role
-- **WHEN** a user without `ADMIN` is signed in
+- **WHEN** a user with neither `ADMIN` nor `DEPTACC` is signed in
 - **THEN** the menu shows only `Dashboard`
 
 ### Requirement: Administrator pages are guarded
-The application SHALL take the user's roles from the signed-in user endpoint. Opening a `/roles` or `/users` page, by link, address or reload, SHALL lead to `/dashboard` unless the user holds `ADMIN`. When the roles cannot be loaded, the user SHALL be treated as not holding it.
+The application SHALL take the user's roles from the signed-in user endpoint. Opening a `/roles` or `/users` page or a department form, by link, address or reload, SHALL lead to `/dashboard` unless the user holds `ADMIN`. When the roles cannot be loaded, the user SHALL be treated as holding none.
 
 #### Scenario: Non-administrator types the address
-- **WHEN** a user without `ADMIN` opens `/roles`, `/roles/new`, `/roles/<id>`, `/users`, `/users/new` or `/users/<id>`
+- **WHEN** a user without `ADMIN` opens `/roles`, `/roles/new`, `/roles/<id>`, `/users`, `/users/new`, `/users/<id>`, `/departments/new` or `/departments/<id>`
 - **THEN** the user is on `/dashboard`
 
 #### Scenario: Administrator reloads
-- **WHEN** an administrator reloads a `/roles` or `/users` page
+- **WHEN** an administrator reloads a `/roles`, `/users` or `/departments` page
 - **THEN** the same page is shown
 
 #### Scenario: Role lost while signed in
-- **WHEN** a role or user request from a page is answered with `403`
-- **THEN** the user is taken to `/dashboard` and the `Roles` and `Users` entries are no longer shown
+- **WHEN** a role, user or department request from a page is answered with `403`
+- **THEN** the user is taken to `/dashboard` and the menu shows only the entries their current roles allow
 
 ### Requirement: Menu on narrow screens
 Below 600 pixels wide the side menu SHALL be hidden and the top bar SHALL have a menu button, with an accessible name, that opens it over the page. Choosing an entry or dismissing the menu SHALL close it.
@@ -60,3 +64,14 @@ The top bar of every signed-in page SHALL show the signed-in user's photo, or th
 #### Scenario: Own photo changed
 - **WHEN** an administrator saves a new photo on their own account
 - **THEN** the top bar shows it
+
+### Requirement: The departments list is guarded
+Opening `/departments`, by link, address or reload, SHALL lead to `/dashboard` unless the user holds `ADMIN` or `DEPTACC`.
+
+#### Scenario: Neither role
+- **WHEN** a user with neither role opens `/departments`
+- **THEN** the user is on `/dashboard`
+
+#### Scenario: Department Accountant
+- **WHEN** a Department Accountant opens or reloads `/departments`
+- **THEN** the list is shown

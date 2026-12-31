@@ -7,11 +7,11 @@ Defines the screens on which an administrator lists, creates, edits and deletes 
 ## Requirements
 
 ### Requirement: Roles list
-`/roles` SHALL show, as in the approved "Roles" and "Phone - Roles" designs, the title `Roles`, a `New role` button, a `Search roles` box and each role's code and description. Search SHALL match code or description and the default sort SHALL be code ascending. `ADMIN` SHALL have an edit action and no delete action.
+`/roles` SHALL show, as in the approved "Roles" and "Phone - Roles" designs, the title `Roles`, a `New role` button, a `Search roles` box and each role's code and description. Search SHALL match code or description and the default sort SHALL be code ascending. `ADMIN` and `DEPTACC` SHALL have an edit action and no delete action.
 
 #### Scenario: Opening the list
 - **WHEN** an administrator opens `/roles`
-- **THEN** roles are listed by code and the `ADMIN` row has no delete action
+- **THEN** roles are listed by code and the `ADMIN` and `DEPTACC` rows have no delete action
 
 ### Requirement: Role form
 `/roles/new` SHALL show the title `New role` and `/roles/<id>` the title `Edit role`, each with `Code` and `Description` fields, as in the approved "Role form" designs. An empty or too long value SHALL be refused with a message at its field, such as `Description is required.`; a duplicate code SHALL show `A role with this code already exists.` at the code field.
@@ -53,3 +53,10 @@ Delete SHALL open a dialog titled `Delete role?` saying `The role <code> will be
 #### Scenario: Role in use
 - **WHEN** the role is held by a user
 - **THEN** `The role cannot be deleted because users have it.` is shown above the list until dismissed
+
+### Requirement: DEPTACC code is read-only
+On the form of the `DEPTACC` role the code SHALL be read-only, with the hint `The code of the DEPTACC role cannot be changed.`, and the description SHALL be editable.
+
+#### Scenario: Editing DEPTACC
+- **WHEN** an administrator edits `DEPTACC`
+- **THEN** only the description can be changed and saved

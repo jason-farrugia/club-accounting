@@ -44,7 +44,7 @@ Seeding SHALL never create a second admin and never change an existing admin's p
 - **THEN** the existing password still works and the new value does not
 
 ### Requirement: ADMIN role exists
-On startup in every environment the system SHALL create the role with code `ADMIN` and description `Administrator` when no `ADMIN` role exists. No other role is seeded. An existing `ADMIN` role SHALL NOT be changed.
+On startup in every environment the system SHALL create the role with code `ADMIN` and description `Administrator` when no `ADMIN` role exists. Apart from `ADMIN` and `DEPTACC`, no role is seeded. An existing `ADMIN` role SHALL NOT be changed.
 
 #### Scenario: Empty database without an admin password
 - **WHEN** the API starts outside Development against an empty migrated database with no admin password configured
@@ -59,7 +59,7 @@ On startup the system SHALL give the `ADMIN` role to the `admin` user, whether j
 
 #### Scenario: Empty database
 - **WHEN** the API starts against an empty migrated database with an admin password available
-- **THEN** there is exactly one role, `ADMIN`, held by the seeded `admin`
+- **THEN** the roles are `ADMIN` and `DEPTACC`, and the seeded `admin` holds only `ADMIN`
 
 #### Scenario: Existing database
 - **WHEN** a database that already has `admin` is migrated and the API starts, with or without an admin password configured
@@ -71,7 +71,7 @@ On startup the system SHALL give the `ADMIN` role to the `admin` user, whether j
 
 #### Scenario: Two instances start together
 - **WHEN** two API instances start at once against the same database
-- **THEN** both start, with one `ADMIN` role and one assignment to `admin`
+- **THEN** both start, with one `ADMIN` role, one `DEPTACC` role and one assignment to `admin`
 
 ### Requirement: The admin account is protected
 The `admin` account MUST NOT be deactivated, renamed (including its letter case) or lose the `ADMIN` role, whoever asks. Such a request SHALL get `409` with the title `The admin account cannot be deactivated.`, `The username of the admin account cannot be changed.` or `The admin account always has the ADMIN role.` and change nothing. Its other data SHALL be editable.
@@ -83,3 +83,14 @@ The `admin` account MUST NOT be deactivated, renamed (including its letter case)
 #### Scenario: Other fields
 - **WHEN** the names, email, password or photo of `admin` are changed
 - **THEN** the change is stored, and a restart does not undo it or create another admin
+
+### Requirement: DEPTACC role exists
+On startup in every environment the system SHALL create the role with code `DEPTACC` and description `Department Accountant` when no role with that code, in any letter case, exists. An existing one SHALL NOT be changed. It SHALL NOT be assigned to anyone, and simultaneous startups SHALL NOT fail or create duplicates.
+
+#### Scenario: Database without the role
+- **WHEN** the API starts against an empty or existing migrated database without `DEPTACC`
+- **THEN** there is exactly one `DEPTACC` role with description `Department Accountant`
+
+#### Scenario: Restart
+- **WHEN** the description of `DEPTACC` was edited and the API restarts
+- **THEN** the edited description is kept and no role is added
