@@ -22,7 +22,7 @@ After sign-in the application SHALL keep the access token, refresh token, access
 - **THEN** no token is in `localStorage` or cookies, and the password is stored nowhere
 
 ### Requirement: Dashboard requires a session
-The application SHALL show `/dashboard` only with a stored access token that has not expired. Otherwise it SHALL clear the session and redirect to `/login` without showing the dashboard. The empty path and unknown paths SHALL lead to `/dashboard`, so the same rule applies.
+The application SHALL show signed-in pages (`/dashboard` and the `/roles` pages) only with a stored access token that has not expired. Otherwise it SHALL clear the session and redirect to `/login` without showing the page. The empty path and unknown paths SHALL lead to `/dashboard`, so the same rule applies.
 
 #### Scenario: No session
 - **WHEN** a signed-out user opens `/dashboard`, `/` or an unknown path
@@ -32,8 +32,12 @@ The application SHALL show `/dashboard` only with a stored access token that has
 - **WHEN** a user with an expired access token opens or reloads `/dashboard`
 - **THEN** the session is cleared and the user is on `/login`
 
+#### Scenario: Role page without a session
+- **WHEN** a signed-out user opens `/roles`
+- **THEN** the user ends on `/login`
+
 ### Requirement: Session ends when the access token expires
-When the access token expires while the dashboard is open, the application SHALL clear the session and go to `/login` without any user action. It SHALL NOT use the refresh token.
+When the access token expires while a signed-in page is open, the application SHALL clear the session and go to `/login` without any user action. It SHALL NOT use the refresh token.
 
 #### Scenario: Expiry while idle
 - **WHEN** the access token expires while the dashboard is left open
