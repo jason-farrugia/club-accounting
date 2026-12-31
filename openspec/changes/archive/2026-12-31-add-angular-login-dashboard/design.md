@@ -19,7 +19,7 @@ See proposal.md for motivation. The repository has a .NET back end in `backend/`
 **Non-Goals:**
 
 - State or UI libraries besides Angular Material, `NgModule`s, server-side rendering.
-- Lint tooling, end-to-end test framework.
+- End-to-end test framework.
 - Self-hosted fonts.
 
 ## Decisions
@@ -62,6 +62,10 @@ The button is `type="submit"`, so Enter submits natively. `submit()` also return
 - Use theme variables, not the exported hex values: page `--mat-sys-surface`, login card `--mat-sys-surface-container-lowest` (white), toolbar `--mat-sys-surface-container`, error text `--mat-sys-error`.
 - Login: outlined `mat-card`, 400px wide, centred in the viewport, 32px padding, 16px gaps; outlined form fields with `subscriptSizing="dynamic"` so no empty hint space separates them; full-width filled button.
 - Dashboard: 64px `mat-toolbar` with 24px side padding and an outlined button; greeting in the headline-medium type, 32px/24px padding.
+
+### Lint and coverage tooling
+
+The factory's Angular check requires lint and coverage, so the project has `angular-eslint` with an `npm run lint` script and `@vitest/coverage-v8`. This was first listed as a non-goal and was added during implementation.
 
 ### Development proxy
 
