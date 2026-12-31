@@ -26,7 +26,7 @@ describe('CurrentUser', () => {
     sessionStorage.clear();
   });
 
-  const load = () => currentUser.load().subscribe((isAdmin) => answers.push(isAdmin));
+  const load = () => currentUser.load().subscribe(({ isAdmin }) => answers.push(isAdmin));
   const answer = (roles: string[]) =>
     http.expectOne(ME_URL).flush({ id: 7, username: 'admin', roles });
 
@@ -88,6 +88,29 @@ describe('CurrentUser', () => {
     expect(currentUser.id()).toBeNull();
     answer([]);
     expect(currentUser.id()).toBe(7);
+  });
+
+  for (const [roles, isAdmin, isDepartmentAccountant] of [
+    [['ADMIN'], true, false],
+    [['deptacc'], false, true],
+    [['ADMIN', 'DEPTACC'], true, true],
+    [['CHAIR'], false, false],
+  ] as const) {
+    it(`answers for the roles ${roles.join(' and ')}`, () => {
+      load();
+      answer([...roles]);
+
+      expect(currentUser.isAdmin()).toBe(isAdmin);
+      expect(currentUser.isDepartmentAccountant()).toBe(isDepartmentAccountant);
+    });
+  }
+
+  it('gives no access when the roles cannot be loaded', () => {
+    load();
+    http.expectOne(ME_URL).flush(null, { status: 500, statusText: 'Server Error' });
+
+    expect(currentUser.isAdmin()).toBe(false);
+    expect(currentUser.isDepartmentAccountant()).toBe(false);
   });
 
   it('forgets the roles', () => {

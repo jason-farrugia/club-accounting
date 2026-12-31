@@ -26,6 +26,17 @@ public class DeleteRoleHandlerTests
     }
 
     [Fact]
+    public async Task DEPTACC_cannot_be_deleted_and_is_returned()
+    {
+        var role = _roles.Add("deptacc");
+
+        var result = await new DeleteRoleHandler(_roles).HandleAsync(role.Id, CancellationToken.None);
+
+        Assert.Equal((RoleStatus.ProtectedRole, role), (result.Status, result.Role));
+        Assert.Single(_roles.Roles);
+    }
+
+    [Fact]
     public async Task A_role_in_use_is_kept()
     {
         var role = _roles.Add("CHAIR");
@@ -50,8 +61,8 @@ public class DeleteRoleHandlerTests
         Assert.Equal(RoleStatus.NotFound, await DeleteAsync(99));
     }
 
-    private Task<RoleStatus> DeleteAsync(long id)
+    private async Task<RoleStatus> DeleteAsync(long id)
     {
-        return new DeleteRoleHandler(_roles).HandleAsync(id, CancellationToken.None);
+        return (await new DeleteRoleHandler(_roles).HandleAsync(id, CancellationToken.None)).Status;
     }
 }

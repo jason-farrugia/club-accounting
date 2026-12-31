@@ -2,12 +2,11 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal, viewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { filter, switchMap } from 'rxjs';
-import { ADMIN_ROLE } from '../../core/auth/current-user';
 import { ConfirmDialog, ConfirmDialogData } from '../../shared/ui/confirm-dialog/confirm-dialog';
 import { ErrorBanner } from '../../shared/ui/error-banner/error-banner';
 import { ListPage } from '../../shared/ui/list-page/list-page';
 import { ListColumn, ListQuery } from '../../shared/ui/list-page/list-types';
-import { Role } from './role';
+import { isSystemRole, Role } from './role';
 import { RoleApi } from './role-api';
 
 @Component({
@@ -28,7 +27,7 @@ export class RoleList {
   protected readonly load = (query: ListQuery) => this.api.list(query);
   protected readonly editLink = (role: Role) => ['/roles', role.id];
   protected readonly rowName = (role: Role) => role.code;
-  protected readonly canDelete = (role: Role) => role.code.toUpperCase() !== ADMIN_ROLE;
+  protected readonly canDelete = (role: Role) => !isSystemRole(role);
 
   protected confirmDelete(role: Role): void {
     this.deleteError.set('');

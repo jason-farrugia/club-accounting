@@ -8,6 +8,7 @@ public class Role : AuditableEntity
     public const int CodeMaxLength = 10;
     public const int DescriptionMaxLength = 100;
     public const string AdministratorCode = "ADMIN";
+    public const string DepartmentAccountantCode = "DEPTACC";
 
     public Role(string code, string description)
     {
@@ -28,6 +29,11 @@ public class Role : AuditableEntity
     public string NormalizedDescription { get; private set; } = null!;
 
     public bool IsAdministrator => NormalizedCode == AdministratorCode;
+
+    public bool IsDepartmentAccountant => NormalizedCode == DepartmentAccountantCode;
+
+    /// <summary>A role the application relies on: it cannot be deleted or renamed.</summary>
+    public bool IsSystem => IsAdministrator || IsDepartmentAccountant;
 
     /// <summary>The form used for uniqueness, search and sorting, so letter case is ignored.</summary>
     public static string Normalize(string value)

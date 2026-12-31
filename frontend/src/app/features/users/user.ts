@@ -6,8 +6,8 @@ export const PHOTO_TYPES = ['image/jpeg', 'image/png'];
 export const PHOTO_MESSAGE = 'Choose a JPEG or PNG image of at most 2 MB.';
 export const ADMIN_USERNAME = 'admin';
 
-/** A role a user can be given. */
-export interface RoleOption {
+/** A role or department a user can be given. */
+export interface Option {
   id: number;
   code: string;
   description: string;
@@ -21,6 +21,7 @@ export interface UserInput {
   /** Left out to keep the current one. */
   password?: string;
   roleIds: number[];
+  departmentIds: number[];
 }
 
 export interface User {
@@ -32,6 +33,7 @@ export interface User {
   email: string | null;
   isActive: boolean;
   roles: { id: number; code: string }[];
+  departmentIds: number[];
   /** Sent back on update, so that a change made meanwhile is not overwritten. */
   version: string;
 }

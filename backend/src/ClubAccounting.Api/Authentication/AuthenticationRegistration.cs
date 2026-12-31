@@ -17,10 +17,15 @@ public static class AuthenticationRegistration
                 AuthorizationPolicies.Administrator,
                 policy => policy.RequireAuthenticatedUser().AddRequirements(new AdministratorRequirement()))
             .AddPolicy(
+                AuthorizationPolicies.AdministratorOrDepartmentAccountant,
+                policy => policy.RequireAuthenticatedUser()
+                    .AddRequirements(new AdministratorOrDepartmentAccountantRequirement()))
+            .AddPolicy(
                 AuthorizationPolicies.AdministratorOrSelf,
                 policy => policy.RequireAuthenticatedUser().AddRequirements(new AdministratorOrSelfRequirement()));
         services.AddScoped<IAuthorizationHandler, AdministratorHandler>();
         services.AddScoped<IAuthorizationHandler, AdministratorOrSelfHandler>();
+        services.AddScoped<IAuthorizationHandler, AdministratorOrDepartmentAccountantHandler>();
 
         return services;
     }

@@ -45,8 +45,10 @@ public sealed class RoleAccessTests : IDisposable
         var response = await SendAsync(method, url);
 
         Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
-        var role = await _factory.QueryAsync(db => db.Roles.SingleAsync());
-        Assert.Equal(("ADMIN", "Administrator"), (role.Code, role.Description));
+        var roles = await _factory.QueryAsync(db => db.Roles.OrderBy(role => role.Code).ToListAsync());
+        Assert.Equal(
+            [("ADMIN", "Administrator"), ("DEPTACC", "Department Accountant")],
+            roles.Select(role => (role.Code, role.Description)));
     }
 
     [Theory]

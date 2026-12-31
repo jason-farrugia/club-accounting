@@ -42,6 +42,20 @@ public class UpdateRoleHandlerTests
         Assert.Equal(("ADMIN", 0), (role.Code, _roles.Saves));
     }
 
+    [Theory]
+    [InlineData("OTHER", RoleStatus.ProtectedRole)]
+    [InlineData("deptacc", RoleStatus.ProtectedRole)]
+    [InlineData("DEPTACC", RoleStatus.Success)]
+    public async Task DEPTACC_keeps_its_code_and_takes_a_new_description(string code, RoleStatus expected)
+    {
+        var role = _roles.Add("DEPTACC");
+
+        var result = await UpdateAsync(role, code, "Changed");
+
+        Assert.Equal(expected, result.Status);
+        Assert.Equal("DEPTACC", role.Code);
+    }
+
     [Fact]
     public async Task The_code_of_another_role_is_refused()
     {

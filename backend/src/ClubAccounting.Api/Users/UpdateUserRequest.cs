@@ -7,4 +7,5 @@ public record UpdateUserRequest(
     string? Email,
     string? Password,
     IReadOnlyList<long>? RoleIds,
+    IReadOnlyList<long>? DepartmentIds,
     string? Version);

@@ -5,7 +5,7 @@ description: Entry point to the Club Accounting repository, covering what exists
 tags: [quickstart, overview]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-31T16:45:27.116Z
+    at: 2026-12-31T17:48:42.725Z
 sources:
   - id: openwiki-source-f74a41dac35965d52eba820d
     resource: repo://backend/ClubAccounting.slnx
@@ -17,14 +17,16 @@ sources:
     resource: repo://backend/src/ClubAccounting.DbInstaller/appsettings.json
   - id: openwiki-source-25ce0a71b5694e3176f5061c
     resource: repo://frontend/src/app/app.routes.ts
+  - id: openwiki-source-b5d5ef88bfe4705b37d3cce5
+    resource: repo://frontend/src/app/core/auth/department-guard.ts
   - id: openwiki-source-75bb66ad241bd23ef980bbba
     resource: repo://Readme.md
-generated: { by: "copilot", at: "2026-12-31T16:45:27.116Z" }
+generated: { by: "copilot", at: "2026-12-31T17:48:42.725Z" }
 ---
 
 # Quickstart
 
-Club Accounting is intended to track members, fees, income, expenses and reports for clubs. Today it has a back-end API in `backend/`, offering login with a seeded admin account, a console [database installer](persistence.md#database-installer), and an Angular web application in `frontend/` that signs that admin in, shows a greeting and lets an administrator maintain [roles](web-app.md#role-screens) and [users](web-app.md#user-screens), including their roles, profile photo and deactivation. Role and user maintenance are for users with the `ADMIN` role. The accounting features are not built.
+Club Accounting is intended to track members, fees, income, expenses and reports for clubs. Today it has a back-end API in `backend/`, offering login with a seeded admin account, a console [database installer](persistence.md#database-installer), and an Angular web application in `frontend/` that signs that admin in, shows a greeting and lets an administrator maintain [roles](web-app.md#role-screens), [users](web-app.md#user-screens) (including their roles, departments, profile photo and deactivation) and [accounting departments](web-app.md#department-screens). Maintenance is for users with the `ADMIN` role; a user with the `DEPTACC` (Department Accountant) role sees their assigned departments read-only. Department maintenance is the first accounting feature; accounts, account types, bank accounts, members, fees and reports are not built.
 
 ## Back end
 
@@ -59,8 +61,8 @@ You need Node.js `^22.22.3 || ^24.15.0 || >=26.0.0` with npm. From `frontend/`:
 
 - [Web application](web-app.md): screens, layout, session handling, adding a screen.
 - [Back-end architecture](architecture.md): projects, dependency rules, adding a feature.
-- [Login, access tokens and the ADMIN policy](authentication.md): the login contract and endpoint protection.
-- [Persistence, roles and admin seeding](persistence.md): schema, migrations, seeded role and account.
+- [Login, access tokens and role policies](authentication.md): the login contract and endpoint protection.
+- [Persistence, departments, roles and seeding](persistence.md): schema, migrations, seeded roles and account.
 - [Testing](testing.md): test host and gaps.
 
 Specifications of current behaviour are in `openspec/specs/`.

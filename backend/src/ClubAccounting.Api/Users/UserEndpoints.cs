@@ -67,7 +67,8 @@ public static class UserEndpoints
             request.LastName,
             request.Email,
             request.Password,
-            request.RoleIds);
+            request.RoleIds,
+            request.DepartmentIds);
         var result = await handler.HandleAsync(data, cancellationToken);
 
         return result.Status switch
@@ -93,7 +94,8 @@ public static class UserEndpoints
             request.LastName,
             request.Email,
             request.Password,
-            request.RoleIds);
+            request.RoleIds,
+            request.DepartmentIds);
         var result = await handler.HandleAsync(
             principal.GetUserId()!.Value,
             id,

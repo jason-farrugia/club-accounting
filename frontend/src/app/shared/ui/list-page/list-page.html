@@ -1,6 +1,8 @@
 <div class="header">
   <h1>{{ title() }}</h1>
-  <a matButton="filled" [routerLink]="newLink()">{{ newLabel() }}</a>
+  @if (!readOnly()) {
+    <a matButton="filled" [routerLink]="newLink()">{{ newLabel() }}</a>
+  }
 </div>
 
 <mat-form-field class="search" subscriptSizing="dynamic">
@@ -35,6 +37,7 @@
       [canDelete]="canDelete()"
       [rowName]="rowName()"
       [rowAction]="rowAction()"
+      [readOnly]="readOnly()"
       [card]="card()?.template"
       (actionChosen)="actionChosen.emit($event)"
       (sortChange)="changeSort($event)"
@@ -54,6 +57,7 @@
       [canDelete]="canDelete()"
       [rowName]="rowName()"
       [rowAction]="rowAction()"
+      [readOnly]="readOnly()"
       [cells]="cells()"
       (actionChosen)="actionChosen.emit($event)"
       (sortChange)="changeSort($event)"

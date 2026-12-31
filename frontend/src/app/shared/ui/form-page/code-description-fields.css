@@ -1,0 +1,15 @@
+/* The fields are laid out by the form they are in. */
+:host {
+  display: contents;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+.locked {
+  --mat-form-field-outlined-outline-color: var(--mat-sys-outline-variant);
+  --mat-form-field-outlined-hover-outline-color: var(--mat-sys-outline-variant);
+  --mat-form-field-outlined-focus-outline-color: var(--mat-sys-outline-variant);
+  --mat-form-field-outlined-input-text-color: var(--mat-sys-on-surface-variant);
+}

@@ -121,7 +121,7 @@ public sealed class UserAccessTests : IAsyncLifetime
         else if (method is "PUT" || (method == "POST" && path.Length == 0))
         {
             request.Content = JsonContent.Create(
-                new UpdateUserRequest("intruder", "f", "l", "i@club.org", Password, [], _target.Version));
+                new UpdateUserRequest("intruder", "f", "l", "i@club.org", Password, [], [], _target.Version));
         }
 
         return request;

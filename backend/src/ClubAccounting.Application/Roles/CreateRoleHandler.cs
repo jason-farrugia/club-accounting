@@ -1,3 +1,4 @@
+using ClubAccounting.Application.Common;
 using ClubAccounting.Domain.Entities;
 
 namespace ClubAccounting.Application.Roles;
@@ -6,8 +7,8 @@ public class CreateRoleHandler(IRoleRepository roles)
 {
     public async Task<RoleResult> HandleAsync(string? code, string? description, CancellationToken cancellationToken)
     {
-        var input = RoleInput.Trimmed(code, description);
-        var errors = input.Validate();
+        var input = CodeDescriptionInput.Trimmed(code, description);
+        var errors = input.Validate(Role.CodeMaxLength, Role.DescriptionMaxLength);
 
         if (errors.Count > 0)
         {

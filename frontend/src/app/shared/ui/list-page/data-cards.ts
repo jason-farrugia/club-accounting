@@ -43,6 +43,8 @@ export class DataCards<T extends ListRecord> {
   readonly editLink = input.required<(row: T) => string | unknown[]>();
   readonly canDelete = input.required<(row: T) => boolean>();
   readonly rowName = input.required<(row: T) => string>();
+  /** Leaves out the row actions. */
+  readonly readOnly = input(false);
 
   readonly sortChange = output<SortChange>();
   readonly pageChange = output<PageChange>();

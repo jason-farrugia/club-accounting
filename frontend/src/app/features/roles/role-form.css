@@ -9,14 +9,3 @@ h1,
 p {
   margin: 0;
 }
-
-mat-form-field {
-  width: 100%;
-}
-
-.locked {
-  --mat-form-field-outlined-outline-color: var(--mat-sys-outline-variant);
-  --mat-form-field-outlined-hover-outline-color: var(--mat-sys-outline-variant);
-  --mat-form-field-outlined-focus-outline-color: var(--mat-sys-outline-variant);
-  --mat-form-field-outlined-input-text-color: var(--mat-sys-on-surface-variant);
-}

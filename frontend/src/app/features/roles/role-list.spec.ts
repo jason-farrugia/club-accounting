@@ -8,6 +8,7 @@ import { RoleList } from './role-list';
 
 const ROLES = [
   { id: 1, code: 'ADMIN', description: 'Administrator', version: '1' },
+  { id: 3, code: 'DEPTACC', description: 'Department Accountant', version: '1' },
   { id: 2, code: 'MEMBERSEC', description: 'Membership secretary', version: '1' },
 ];
 
@@ -56,7 +57,7 @@ describe('RoleList', () => {
     await fixture.whenStable();
   }
 
-  it('lists by code, with no delete action for ADMIN', async () => {
+  it('lists by code, with no delete action for ADMIN and DEPTACC', async () => {
     expect(await listed()).toBe('/api/roles?page=1&pageSize=10&sort=code&direction=asc');
 
     expect(element.querySelector('h1')!.textContent).toBe('Roles');
@@ -65,6 +66,9 @@ describe('RoleList', () => {
     expect(element.textContent).toContain('Membership secretary');
     expect(named('Edit ADMIN')!.getAttribute('href')).toBe('/roles/1');
     expect(named('Delete ADMIN')).toBeNull();
+    expect(named('Edit DEPTACC')).not.toBeNull();
+    expect(named('Delete DEPTACC')).toBeNull();
+    expect(named('Delete MEMBERSEC')).not.toBeNull();
   });
 
   it('asks before deleting and deletes nothing on Cancel', async () => {

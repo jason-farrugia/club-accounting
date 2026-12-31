@@ -1,29 +1,22 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { ADMIN_ROLE } from '../../core/auth/current-user';
-import { errorMessage } from '../../shared/ui/form-page/error-message';
+import {
+  codeDescriptionControls,
+  trimmedCodeDescription,
+} from '../../shared/ui/form-page/code-description';
+import { CodeDescriptionFields } from '../../shared/ui/form-page/code-description-fields';
 import { FormPage } from '../../shared/ui/form-page/form-page';
 import { applyServerErrors } from '../../shared/ui/form-page/server-errors';
-import { maxLengthTrimmed, requiredTrimmed } from '../../shared/ui/form-page/validators';
-import { CODE_MAX_LENGTH, DESCRIPTION_MAX_LENGTH, Role } from './role';
+import { isSystemRole, Role } from './role';
 import { RoleApi } from './role-api';
 
 /** Creates a role at /roles/new and edits one at /roles/:id. */
 @Component({
-  imports: [
-    FormPage,
-    MatButtonModule,
-    MatFormFieldModule,
-    MatInputModule,
-    ReactiveFormsModule,
-    RouterLink,
-  ],
+  imports: [CodeDescriptionFields, FormPage, MatButtonModule, RouterLink],
   selector: 'app-role-form',
   styleUrl: './role-form.css',
   templateUrl: './role-form.html',
@@ -34,17 +27,19 @@ export class RoleForm {
   private readonly id = inject(ActivatedRoute).snapshot.paramMap.get('id');
 
   protected readonly title = this.id === null ? 'New role' : 'Edit role';
-  protected readonly form = inject(FormBuilder).nonNullable.group({
-    code: ['', [requiredTrimmed, maxLengthTrimmed(CODE_MAX_LENGTH)]],
-    description: ['', [requiredTrimmed, maxLengthTrimmed(DESCRIPTION_MAX_LENGTH)]],
-  });
+  protected readonly form = inject(FormBuilder).group(codeDescriptionControls());
   /** The role being edited, once loaded. */
   protected readonly role = signal<Role | null>(null);
-  protected readonly codeLocked = signal(false);
+  protected readonly codeLocked = computed(() => {
+    const role = this.role();
+    return !!role && isSystemRole(role);
+  });
+  protected readonly lockedHint = computed(
+    () => `The code of the ${this.role()?.code.toUpperCase()} role cannot be changed.`,
+  );
   protected readonly notFound = signal(false);
   protected readonly saving = signal(false);
   protected readonly error = signal('');
-  protected readonly errorMessage = errorMessage;
 
   constructor() {
     if (this.id === null) {
@@ -56,7 +51,6 @@ export class RoleForm {
       .subscribe({
         next: (role) => {
           this.role.set(role);
-          this.codeLocked.set(role.code.toUpperCase() === ADMIN_ROLE);
           this.form.setValue({ code: role.code, description: role.description });
         },
         error: (error: unknown) => {
@@ -74,8 +68,7 @@ export class RoleForm {
   }
 
   protected save(): void {
-    const value = this.form.getRawValue();
-    const input = { code: value.code.trim(), description: value.description.trim() };
+    const input = trimmedCodeDescription(this.form.getRawValue());
     const role = this.role();
 
     this.error.set('');

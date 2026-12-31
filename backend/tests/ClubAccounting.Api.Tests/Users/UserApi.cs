@@ -29,7 +29,8 @@ internal static class UserApi
         string? email = null,
         string firstName = "First",
         string lastName = "Last",
-        long[]? roleIds = null)
+        long[]? roleIds = null,
+        long[]? departmentIds = null)
     {
         return client.PostAsJsonAsync(
             Url,
@@ -39,7 +40,8 @@ internal static class UserApi
                 lastName,
                 email ?? $"{username}@club.org",
                 Password,
-                roleIds));
+                roleIds,
+                departmentIds));
     }
 
     public static async Task<UserResponse> CreateUserAsync(
@@ -59,7 +61,8 @@ internal static class UserApi
         string? username = null,
         string? email = null,
         string? password = null,
-        long[]? roleIds = null)
+        long[]? roleIds = null,
+        long[]? departmentIds = null)
     {
         return client.PutAsJsonAsync(
             $"{Url}/{user.Id}",
@@ -70,6 +73,7 @@ internal static class UserApi
                 email ?? user.Email ?? $"{user.Username}@club.org",
                 password,
                 roleIds ?? [.. user.Roles.Select(role => role.Id)],
+                departmentIds ?? [.. user.DepartmentIds],
                 user.Version));
     }
 

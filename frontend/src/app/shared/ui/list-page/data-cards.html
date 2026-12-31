@@ -39,14 +39,16 @@
             }
           </div>
         }
-        <app-row-actions
-          [editLink]="editLink()(row)"
-          [name]="rowName()(row)"
-          [deletable]="canDelete()(row)"
-          [action]="rowAction()(row)"
-          (deleteChosen)="deleteChosen.emit(row)"
-          (actionChosen)="actionChosen.emit(row)"
-        />
+        @if (!readOnly()) {
+          <app-row-actions
+            [editLink]="editLink()(row)"
+            [name]="rowName()(row)"
+            [deletable]="canDelete()(row)"
+            [action]="rowAction()(row)"
+            (deleteChosen)="deleteChosen.emit(row)"
+            (actionChosen)="actionChosen.emit(row)"
+          />
+        }
       </mat-card>
     </li>
   }

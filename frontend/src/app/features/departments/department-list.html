@@ -1,0 +1,16 @@
+<app-list-page
+  title="Departments"
+  newLabel="New department"
+  newLink="/departments/new"
+  searchLabel="Search departments"
+  [columns]="columns"
+  [load]="load"
+  [editLink]="editLink"
+  [rowName]="rowName"
+  [readOnly]="readOnly()"
+  (deleteChosen)="confirmDelete($event)"
+>
+  @if (deleteError()) {
+    <app-error-banner [message]="deleteError()" (dismissed)="deleteError.set('')" />
+  }
+</app-list-page>

@@ -1,11 +1,11 @@
 ---
 type: data-model
-title: Persistence, roles and admin seeding
-description: The SQL Server schema through EF Core, how migrations are applied by the database installer or EF Core tools, audit columns, the user, photo and role tables, user deactivation, and how the ADMIN role and default admin account are seeded.
-tags: [persistence, ef-core, sql-server, seeding, installer, roles, users]
+title: Persistence, departments, roles and seeding
+description: The SQL Server schema through EF Core, how migrations are applied by the database installer or EF Core tools, audit columns, the user, photo, role and department tables, user deactivation, and how the ADMIN and DEPTACC roles and default admin account are seeded.
+tags: [persistence, ef-core, sql-server, seeding, installer, roles, users, departments]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-31T16:45:27.116Z
+    at: 2026-12-31T17:48:42.725Z
 sources:
   - id: openwiki-source-acffb18d8256c81af8c849bd
     resource: repo://backend/src/ClubAccounting.Api/appsettings.json
@@ -37,10 +37,12 @@ sources:
     resource: repo://backend/src/ClubAccounting.Infrastructure/Persistence/Migrations/20261231151014_AddRoles.cs
   - id: openwiki-source-e3fdb4aff9e1aa471fd77be4
     resource: repo://backend/src/ClubAccounting.Infrastructure/Persistence/Migrations/20261231162117_AddUserMaintenance.cs
-generated: { by: "copilot", at: "2026-12-31T16:45:27.116Z" }
+  - id: openwiki-source-ac7a554edc779e97303b88b3
+    resource: repo://backend/src/ClubAccounting.Infrastructure/Persistence/Migrations/20261231172733_AddDepartments.cs
+generated: { by: "copilot", at: "2026-12-31T17:48:42.725Z" }
 ---
 
-# Persistence, roles and admin seeding
+# Persistence, departments, roles and seeding
 
 `ClubAccountingDbContext` uses SQL Server. The connection string `ConnectionStrings:ClubAccounting` must be configured; the API's committed `appsettings.json` defaults it to `localhost`, database `ClubAccounting`, with Windows authentication and no credentials. In the API, a missing one throws when the context is first configured. The [database installer](#database-installer) reads the same setting and checks it itself.
 
@@ -63,13 +65,18 @@ The `AddUserMaintenance` migration adds:
 
 `IsActive` has a database default of true, edited into the migration by hand so existing users stay active. Keep that edit if the migration is ever regenerated. Users are never deleted: [deactivation](architecture.md#user-maintenance) clears `IsActive` and keeps the row, roles and photo.
 
+The `AddDepartments` migration adds:
+
+- **Departments:** the same shape as `Roles`: `Code` (at most 10), `NormalizedCode` (unique index), `Description` (at most 100) and `NormalizedDescription`.
+- **UserDepartments:** `UserId` and `DepartmentId`, unique as a pair. Deleting a user cascades; deleting an assigned department is refused by the database (`Restrict`).
+
 All tables have a `bigint` identity `Id`, a `rowversion`, `CreatedAt` and `UpdatedAt`. `AuditingInterceptor` sets the timestamps in UTC when saving, so application code does not.
 
-User and role updates rely on the `rowversion` to refuse stale saves (see [architecture](architecture.md)). Role deletion uses `ExecuteDeleteAsync`, without a row version check, so an edit made meanwhile does not fail it.
+User, role and department updates rely on the `rowversion` to refuse stale saves (see [architecture](architecture.md)). Role and department deletion use `ExecuteDeleteAsync`, without a row version check, so an edit made meanwhile does not fail it.
 
 ## Migrations
 
-The API does not apply migrations at startup. The database must be migrated before the API starts, because seeding queries the role and user tables at startup. An existing database therefore needs `AddRoles` and `AddUserMaintenance` applied before the new API starts. There are two ways to do it, both from `backend/`: the installer, or the EF Core tools (after `dotnet tool restore`), which use the API's configuration:
+The API does not apply migrations at startup. The database must be migrated before the API starts, because seeding queries the role and user tables at startup. An existing database therefore needs `AddRoles`, `AddUserMaintenance` and `AddDepartments` applied before the new API starts. There are two ways to do it, both from `backend/`: the installer, or the EF Core tools (after `dotnet tool restore`), which use the API's configuration:
 
     dotnet ef database update --project src/ClubAccounting.Infrastructure --startup-project src/ClubAccounting.Api
 
@@ -97,18 +104,21 @@ Creating a database, rerunning and upgrading had not been verified against a rea
 
 ## Role and admin seeding
 
-The hosted service `AdminSeeder` runs on startup, in every environment, and does three things in order, each only when missing:
+`AddDepartments` had not been applied to a real SQL Server when department maintenance was added; the tests use SQLite.
+
+The hosted service `AdminSeeder` runs on startup, in every environment, and does four things in order, each only when missing:
 
 1. creates the role `ADMIN` with description `Administrator`;
-2. creates the user `admin`;
-3. gives the user `admin`, if there is one, the `ADMIN` role.
+2. creates the role `DEPTACC` with description `Department Accountant`;
+3. creates the user `admin`;
+4. gives the user `admin`, if there is one, the `ADMIN` role.
 
 | Environment | Password used to create `admin` |
 | --- | --- |
 | Development | `pass`; `Admin:Password` is ignored |
-| Other | `Admin:Password`; if blank, no admin is created and a warning is logged (the role is still created) |
+| Other | `Admin:Password`; if blank, no admin is created and a warning is logged (the roles are still created) |
 
-An existing role or account is never changed, so an edited ADMIN description survives, changing configuration does not rotate the password, and a database that already had `admin` gets the role without a password change. Because the assignment is its own step, it is also restored on the next start if it was removed. A database first seeded in Development keeps `admin` / `pass`, so do not reuse it elsewhere. If two instances seed at once, a failed insert is tolerated when the record then exists.
+An existing role or account is never changed, so an edited role description survives, an existing role coded `DEPTACC` in any letter case is kept and treated as the system role, changing configuration does not rotate the password, and a database that already had `admin` gets the role without a password change. Because the assignment is its own step, it is also restored on the next start if it was removed. A database first seeded in Development keeps `admin` / `pass`, so do not reuse it elsewhere. If two instances seed at once, a failed insert is tolerated when the record then exists.
 
 The seeded `admin` has no name, email or photo, and the password rule for [user maintenance](architecture.md#user-maintenance) does not apply to the seeded password.
 

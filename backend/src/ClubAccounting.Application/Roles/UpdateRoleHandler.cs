@@ -1,4 +1,6 @@
 using System.Globalization;
+using ClubAccounting.Application.Common;
+using ClubAccounting.Domain.Entities;
 
 namespace ClubAccounting.Application.Roles;
 
@@ -12,8 +14,8 @@ public class UpdateRoleHandler(IRoleRepository roles)
         string? version,
         CancellationToken cancellationToken)
     {
-        var input = RoleInput.Trimmed(code, description);
-        var errors = input.Validate();
+        var input = CodeDescriptionInput.Trimmed(code, description);
+        var errors = input.Validate(Role.CodeMaxLength, Role.DescriptionMaxLength);
 
         if (!ulong.TryParse(version, NumberStyles.None, CultureInfo.InvariantCulture, out var readVersion))
         {
@@ -37,9 +39,9 @@ public class UpdateRoleHandler(IRoleRepository roles)
             return new RoleResult(RoleStatus.Stale);
         }
 
-        if (role.IsAdministrator && !string.Equals(input.Code, role.Code, StringComparison.Ordinal))
+        if (role.IsSystem && !string.Equals(input.Code, role.Code, StringComparison.Ordinal))
         {
-            return new RoleResult(RoleStatus.ProtectedRole);
+            return new RoleResult(RoleStatus.ProtectedRole, role);
         }
 
         var sameCode = await roles.FindByCodeAsync(input.Code, cancellationToken);

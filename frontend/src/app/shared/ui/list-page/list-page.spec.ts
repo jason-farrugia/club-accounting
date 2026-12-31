@@ -32,7 +32,7 @@ describe('ListPage', () => {
   let answers: Subject<PagedResult<Boat>>[];
   let deleted: Boat[];
 
-  async function render(phone = false): Promise<void> {
+  async function render(phone = false, readOnly = false): Promise<void> {
     queries = [];
     answers = [];
     deleted = [];
@@ -59,6 +59,7 @@ describe('ListPage', () => {
       editLink: (boat: Boat) => ['/boats', boat.id],
       rowName: (boat: Boat) => boat.name,
       canDelete: (boat: Boat) => boat.id !== 1,
+      readOnly,
     };
     for (const [name, value] of Object.entries(inputs)) {
       fixture.componentRef.setInput(name, value);
@@ -350,5 +351,38 @@ describe('ListPage', () => {
       await click(named('Delete Dinghy'));
       expect(deleted).toEqual([BOATS[1]]);
     });
+  });
+
+  for (const phone of [false, true]) {
+    it(`offers no New or row actions when read-only, ${phone ? 'on a phone' : 'as a table'}`, async () => {
+      await render(phone, true);
+      await answer();
+
+      expect(element.textContent).toContain('Flagship');
+      expect(element.textContent).not.toContain('New boat');
+      expect(element.querySelector('app-row-actions')).toBeNull();
+      expect(element.querySelector('.mat-column-actions')).toBeNull();
+      expect(element.querySelector('mat-paginator')).not.toBeNull();
+    });
+  }
+
+  it('searches, sorts and pages a read-only list', async () => {
+    await render(false, true);
+    await answer(BOATS, 30);
+
+    element.querySelector<HTMLElement>('th.mat-column-harbour .mat-sort-header-container')!.click();
+    element.querySelector<HTMLButtonElement>('[aria-label="Next page"]')!.click();
+    vi.useFakeTimers();
+    const search = element.querySelector<HTMLInputElement>('input')!;
+    search.value = 'flag';
+    search.dispatchEvent(new Event('input'));
+    vi.advanceTimersByTime(SEARCH_DEBOUNCE_MILLISECONDS);
+
+    expect(queries.map((query) => [query.sort, query.page, query.search])).toEqual([
+      ['name', 1, ''],
+      ['harbour', 1, ''],
+      ['harbour', 2, ''],
+      ['harbour', 1, 'flag'],
+    ]);
   });
 });

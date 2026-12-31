@@ -7,7 +7,7 @@ import { CurrentUser } from './current-user';
 describe('adminGuard', () => {
   function run(isAdmin: boolean): Promise<boolean | UrlTree> {
     TestBed.configureTestingModule({
-      providers: [{ provide: CurrentUser, useValue: { load: () => of(isAdmin) } }],
+      providers: [{ provide: CurrentUser, useValue: { load: () => of({ isAdmin }) } }],
     });
     return firstValueFrom(
       TestBed.runInInjectionContext(() =>

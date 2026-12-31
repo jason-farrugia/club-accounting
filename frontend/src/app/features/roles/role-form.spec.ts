@@ -140,6 +140,22 @@ describe('RoleForm', () => {
     );
   });
 
+  it('keeps the code of DEPTACC read-only and saves its description', async () => {
+    await edit({ id: 2, code: 'DEPTACC', description: 'Department Accountant', version: '1' });
+
+    expect(inputs()[0].readOnly).toBe(true);
+    expect(element.querySelector('mat-hint')!.textContent).toBe(
+      'The code of the DEPTACC role cannot be changed.',
+    );
+
+    await fill('DEPTACC', 'Accountant of a department');
+    await save();
+
+    const request = http.expectOne(`${ROLES_URL}/2`);
+    expect(request.request.body.description).toBe('Accountant of a department');
+    request.flush(CHAIR);
+  });
+
   it('says when the role does not exist and offers the way back', async () => {
     await open('/roles/99');
 

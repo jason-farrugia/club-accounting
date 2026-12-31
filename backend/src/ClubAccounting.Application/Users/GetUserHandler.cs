@@ -1,9 +1,13 @@
 using ClubAccounting.Application.Authentication;
+using ClubAccounting.Application.Departments;
 using ClubAccounting.Application.Roles;
 
 namespace ClubAccounting.Application.Users;
 
-public class GetUserHandler(IUserRepository users, IRoleRepository roles)
+public class GetUserHandler(
+    IUserRepository users,
+    IRoleRepository roles,
+    IDepartmentRepository departments)
 {
     public async Task<UserDetails?> HandleAsync(long id, CancellationToken cancellationToken)
     {
@@ -16,6 +20,8 @@ public class GetUserHandler(IUserRepository users, IRoleRepository roles)
 
         var held = await roles.GetForUsersAsync([id], cancellationToken);
 
-        return new UserDetails(user, [.. held[id]]);
+        var assigned = await departments.GetIdsForUsersAsync([id], cancellationToken);
+
+        return new UserDetails(user, [.. held[id]], [.. assigned[id]]);
     }
 }

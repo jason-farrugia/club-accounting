@@ -6,4 +6,5 @@ public record CreateUserRequest(
     string? LastName,
     string? Email,
     string? Password,
-    IReadOnlyList<long>? RoleIds);
+    IReadOnlyList<long>? RoleIds,
+    IReadOnlyList<long>? DepartmentIds);

@@ -76,7 +76,16 @@ describe('routes', () => {
     return TestBed.inject(Router).url;
   }
 
-  for (const url of ['/roles', '/roles/new', '/roles/3', '/users', '/users/new', '/users/3']) {
+  for (const url of [
+    '/roles',
+    '/roles/new',
+    '/roles/3',
+    '/users',
+    '/users/new',
+    '/users/3',
+    '/departments/new',
+    '/departments/3',
+  ]) {
     it(`sends a user without ADMIN from ${url} to /dashboard`, async () => {
       expect(await openAs(url, [])).toBe('/dashboard');
     });
@@ -87,6 +96,22 @@ describe('routes', () => {
 
     it(`sends a signed-out user from ${url} to /login`, async () => {
       expect((await open(url)).url).toBe('/login');
+    });
+  }
+
+  for (const roles of [['ADMIN'], ['DEPTACC']]) {
+    it(`shows the departments list to ${roles[0]}, also after a reload`, async () => {
+      expect(await openAs('/departments', roles)).toBe('/departments');
+    });
+  }
+
+  it('sends a user with neither role from /departments to /dashboard', async () => {
+    expect(await openAs('/departments', [])).toBe('/dashboard');
+  });
+
+  for (const url of ['/departments/new', '/departments/3']) {
+    it(`sends a Department Accountant from ${url} to /dashboard`, async () => {
+      expect(await openAs(url, ['DEPTACC'])).toBe('/dashboard');
     });
   }
 

@@ -1,25 +1,25 @@
 import { Location } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, inject, signal } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { AbstractControl, FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { ADMIN_ROLE, CurrentUser } from '../../core/auth/current-user';
+import { ADMIN_ROLE, CurrentUser, DEPARTMENT_ACCOUNTANT_ROLE } from '../../core/auth/current-user';
 import { UserPhotoApi } from '../../core/users/user-photo-api';
 import { FormPage } from '../../shared/ui/form-page/form-page';
 import { applyServerErrors } from '../../shared/ui/form-page/server-errors';
 import { maxLengthTrimmed, requiredTrimmed } from '../../shared/ui/form-page/validators';
+import { ChipSelect } from './chip-select';
 import { PhotoChange, UNCHANGED } from './photo-change';
 import { PhotoPicker } from './photo-picker';
-import { RoleSelect } from './role-select';
 import {
   EMAIL_MAX_LENGTH,
   isAdminAccount,
   NAME_MAX_LENGTH,
-  RoleOption,
+  Option,
   User,
   USERNAME_MAX_LENGTH,
   UserInput,
@@ -30,13 +30,13 @@ import { emailAddress, passwordRule, userErrorMessage } from './user-validators'
 /** Creates a user at /users/new and edits one at /users/:id. */
 @Component({
   imports: [
+    ChipSelect,
     FormPage,
     MatButtonModule,
     MatFormFieldModule,
     MatInputModule,
     PhotoPicker,
     ReactiveFormsModule,
-    RoleSelect,
     RouterLink,
   ],
   selector: 'app-user-form',
@@ -58,10 +58,15 @@ export class UserForm {
     email: ['', [requiredTrimmed, maxLengthTrimmed(EMAIL_MAX_LENGTH), emailAddress]],
     password: ['', this.id === null ? [requiredTrimmed, passwordRule] : [passwordRule]],
     roleIds: [[] as number[]],
+    departmentIds: [[] as number[]],
   });
   /** The stored user: the one being edited, or the one just created whose photo failed. */
   protected readonly user = signal<User | null>(null);
-  protected readonly roles = signal<RoleOption[]>([]);
+  protected readonly roles = signal<Option[]>([]);
+  protected readonly departments = signal<Option[]>([]);
+  private readonly roleIds = toSignal(this.form.controls.roleIds.valueChanges, {
+    initialValue: [] as number[],
+  });
   protected readonly photo = signal<PhotoChange>(UNCHANGED);
   protected readonly photoError = signal('');
   protected readonly notFound = signal(false);
@@ -75,6 +80,13 @@ export class UserForm {
     const user = this.user();
     return !!user && isAdminAccount(user);
   });
+  /** Whether DEPTACC is chosen, which is when departments are assigned. */
+  protected readonly isAccountant = computed(() => {
+    const ids = this.roleIds();
+    return this.roles().some(
+      (role) => role.code.toUpperCase() === DEPARTMENT_ACCOUNTANT_ROLE && ids.includes(role.id),
+    );
+  });
   /** The admin account and one's own account keep the ADMIN role. */
   protected readonly lockedRole = computed(() => {
     const own = !!this.user() && this.user()!.id === this.currentUser.id();
@@ -82,12 +94,29 @@ export class UserForm {
   });
 
   constructor() {
+    // Added here, because it reads signals that are declared after the form.
+    this.form.controls.departmentIds.addValidators((control: AbstractControl<number[]>) =>
+      this.isAccountant() && !control.value.length ? { required: true } : null,
+    );
+    this.form.controls.roleIds.valueChanges
+      .pipe(takeUntilDestroyed())
+      .subscribe(() => this.checkDepartments());
     this.api
       .roles()
       .pipe(takeUntilDestroyed())
       .subscribe({
-        next: (roles) => this.roles.set(roles),
+        next: (roles) => {
+          this.roles.set(roles);
+          this.checkDepartments();
+        },
         error: () => this.error.set('The roles could not be loaded.'),
+      });
+    this.api
+      .departments()
+      .pipe(takeUntilDestroyed())
+      .subscribe({
+        next: (departments) => this.departments.set(departments),
+        error: () => this.error.set('The departments could not be loaded.'),
       });
     if (this.id !== null) {
       this.api
@@ -141,6 +170,7 @@ export class UserForm {
       email: user.email ?? '',
       password: '',
       roleIds: user.roles.map((role) => role.id),
+      departmentIds: user.departmentIds,
     });
   }
 
@@ -154,7 +184,13 @@ export class UserForm {
       // Not trimmed: spaces are part of a password.
       password: value.password.trim() ? value.password : undefined,
       roleIds: value.roleIds,
+      // While the roles are unknown, the stored departments are sent back, so that none are lost.
+      departmentIds: this.roles().length && !this.isAccountant() ? [] : value.departmentIds,
     };
+  }
+
+  private checkDepartments(): void {
+    this.form.controls.departmentIds.updateValueAndValidity();
   }
 
   private savePhoto(saved: User): void {

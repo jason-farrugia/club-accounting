@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { adminGuard } from './core/auth/admin-guard';
+import { departmentGuard } from './core/auth/department-guard';
 import { guestGuard } from './core/auth/guest-guard';
 import { sessionGuard } from './core/auth/session-guard';
 
@@ -30,6 +31,12 @@ export const routes: Routes = [
         path: 'users',
         canActivate: [adminGuard],
         loadChildren: () => import('./features/users/users.routes').then((m) => m.usersRoutes),
+      },
+      {
+        path: 'departments',
+        canActivate: [departmentGuard],
+        loadChildren: () =>
+          import('./features/departments/departments.routes').then((m) => m.departmentsRoutes),
       },
     ],
   },

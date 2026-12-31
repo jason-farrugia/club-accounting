@@ -65,13 +65,13 @@ public sealed class RoleEndpointTests : IAsyncLifetime
     [Fact]
     public async Task The_list_returns_only_the_asked_page_by_code_with_the_total()
     {
-        // With ADMIN, twelve roles.
-        await SeedAsync([.. Enumerable.Range(1, 11).Select(number => ($"R{number:00}", "Role"))]);
+        // With ADMIN and DEPTACC, twelve roles.
+        await SeedAsync([.. Enumerable.Range(1, 10).Select(number => ($"R{number:00}", "Role"))]);
 
         var page = await ListAsync("?page=2&pageSize=10");
 
         Assert.Equal(12, page.TotalCount);
-        Assert.Equal(["R10", "R11"], page.Items.Select(role => role.Code));
+        Assert.Equal(["R09", "R10"], page.Items.Select(role => role.Code));
     }
 
     [Fact]
@@ -80,7 +80,7 @@ public sealed class RoleEndpointTests : IAsyncLifetime
         var page = await ListAsync("?page=2147483647&pageSize=100");
 
         Assert.Empty(page.Items);
-        Assert.Equal(1, page.TotalCount);
+        Assert.Equal(2, page.TotalCount);
     }
 
     [Theory]
@@ -98,9 +98,9 @@ public sealed class RoleEndpointTests : IAsyncLifetime
     }
 
     [Theory]
-    [InlineData("?sort=code&direction=desc", "c,B,ADMIN")]
-    [InlineData("?sort=description", "ADMIN,c,B")]
-    [InlineData("?sort=description&direction=desc", "B,c,ADMIN")]
+    [InlineData("?sort=code&direction=desc", "DEPTACC,c,B,ADMIN")]
+    [InlineData("?sort=description", "ADMIN,c,DEPTACC,B")]
+    [InlineData("?sort=description&direction=desc", "B,DEPTACC,c,ADMIN")]
     public async Task The_list_is_sorted_ignoring_case(string query, string expected)
     {
         await SeedAsync(("c", "beta"), ("B", "Gamma"));
@@ -130,7 +130,7 @@ public sealed class RoleEndpointTests : IAsyncLifetime
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
         Assert.Equal(["code", "description"], await ErrorFieldsAsync(response));
-        Assert.Equal(1, await _factory.QueryAsync(db => db.Roles.CountAsync()));
+        Assert.Equal(2, await _factory.QueryAsync(db => db.Roles.CountAsync()));
     }
 
     [Fact]
@@ -156,33 +156,40 @@ public sealed class RoleEndpointTests : IAsyncLifetime
 
         var problem = await AssertConflictAsync(update, "A role with this code already exists.");
         Assert.Equal("code", problem.GetProperty("field").GetString());
-        Assert.Equal(3, await _factory.QueryAsync(db => db.Roles.CountAsync()));
+        Assert.Equal(4, await _factory.QueryAsync(db => db.Roles.CountAsync()));
     }
 
-    [Fact]
-    public async Task ADMIN_cannot_be_deleted_or_renamed()
+    [Theory]
+    [InlineData("ADMIN")]
+    [InlineData("DEPTACC")]
+    public async Task A_system_role_cannot_be_deleted_or_renamed(string code)
     {
-        var admin = Assert.Single((await ListAsync(string.Empty)).Items);
+        var role = await FindAsync(code);
 
         await AssertConflictAsync(
-            await _client.DeleteAsync($"{Url}/{admin.Id}"),
-            "The ADMIN role cannot be deleted.");
-        await AssertConflictAsync(
-            await PutAsync(admin.Id, "admin", admin.Description, admin.Version),
-            "The code of the ADMIN role cannot be changed.");
+            await _client.DeleteAsync($"{Url}/{role.Id}"),
+            $"The {code} role cannot be deleted.");
+        foreach (var other in new[] { code.ToLowerInvariant(), "OTHER" })
+        {
+            await AssertConflictAsync(
+                await PutAsync(role.Id, other, role.Description, role.Version),
+                $"The code of the {code} role cannot be changed.");
+        }
 
-        Assert.Equal(admin, Assert.Single((await ListAsync(string.Empty)).Items));
+        Assert.Equal(role, await FindAsync(code));
     }
 
-    [Fact]
-    public async Task The_description_of_ADMIN_can_be_edited()
+    [Theory]
+    [InlineData("ADMIN")]
+    [InlineData("DEPTACC")]
+    public async Task The_description_of_a_system_role_can_be_edited(string code)
     {
-        var admin = Assert.Single((await ListAsync(string.Empty)).Items);
+        var role = await FindAsync(code);
 
-        var response = await PutAsync(admin.Id, "ADMIN", "Full access", admin.Version);
+        var response = await PutAsync(role.Id, code, "Full access", role.Version);
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-        Assert.Equal("Full access", Assert.Single((await ListAsync(string.Empty)).Items).Description);
+        Assert.Equal("Full access", (await FindAsync(code)).Description);
     }
 
     [Fact]
@@ -203,7 +210,7 @@ public sealed class RoleEndpointTests : IAsyncLifetime
             await _client.DeleteAsync($"{Url}/{role.Id}"),
             "The role cannot be deleted because users have it.");
 
-        Assert.Equal(2, await _factory.QueryAsync(db => db.Roles.CountAsync()));
+        Assert.Equal(3, await _factory.QueryAsync(db => db.Roles.CountAsync()));
         Assert.Equal(2, await _factory.QueryAsync(db => db.UserRoles.CountAsync()));
     }
 
@@ -260,6 +267,11 @@ public sealed class RoleEndpointTests : IAsyncLifetime
 
             return db.SaveChangesAsync();
         });
+    }
+
+    private async Task<RoleResponse> FindAsync(string code)
+    {
+        return (await ListAsync(string.Empty)).Items.Single(role => role.Code == code);
     }
 
     private async Task<PagedResponse<RoleResponse>> ListAsync(string query)

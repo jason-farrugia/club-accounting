@@ -27,6 +27,8 @@ internal sealed class FakeUserRepository : IUserRepository
 
     public IReadOnlyCollection<long>? SavedRoleIds { get; private set; }
 
+    public IReadOnlyCollection<long>? SavedDepartmentIds { get; private set; }
+
     public int Saves { get; private set; }
 
     public Task<PagedResult<User>> ListAsync(ListQuery query, CancellationToken cancellationToken)
@@ -59,6 +61,7 @@ internal sealed class FakeUserRepository : IUserRepository
     public Task<UserSaveOutcome> AddAsync(
         User user,
         IReadOnlyCollection<long> roleIds,
+        IReadOnlyCollection<long> departmentIds,
         CancellationToken cancellationToken)
     {
         if (SaveOutcome == UserSaveOutcome.Saved)
@@ -66,6 +69,7 @@ internal sealed class FakeUserRepository : IUserRepository
             user.Id = Users.Count == 0 ? 1 : Users.Max(other => other.Id) + 1;
             Users.Add(user);
             SavedRoleIds = roleIds;
+            SavedDepartmentIds = departmentIds;
             Saves++;
         }
 
@@ -75,11 +79,13 @@ internal sealed class FakeUserRepository : IUserRepository
     public Task<UserSaveOutcome> UpdateAsync(
         User user,
         IReadOnlyCollection<long> roleIds,
+        IReadOnlyCollection<long> departmentIds,
         CancellationToken cancellationToken)
     {
         if (SaveOutcome == UserSaveOutcome.Saved)
         {
             SavedRoleIds = roleIds;
+            SavedDepartmentIds = departmentIds;
             Saves++;
         }
 

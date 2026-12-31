@@ -65,11 +65,21 @@
       <mat-error>{{ errorMessage(form.controls.password, 'Password') }}</mat-error>
     </mat-form-field>
 
-    <app-role-select
+    <app-chip-select
+      label="Roles"
       [control]="form.controls.roleIds"
-      [roles]="roles()"
+      [options]="roles()"
       [lockedCode]="lockedRole()"
       [hint]="adminAccount() ? 'The admin account always has the ADMIN role.' : ''"
     />
+
+    @if (isAccountant()) {
+      <app-chip-select
+        label="Departments"
+        [control]="form.controls.departmentIds"
+        [options]="departments()"
+        requiredMessage="Choose at least one department."
+      />
+    }
   </app-form-page>
 }

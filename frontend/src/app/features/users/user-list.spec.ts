@@ -17,6 +17,7 @@ const user = (id: number, username: string, extra: Partial<User> = {}): User => 
   lastName: 'Carter',
   email: `${username}@example.com`,
   isActive: true,
+  departmentIds: [],
   roles: [],
   version: '1',
   ...extra,

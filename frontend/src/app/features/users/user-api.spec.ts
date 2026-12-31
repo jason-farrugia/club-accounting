@@ -1,7 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { RoleOption } from './user';
+import { Option } from './user';
 import { UserApi } from './user-api';
 
 describe('UserApi', () => {
@@ -18,7 +18,14 @@ describe('UserApi', () => {
 
   afterEach(() => http.verify());
 
-  const INPUT = { username: 'u', firstName: 'f', lastName: 'l', email: 'a@b.org', roleIds: [1] };
+  const INPUT = {
+    username: 'u',
+    firstName: 'f',
+    lastName: 'l',
+    email: 'a@b.org',
+    roleIds: [1],
+    departmentIds: [2],
+  };
 
   function expectRequest(method: string, url: string, body: unknown = null): void {
     const request = http.expectOne(url);
@@ -52,13 +59,35 @@ describe('UserApi', () => {
   });
 
   it('gets every page of roles', () => {
-    const role = (id: number): RoleOption => ({ id, code: `R${id}`, description: 'Role' });
-    let roles: RoleOption[] = [];
+    const role = (id: number): Option => ({ id, code: `R${id}`, description: 'Role' });
+    let roles: Option[] = [];
 
     api.roles().subscribe((found) => (roles = found));
     http.expectOne('/api/roles?page=1&pageSize=100').flush({ items: [role(1)], totalCount: 101 });
     http.expectOne('/api/roles?page=2&pageSize=100').flush({ items: [role(2)], totalCount: 101 });
 
     expect(roles).toEqual([role(1), role(2)]);
+  });
+
+  it('gets more than 100 departments, page by page', () => {
+    const page = (from: number, count: number) =>
+      Array.from({ length: count }, (_, i) => ({
+        id: from + i,
+        code: `D${from + i}`,
+        description: 'Department',
+      }));
+    let found: Option[] = [];
+
+    api.departments().subscribe((departments) => (found = departments));
+    http
+      .expectOne('/api/departments?page=1&pageSize=100')
+      .flush({ items: page(1, 100), totalCount: 101 });
+    http
+      .expectOne('/api/departments?page=2&pageSize=100')
+      .flush({ items: page(101, 1), totalCount: 101 });
+
+    expect(found.map((department) => department.id)).toEqual(
+      Array.from({ length: 101 }, (_, i) => i + 1),
+    );
   });
 });

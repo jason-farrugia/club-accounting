@@ -10,7 +10,8 @@ public partial record UserInput(
     string LastName,
     string Email,
     string? Password,
-    IReadOnlyList<long> RoleIds)
+    IReadOnlyList<long> RoleIds,
+    IReadOnlyList<long> DepartmentIds)
 {
     public static UserInput From(UserData data)
     {
@@ -21,7 +22,8 @@ public partial record UserInput(
             data.Email?.Trim() ?? string.Empty,
             // Not trimmed: spaces are part of a password.
             string.IsNullOrWhiteSpace(data.Password) ? null : data.Password,
-            [.. (data.RoleIds ?? []).Distinct()]);
+            [.. (data.RoleIds ?? []).Distinct()],
+            [.. (data.DepartmentIds ?? []).Distinct()]);
     }
 
     /// <returns>The messages by field; empty when the input is valid.</returns>

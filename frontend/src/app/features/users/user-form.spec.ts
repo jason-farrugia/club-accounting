@@ -8,13 +8,19 @@ import { storeSession } from '../../../testing/session';
 import { CurrentUser } from '../../core/auth/current-user';
 import { provideAppIcons } from '../../shared/ui/icons/app-icons';
 import { User } from './user';
-import { ROLE_OPTIONS_URL, USERS_URL } from './user-api';
+import { DEPARTMENT_OPTIONS_URL, ROLE_OPTIONS_URL, USERS_URL } from './user-api';
 import { UserForm } from './user-form';
 
 const ROLES = [
   { id: 1, code: 'ADMIN', description: 'Administrator' },
   { id: 2, code: 'AUDITOR', description: 'Reviews the accounts' },
   { id: 3, code: 'TREASURER', description: 'Looks after income and expenses' },
+  { id: 4, code: 'DEPTACC', description: 'Department Accountant' },
+];
+
+const DEPARTMENTS = [
+  { id: 11, code: 'JUNIORS', description: 'Junior teams' },
+  { id: 12, code: 'SENIORS', description: 'Senior teams' },
 ];
 
 const JCARTER: User = {
@@ -25,6 +31,7 @@ const JCARTER: User = {
   email: 'jamie@example.com',
   isActive: true,
   roles: [{ id: 3, code: 'TREASURER' }],
+  departmentIds: [],
   version: '7',
 };
 
@@ -36,7 +43,7 @@ describe('UserForm', () => {
   let http: HttpTestingController;
   let urls: ReturnType<typeof stubObjectUrls>;
 
-  async function open(url: string, signedInId = 9): Promise<void> {
+  async function open(url: string, signedInId = 9, rolesFail = false): Promise<void> {
     sessionStorage.clear();
     storeSession();
     TestBed.configureTestingModule({
@@ -56,9 +63,15 @@ describe('UserForm', () => {
     http.expectOne('/api/auth/me').flush({ id: signedInId, username: 'me', roles: ['ADMIN'] });
     harness = await RouterTestingHarness.create(url);
     element = harness.fixture.nativeElement;
+    const roleOptions = http.expectOne((request) => request.url === ROLE_OPTIONS_URL);
+    if (rolesFail) {
+      roleOptions.flush(null, { status: 500, statusText: 'Server Error' });
+    } else {
+      roleOptions.flush({ items: ROLES, totalCount: ROLES.length });
+    }
     http
-      .expectOne((request) => request.url === ROLE_OPTIONS_URL)
-      .flush({ items: ROLES, totalCount: ROLES.length });
+      .expectOne((request) => request.url === DEPARTMENT_OPTIONS_URL)
+      .flush({ items: DEPARTMENTS, totalCount: DEPARTMENTS.length });
     await harness.fixture.whenStable();
   }
 
@@ -159,6 +172,7 @@ describe('UserForm', () => {
       email: 'jamie@example.com',
       password: 'Abcdef1!',
       roleIds: [],
+      departmentIds: [],
     });
     request.flush(JCARTER);
     await harness.fixture.whenStable();
@@ -368,5 +382,91 @@ describe('UserForm', () => {
     upload.flush(null);
     await harness.fixture.whenStable();
     expect(url()).toBe('/users');
+  });
+
+  const ACCOUNTANT: User = {
+    ...JCARTER,
+    roles: [{ id: 4, code: 'DEPTACC' }],
+    departmentIds: [11, 12],
+  };
+
+  const labels = () => [...element.querySelectorAll('mat-label')].map((label) => label.textContent);
+  const departmentField = () => element.querySelectorAll('app-chip-select')[1];
+  const departmentChips = () =>
+    [...(departmentField()?.querySelectorAll('.chip') ?? [])].map((c) => c.textContent!.trim());
+
+  async function openSelect(index: number): Promise<HTMLElement[]> {
+    await click(element.querySelectorAll('.mat-mdc-select-trigger')[index]);
+    return [...document.querySelectorAll<HTMLElement>('mat-option')];
+  }
+
+  it('shows Departments below Roles only while DEPTACC is chosen', async () => {
+    await edit();
+    expect(labels()).not.toContain('Departments');
+
+    const options = await openSelect(0);
+    await click(options[3]);
+    expect(labels().slice(-2)).toEqual(['Roles', 'Departments']);
+
+    await click(named('Remove DEPTACC'));
+    expect(labels()).not.toContain('Departments');
+  });
+
+  it('shows the stored departments as chips with their codes', async () => {
+    await edit(ACCOUNTANT);
+
+    expect(departmentChips()).toEqual(['JUNIORS', 'SENIORS']);
+    await click(named('Remove JUNIORS'));
+    expect(departmentChips()).toEqual(['SENIORS']);
+    await save();
+
+    const request = http.expectOne(`${USERS_URL}/5`);
+    expect(request.request.body.departmentIds).toEqual([12]);
+    request.flush(ACCOUNTANT);
+  });
+
+  it('requires a department of an accountant and sends nothing', async () => {
+    await open('/users/new');
+    await fillNew();
+    const options = await openSelect(0);
+    await click(options[3]);
+    await save();
+
+    expect(errors()).toEqual(['Choose at least one department.']);
+    http.expectNone(() => true);
+    expect(url()).toBe('/users/new');
+  });
+
+  it('shows the server message at Departments', async () => {
+    await edit(ACCOUNTANT);
+    await save();
+
+    await refuse(400, { errors: { departmentIds: ['A chosen department does not exist.'] } });
+
+    expect(departmentField().querySelector('mat-error')!.textContent!.trim()).toBe(
+      'A chosen department does not exist.',
+    );
+  });
+
+  it('sends no departments once DEPTACC is removed', async () => {
+    await edit(ACCOUNTANT);
+    await click(named('Remove DEPTACC'));
+    await save();
+
+    const request = http.expectOne(`${USERS_URL}/5`);
+    expect([request.request.body.roleIds, request.request.body.departmentIds]).toEqual([[], []]);
+    request.flush(JCARTER);
+  });
+
+  it('keeps the stored departments when the roles cannot be loaded', async () => {
+    await open('/users/5', 9, true);
+    http.expectOne(`${USERS_URL}/5`).flush(ACCOUNTANT);
+    await harness.fixture.whenStable();
+    await answerPhoto(5, false);
+    await save();
+
+    const request = http.expectOne(`${USERS_URL}/5`);
+    expect(request.request.body.departmentIds).toEqual([11, 12]);
+    request.flush(ACCOUNTANT);
   });
 });

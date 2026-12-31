@@ -76,19 +76,21 @@ public sealed class AdminSeedingTests : IDisposable
     }
 
     [Fact]
-    public async Task An_empty_database_gets_one_role_held_by_the_admin()
+    public async Task An_empty_database_gets_both_roles_and_the_admin_holds_ADMIN()
     {
         using var factory = Start("Development");
 
-        await AssertAdminHoldsTheOnlyRoleAsync(factory);
+        await AssertSeededRolesAsync(factory);
     }
 
     [Fact]
-    public async Task Without_an_admin_password_the_role_is_still_created()
+    public async Task Without_an_admin_password_the_roles_are_still_created()
     {
         using var factory = Start("Production");
 
-        Assert.Equal("Administrator", (await factory.QueryAsync(db => db.Roles.SingleAsync())).Description);
+        Assert.Equal(
+            ["Administrator", "Department Accountant"],
+            await factory.QueryAsync(db => db.Roles.OrderBy(role => role.Code).Select(role => role.Description).ToListAsync()));
         Assert.False(await factory.QueryAsync(db => db.Users.AnyAsync()));
         Assert.False(await factory.QueryAsync(db => db.UserRoles.AnyAsync()));
     }
@@ -113,7 +115,7 @@ public sealed class AdminSeedingTests : IDisposable
 
         using var restarted = Start("Production", configuredPassword);
 
-        await AssertAdminHoldsTheOnlyRoleAsync(restarted);
+        await AssertSeededRolesAsync(restarted);
         Assert.Equal(originalHash, (await SingleUserAsync(restarted)).PasswordHash);
         Assert.Equal(HttpStatusCode.OK, await LoginStatusAsync(restarted, "first-password"));
     }
@@ -125,15 +127,55 @@ public sealed class AdminSeedingTests : IDisposable
         {
             await first.QueryAsync(async db =>
             {
-                (await db.Roles.SingleAsync()).SetDescription("Edited");
+                foreach (var role in await db.Roles.ToListAsync())
+                {
+                    role.SetDescription($"Edited {role.Code}");
+                }
+
                 return await db.SaveChangesAsync();
             });
         }
 
         using var restarted = Start("Development");
 
-        await AssertAdminHoldsTheOnlyRoleAsync(restarted);
-        Assert.Equal("Edited", (await restarted.QueryAsync(db => db.Roles.SingleAsync())).Description);
+        await AssertSeededRolesAsync(restarted);
+        Assert.Equal(
+            ["Edited ADMIN", "Edited DEPTACC"],
+            await restarted.QueryAsync(db => db.Roles.OrderBy(role => role.Code).Select(role => role.Description).ToListAsync()));
+    }
+
+    [Fact]
+    public async Task An_existing_database_without_DEPTACC_gets_it()
+    {
+        using (var first = Start("Development"))
+        {
+            await first.QueryAsync(db => db.Roles.Where(role => role.NormalizedCode == "DEPTACC").ExecuteDeleteAsync());
+        }
+
+        using var restarted = Start("Development");
+
+        await AssertSeededRolesAsync(restarted);
+    }
+
+    [Fact]
+    public async Task An_existing_deptacc_role_in_lower_case_is_left_as_is()
+    {
+        using (var first = Start("Development"))
+        {
+            await first.QueryAsync(async db =>
+            {
+                var role = await db.Roles.SingleAsync(stored => stored.NormalizedCode == "DEPTACC");
+                role.SetCode("deptacc");
+                role.SetDescription("Own");
+                return await db.SaveChangesAsync();
+            });
+        }
+
+        using var restarted = Start("Development");
+
+        var kept = await restarted.QueryAsync(db => db.Roles.SingleAsync(role => role.NormalizedCode == "DEPTACC"));
+        Assert.Equal(("deptacc", "Own"), (kept.Code, kept.Description));
+        Assert.Equal(2, await restarted.QueryAsync(db => db.Roles.CountAsync()));
     }
 
     [Fact]
@@ -144,8 +186,8 @@ public sealed class AdminSeedingTests : IDisposable
         using var factory = new ApiFactory(connection: _database, interceptor: competitor);
         factory.CreateClient().Dispose();
 
-        Assert.Equal(2, competitor.Inserted);
-        await AssertAdminHoldsTheOnlyRoleAsync(factory);
+        Assert.Equal(3, competitor.Inserted);
+        await AssertSeededRolesAsync(factory);
     }
 
     [Fact]
@@ -170,13 +212,14 @@ public sealed class AdminSeedingTests : IDisposable
         Assert.Equal(HttpStatusCode.OK, await LoginStatusAsync(restarted, "Changed-1"));
     }
 
-    private static async Task AssertAdminHoldsTheOnlyRoleAsync(ApiFactory factory)
+    private static async Task AssertSeededRolesAsync(ApiFactory factory)
     {
         var user = await SingleUserAsync(factory);
-        var role = await factory.QueryAsync(db => db.Roles.SingleAsync());
+        var roles = await factory.QueryAsync(db => db.Roles.OrderBy(role => role.Code).ToListAsync());
         var assignment = await factory.QueryAsync(db => db.UserRoles.SingleAsync());
 
-        Assert.Equal("ADMIN", role.Code);
+        Assert.Equal(["ADMIN", "DEPTACC"], roles.Select(role => role.Code));
+        var role = roles[0];
         Assert.Equal((user.Id, role.Id), (assignment.UserId, assignment.RoleId));
     }
 
